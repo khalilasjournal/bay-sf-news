@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Essential viewport settings for responsive mobile, tablet, and desktop rendering -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>𝑩𝒂𝒚.𝑺𝑭</title>
+
+  <!-- Load Tailwind CSS for layout and spacing utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load expressive italic editorial/display font (Cormorant Garamond) and clean italic body font (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================================
+       CUSTOM CSS VARIABLES & DAYBREAK SKY ANIMATIONS
+       ========================================================================= */
+    :root {
+      --font-display: 'Times New Roman', 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Times New Roman', 'Cormorant Garamond', Georgia, serif;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: var(--font-body);
+    }
+
+    /* Animated sky gradient shifting gently through warm peach, apricot, rose-coral, and luminous gold */
+    .daybreak-sky {
+      background: linear-gradient(
+        175deg,
+        #ffe8ce 0%,
+        #fbc49d 26%,
+        #f4978e 56%,
+        #fdcb92 80%,
+        #fff5d6 100%
+      );
+      background-size: 200% 200%;
+      animation: skyDawnShift 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes skyDawnShift {
+      0% {
+        background-position: 15% 0%;
+        filter: hue-rotate(0deg) brightness(0.99);
+      }
+      50% {
+        background-position: 70% 55%;
+        filter: hue-rotate(-4deg) brightness(1.05);
+      }
+      100% {
+        background-position: 40% 100%;
+        filter: hue-rotate(3deg) brightness(1.07);
+      }
+    }
+
+    /* Ambient sky luminescence bouncing off upper atmosphere & cloud tops */
+    .sky-luminescence {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 75% 48% at 50% 62%, rgba(255, 246, 206, 0.72) 0%, rgba(255, 210, 138, 0.34) 44%, rgba(255, 210, 138, 0) 75%),
+        radial-gradient(ellipse 90% 35% at 50% 8%, rgba(255, 250, 232, 0.55) 0%, rgba(255, 224, 184, 0) 70%);
+      mix-blend-mode: screen;
+      animation: skyBounceGlow 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes skyBounceGlow {
+      0% {
+        opacity: 0.68;
+        transform: scale(0.97);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.04);
+      }
+      100% {
+        opacity: 0.78;
+        transform: scale(1.01);
+      }
+    }
+
+    /* Rising background sun disc emerging smoothly from just below the horizon line */
+    .sun-disc {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sunRiseAndGlow 8s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                 sunPulse 5.5s ease-in-out 8s infinite alternate;
+    }
+
+    @keyframes sunRiseAndGlow {
+      0% {
+        transform: translateY(68px) scale(0.92);
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(0px) scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes sunPulse {
+      0% {
+        transform: translateY(0px) scale(1);
+      }
+      100% {
+        transform: translateY(-4px) scale(1.04);
+      }
+    }
+
+    /* Multi-layered sunbeams & light rays fanning across the sky */
+    .sun-rays-primary {
+      transform-box: fill-box;
+      transform-origin: 720px 605px;
+      animation: raysPrimaryShimmer 8s ease-in-out infinite alternate;
+    }
+
+    .sun-rays-secondary {
+      transform-box: fill-box;
+      transform-origin: 720px 605px;
+      animation: raysSecondaryShimmer 11s ease-in-out infinite alternate;
+    }
+
+    .sun-rays-beams {
+      transform-box: fill-box;
+      transform-origin: 720px 605px;
+      animation: beamsSweep 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes raysPrimaryShimmer {
+      0% {
+        opacity: 0.65;
+        transform: scale(0.96) rotate(-1.2deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.06) rotate(1.2deg);
+      }
+    }
+
+    @keyframes raysSecondaryShimmer {
+      0% {
+        opacity: 0.85;
+        transform: scale(1.03) rotate(1.5deg);
+      }
+      100% {
+        opacity: 0.45;
+        transform: scale(0.95) rotate(-1.5deg);
+      }
+    }
+
+    @keyframes beamsSweep {
+      0% {
+        opacity: 0.42;
+        transform: scale(0.98) rotate(-2deg);
+      }
+      50% {
+        opacity: 0.78;
+        transform: scale(1.04) rotate(0deg);
+      }
+      100% {
+        opacity: 0.52;
+        transform: scale(1.01) rotate(2deg);
+      }
+    }
+
+    /* Continuous gliding morning clouds with gentle vertical float */
+    .cloud-glide-left-to-right {
+      animation: cloudFloatRight 24s ease-in-out infinite alternate;
+    }
+
+    @keyframes cloudFloatRight {
+      0% {
+        transform: translate3d(-48px, 0px, 0);
+      }
+      50% {
+        transform: translate3d(12px, -6px, 0);
+      }
+      100% {
+        transform: translate3d(64px, 2px, 0);
+      }
+    }
+
+    .cloud-glide-right-to-left {
+      animation: cloudFloatLeft 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes cloudFloatLeft {
+      0% {
+        transform: translate3d(52px, 2px, 0);
+      }
+      50% {
+        transform: translate3d(-8px, -7px, 0);
+      }
+      100% {
+        transform: translate3d(-58px, 0px, 0);
+      }
+    }
+
+    .cloud-glide-high {
+      animation: cloudFloatHigh 30s ease-in-out infinite alternate;
+    }
+
+    @keyframes cloudFloatHigh {
+      0% {
+        transform: translate3d(-34px, -3px, 0);
+      }
+      100% {
+        transform: translate3d(44px, 4px, 0);
+      }
+    }
+
+    /* =========================================================================
+       CIRCULAR EMBLEM SUNRISE RISE & DYNAMIC GOLDEN BACKLIGHT HALO
+       ========================================================================= */
+    .bay-logo-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: logoSunriseRise 7s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                 logoDawnFloat 6.5s ease-in-out 7s infinite alternate;
+    }
+
+    @keyframes logoSunriseRise {
+      0% {
+        opacity: 0;
+        transform: translateY(84px) scale(0.88);
+      }
+      35% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0px) scale(1);
+      }
+    }
+
+    @keyframes logoDawnFloat {
+      0% {
+        transform: translateY(0px) scale(1);
+      }
+      100% {
+        transform: translateY(-6px) scale(1.015);
+      }
+    }
+
+    /* Expanding golden radial backlight synced with the warm sky sunrise */
+    .bay-logo-halo {
+      position: absolute;
+      inset: -52px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(
+        circle,
+        rgba(255, 248, 210, 0.96) 0%,
+        rgba(255, 208, 118, 0.68) 42%,
+        rgba(246, 146, 108, 0.28) 68%,
+        rgba(246, 146, 108, 0) 78%
+      );
+      filter: blur(13px);
+      animation: logoHaloSunrise 7s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                 logoHaloSync 10s ease-in-out 7s infinite alternate;
+    }
+
+    @keyframes logoHaloSunrise {
+      0% {
+        opacity: 0.15;
+        transform: scale(0.72);
+      }
+      100% {
+        opacity: 0.96;
+        transform: scale(1.08);
+      }
+    }
+
+    @keyframes logoHaloSync {
+      0% {
+        opacity: 0.85;
+        transform: scale(1.03);
+        filter: blur(12px) brightness(1);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.16);
+        filter: blur(16px) brightness(1.1);
+      }
+      100% {
+        opacity: 0.92;
+        transform: scale(1.09);
+        filter: blur(13px) brightness(1.04);
+      }
+    }
+
+    /* Circular clipped container removing white corners outside the black border */
+    .bay-logo-circle {
+      position: relative;
+      z-index: 2;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: #fcf4e3;
+      box-shadow:
+        0 18px 38px rgba(132, 52, 34, 0.24),
+        0 0 36px rgba(255, 218, 134, 0.65);
+      animation: logoGlowSync 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes logoGlowSync {
+      0% {
+        box-shadow:
+          0 16px 34px rgba(132, 52, 34, 0.22),
+          0 0 28px rgba(255, 206, 118, 0.5);
+      }
+      50% {
+        box-shadow:
+          0 20px 44px rgba(132, 52, 34, 0.28),
+          0 0 50px rgba(255, 228, 152, 0.85);
+      }
+      100% {
+        box-shadow:
+          0 18px 38px rgba(132, 52, 34, 0.25),
+          0 0 38px rgba(255, 198, 118, 0.68);
+      }
+    }
+
+    /* =========================================================================
+       REALISTIC BAY WATER SURFACE & SHIMMERING SUNLIGHT RIPPLES ON THE HORIZON
+       ========================================================================= */
+    .water-surface-zone {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 30vh;
+      min-height: 190px;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* Shimmering sunlit reflection column across the bay water */
+    .water-sun-path {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(680px, 92vw);
+      height: 100%;
+      background: radial-gradient(
+        ellipse 52% 85% at 50% 0%,
+        rgba(255, 242, 194, 0.55) 0%,
+        rgba(255, 196, 128, 0.28) 46%,
+        rgba(229, 134, 112, 0) 78%
+      );
+      animation: sunPathPulse 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes sunPathPulse {
+      0% {
+        opacity: 0.72;
+        transform: translateX(-50%) scaleX(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(-50%) scaleX(1.06);
+      }
+    }
+
+    /* SVG animated water wave ripples */
+    .ripple-wave-1 {
+      animation: waveUndulate1 5.5s ease-in-out infinite alternate;
+    }
+
+    .ripple-wave-2 {
+      animation: waveUndulate2 6.8s ease-in-out infinite alternate;
+    }
+
+    .ripple-wave-3 {
+      animation: waveUndulate3 4.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes waveUndulate1 {
+      0% {
+        opacity: 0.45;
+        transform: translateX(-18px) scaleX(0.96);
+      }
+      100% {
+        opacity: 0.92;
+        transform: translateX(18px) scaleX(1.04);
+      }
+    }
+
+    @keyframes waveUndulate2 {
+      0% {
+        opacity: 0.85;
+        transform: translateX(22px) scaleX(1.03);
+      }
+      100% {
+        opacity: 0.38;
+        transform: translateX(-22px) scaleX(0.95);
+      }
+    }
+
+    @keyframes waveUndulate3 {
+      0% {
+        opacity: 0.4;
+        transform: translateX(-12px) scaleY(0.9);
+      }
+      100% {
+        opacity: 0.88;
+        transform: translateX(14px) scaleY(1.15);
+      }
+    }
+
+    /* Expressive bold italic serif heading styling on a single unbroken line */
+    .italic-headline {
+      position: relative;
+      z-index: 10;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+      white-space: nowrap;
+      text-shadow: 0 2px 18px rgba(255, 248, 232, 0.85), 0 1px 2px rgba(92, 36, 28, 0.22);
+      animation: textFadeRise 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+    }
+
+    @keyframes textFadeRise {
+      0% {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Respect reduced-motion preferences for accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      .daybreak-sky,
+      .sky-luminescence,
+      .sun-disc,
+      .sun-rays-primary,
+      .sun-rays-secondary,
+      .sun-rays-beams,
+      .cloud-glide-left-to-right,
+      .cloud-glide-right-to-left,
+      .cloud-glide-high,
+      .bay-logo-stage,
+      .bay-logo-halo,
+      .bay-logo-circle,
+      .water-sun-path,
+      .ripple-wave-1,
+      .ripple-wave-2,
+      .ripple-wave-3,
+      .italic-headline {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="daybreak-sky relative flex min-h-screen w-full items-center justify-center px-3 py-8 sm:px-6 md:px-8">
+
+  <!-- Ambient sky luminescence bouncing across the clouds and upper atmosphere -->
+  <div class="sky-luminescence" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       BACKGROUND DAYBREAK SCENE (SVG SUN, EXPANDING RAYS, CLOUDS & HORIZON)
+       ===================================================================== -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 z-0 flex items-end justify-center overflow-hidden"
+  >
+    <svg
+      id="daybreak-scene"
+      viewBox="0 0 1440 900"
+      preserveAspectRatio="xMidYMax slice"
+      class="h-full w-full"
+      role="presentation"
+    >
+      <defs>
+        <!-- Radial glow for the rising morning sun -->
+        <radialGradient id="sunGlowGradient" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fffbe6" stop-opacity="1" />
+          <stop offset="38%" stop-color="#ffd98e" stop-opacity="0.92" />
+          <stop offset="72%" stop-color="#f89f78" stop-opacity="0.42" />
+          <stop offset="100%" stop-color="#f79d79" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Wide volumetric sunbeam gradient -->
+        <linearGradient id="sunBeamGradient" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#fff5cf" stop-opacity="0.44" />
+          <stop offset="55%" stop-color="#ffe1a4" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#ffe1a4" stop-opacity="0" />
+        </linearGradient>
+
+        <!-- Solid/soft core of the sun -->
+        <linearGradient id="sunCoreGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fffbe6" />
+          <stop offset="55%" stop-color="#ffd37e" />
+          <stop offset="100%" stop-color="#f59873" />
+        </linearGradient>
+
+        <!-- Luminous sunlit cloud gradients -->
+        <linearGradient id="cloudWarmGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fffbf3" stop-opacity="0.92" />
+          <stop offset="65%" stop-color="#ffe1c8" stop-opacity="0.68" />
+          <stop offset="100%" stop-color="#f8be9f" stop-opacity="0.42" />
+        </linearGradient>
+
+        <!-- Bay water horizon gradient -->
+        <linearGradient id="horizonWaterGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ee9b7e" stop-opacity="0.56" />
+          <stop offset="22%" stop-color="#de7c6d" stop-opacity="0.64" />
+          <stop offset="100%" stop-color="#bd5f5c" stop-opacity="0.74" />
+        </linearGradient>
+
+        <!-- Clip region above the horizon line for the emerging sun -->
+        <clipPath id="aboveHorizonClip">
+          <rect x="0" y="0" width="1440" height="635" />
+        </clipPath>
+      </defs>
+
+      <!-- Soft ambient aura behind the sun -->
+      <circle
+        cx="720"
+        cy="605"
+        r="440"
+        fill="url(#sunGlowGradient)"
+        class="sun-rays-primary"
+      />
+
+      <!-- Broad volumetric dawn sunbeams fanning across the upper sky -->
+      <g class="sun-rays-beams" clip-path="url(#aboveHorizonClip)">
+        <polygon points="720,605 560,0 880,0" fill="url(#sunBeamGradient)" />
+        <polygon points="720,605 210,0 440,0" fill="url(#sunBeamGradient)" />
+        <polygon points="720,605 1000,0 1230,0" fill="url(#sunBeamGradient)" />
+        <polygon points="720,605 0,140 0,340" fill="url(#sunBeamGradient)" />
+        <polygon points="720,605 1440,140 1440,340" fill="url(#sunBeamGradient)" />
+      </g>
+
+      <!-- Primary expanding light rays radiating from the rising sun -->
+      <g class="sun-rays-primary" stroke="#fff7da" stroke-linecap="round" clip-path="url(#aboveHorizonClip)">
+        <line x1="720" y1="590" x2="720" y2="85" stroke-width="3.5" opacity="0.65" />
+        <line x1="720" y1="595" x2="515" y2="115" stroke-width="3" opacity="0.56" />
+        <line x1="720" y1="595" x2="925" y2="115" stroke-width="3" opacity="0.56" />
+        <line x1="720" y1="600" x2="325" y2="210" stroke-width="2.5" opacity="0.48" />
+        <line x1="720" y1="600" x2="1115" y2="210" stroke-width="2.5" opacity="0.48" />
+        <line x1="720" y1="610" x2="155" y2="355" stroke-width="2.2" opacity="0.4" />
+        <line x1="720" y1="610" x2="1285" y2="355" stroke-width="2.2" opacity="0.4" />
+        <line x1="720" y1="618" x2="45" y2="510" stroke-width="2" opacity="0.34" />
+        <line x1="720" y1="618" x2="1395" y2="510" stroke-width="2" opacity="0.34" />
+      </g>
+
+      <!-- Secondary alternating shimmer rays -->
+      <g class="sun-rays-secondary" stroke="#ffe8b0" stroke-linecap="round" clip-path="url(#aboveHorizonClip)">
+        <line x1="720" y1="592" x2="618" y2="95" stroke-width="2.2" opacity="0.5" />
+        <line x1="720" y1="592" x2="822" y2="95" stroke-width="2.2" opacity="0.5" />
+        <line x1="720" y1="598" x2="418" y2="155" stroke-width="2" opacity="0.44" />
+        <line x1="720" y1="598" x2="1022" y2="155" stroke-width="2" opacity="0.44" />
+        <line x1="720" y1="606" x2="235" y2="280" stroke-width="1.8" opacity="0.38" />
+        <line x1="720" y1="606" x2="1205" y2="280" stroke-width="1.8" opacity="0.38" />
+        <line x1="720" y1="614" x2="90" y2="430" stroke-width="1.8" opacity="0.32" />
+        <line x1="720" y1="614" x2="1350" y2="430" stroke-width="1.8" opacity="0.32" />
+      </g>
+
+      <!-- Rising sun emerging over the horizon line -->
+      <g clip-path="url(#aboveHorizonClip)">
+        <circle
+          cx="720"
+          cy="595"
+          r="134"
+          fill="url(#sunCoreGradient)"
+          class="sun-disc"
+        />
+      </g>
+
+      <!-- High atmospheric wispy cloud bank gliding gently -->
+      <g class="cloud-glide-high">
+        <path
+          d="M360,210 Q395,180 445,188 Q485,165 535,182 Q575,175 600,205 Z"
+          fill="url(#cloudWarmGradient)"
+          opacity="0.72"
+        />
+        <path
+          d="M840,195 Q875,168 925,176 Q965,155 1015,172 Q1055,166 1080,194 Z"
+          fill="url(#cloudWarmGradient)"
+          opacity="0.72"
+        />
+      </g>
+
+      <!-- Upper morning cloud bank gliding left to right -->
+      <g class="cloud-glide-left-to-right">
+        <path
+          d="M120,340 Q160,290 225,302 Q270,260 340,282 Q395,256 448,304 Q495,310 505,348 Z"
+          fill="url(#cloudWarmGradient)"
+        />
+        <path
+          d="M950,295 Q995,252 1055,266 Q1102,232 1165,256 Q1218,246 1255,288 Q1292,295 1298,324 Z"
+          fill="url(#cloudWarmGradient)"
+        />
+      </g>
+
+      <!-- Mid-level morning clouds gliding right to left -->
+      <g class="cloud-glide-right-to-left">
+        <path
+          d="M35,478 Q95,434 170,450 Q228,412 305,442 Q368,438 400,486 Z"
+          fill="url(#cloudWarmGradient)"
+        />
+        <path
+          d="M1025,456 Q1085,414 1165,432 Q1228,400 1300,430 Q1362,428 1398,474 Z"
+          fill="url(#cloudWarmGradient)"
+        />
+      </g>
+
+      <!-- Bay water horizon wash -->
+      <path
+        d="M0,635 Q360,628 720,635 T1440,635 L1440,900 L0,900 Z"
+        fill="url(#horizonWaterGradient)"
+      />
+    </svg>
+  </div>
+
+  <!-- =====================================================================
+       ANIMATED BAY WATER SURFACE & SHIMMERING HORIZON RIPPLES
+       ===================================================================== -->
+  <div class="water-surface-zone" aria-hidden="true">
+    <!-- Sunlit reflection path across the water -->
+    <div class="water-sun-path"></div>
+
+    <!-- Animated SVG water ripples spanning the bay horizon -->
+    <svg
+      viewBox="0 0 1440 260"
+      preserveAspectRatio="none"
+      class="h-full w-full"
+      role="presentation"
+    >
+      <defs>
+        <linearGradient id="rippleGoldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ffe7b3" stop-opacity="0" />
+          <stop offset="28%" stop-color="#ffe6ad" stop-opacity="0.55" />
+          <stop offset="50%" stop-color="#fff8dc" stop-opacity="0.95" />
+          <stop offset="72%" stop-color="#ffd38c" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#ffd38c" stop-opacity="0" />
+        </linearGradient>
+
+        <linearGradient id="rippleSoftGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ffd99e" stop-opacity="0" />
+          <stop offset="35%" stop-color="#ffe9be" stop-opacity="0.45" />
+          <stop offset="50%" stop-color="#fff4d2" stop-opacity="0.78" />
+          <stop offset="65%" stop-color="#ffe9be" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#ffd99e" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+
+      <!-- Horizon shimmer line -->
+      <ellipse cx="720" cy="14" rx="520" ry="2.5" fill="url(#rippleGoldGradient)" class="ripple-wave-1" />
+
+      <!-- Upper bay ripples near the horizon -->
+      <g class="ripple-wave-1">
+        <ellipse cx="720" cy="34" rx="280" ry="2.2" fill="url(#rippleGoldGradient)" />
+        <ellipse cx="540" cy="48" rx="140" ry="1.6" fill="url(#rippleSoftGradient)" />
+        <ellipse cx="900" cy="48" rx="140" ry="1.6" fill="url(#rippleSoftGradient)" />
+        <ellipse cx="720" cy="64" rx="340" ry="2.4" fill="url(#rippleGoldGradient)" />
+      </g>
+
+      <!-- Mid-bay shimmering wave crests -->
+      <g class="ripple-wave-2">
+        <ellipse cx="720" cy="88" rx="240" ry="2.2" fill="url(#rippleGoldGradient)" />
+        <ellipse cx="470" cy="108" rx="165" ry="1.8" fill="url(#rippleSoftGradient)" />
+        <ellipse cx="970" cy="108" rx="165" ry="1.8" fill="url(#rippleSoftGradient)" />
+        <ellipse cx="720" cy="130" rx="390" ry="2.6" fill="url(#rippleGoldGradient)" />
+      </g>
+
+      <!-- Foreground gentle water swells -->
+      <g class="ripple-wave-3">
+        <ellipse cx="720" cy="158" rx="310" ry="2.5" fill="url(#rippleGoldGradient)" />
+        <ellipse cx="600" cy="186" rx="190" ry="2" fill="url(#rippleSoftGradient)" />
+        <ellipse cx="840" cy="186" rx="190" ry="2" fill="url(#rippleSoftGradient)" />
+        <ellipse cx="720" cy="216" rx="440" ry="2.8" fill="url(#rippleGoldGradient)" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- =====================================================================
+       FOREGROUND EMBLEM & SINGLE-LINE ITALIC MESSAGE
+       ===================================================================== -->
+  <main class="relative z-10 flex w-full max-w-4xl flex-col items-center justify-center gap-7 text-center sm:gap-9">
+
+    <!-- Rising BAY.SF circular emblem with expanding golden radial backlight -->
+    <div class="bay-logo-stage">
+      <div class="bay-logo-halo" aria-hidden="true"></div>
+      <div class="bay-logo-circle">
+        <img
+          src="logo.JPG"
+          alt="Bay.SF Logo"
+          style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.035); display: block;"
+        />
+      </div>
+    </div>
+
+    <!-- Exact single-line Mathematical Bold Italic serif text with no quotes and no line breaks -->
+    <h1 class="italic-headline text-[clamp(1.1rem,4.1vw,3.15rem)] text-[#4a231e]">
+      𝒏𝒆𝒘 𝒕𝒉𝒊𝒏𝒈𝒔 𝒂𝒓𝒆 𝒐𝒏 𝒕𝒉𝒆 𝒉𝒐𝒓𝒊𝒛𝒐𝒏.
+    </h1>
+
+  </main>
+
+  <!-- =====================================================================
+       LIGHTWEIGHT CLIENT SCRIPT FOR RESIZE / ACCESSIBILITY POLISH
+       ===================================================================== -->
+  <script>
+    (function () {
+      try {
+        // Keep viewport height accurate across mobile browser address-bar shifts
+        const syncViewportHeight = () => {
+          document.documentElement.style.setProperty(
+            "--vh",
+            `${window.innerHeight * 0.01}px`
+          );
+        };
+
+        syncViewportHeight();
+        window.addEventListener("resize", syncViewportHeight, { passive: true });
+      } catch (err) {
+        // Fail gracefully if window or style properties are restricted
+        console.warn("Viewport sync skipped:", err);
+      }
+    })();
+  </script>
+</body>
+</html>
