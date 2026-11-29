@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Bay.SF</title>
+    <meta name="description" content="Reader-supported local journalism covering San Francisco neighborhoods, transit, microclimates, tides, and civic accountability.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="About Us | Bay.SF">
+    <meta property="og:description" content="Independent reporting across all 49 square miles of San Francisco: City Hall budgets, housing, transit, microclimates, and neighborhood voices.">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bay.SF — City Desk">
+    <meta name="twitter:description" content="Independent San Francisco &amp; Bay Area local reporting.">
+
+    <link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ["SF Pro Text", "SF Pro", "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"],
+                        serif: ["SF Pro Text", "SF Pro", "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"],
+                    },
+                    colors: {
+                        bay: {
+                            50: '#f0f7fb',
+                            100: '#e0eff8',
+                            500: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c2d48',
+                        },
+                        golden: {
+                            500: '#c93823',
+                            600: '#a82c1a',
+                        },
+                        sun: {
+                            100: '#fef3c7',
+                            400: '#f59e0b',
+                            500: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="site.css?v=reader-accounts">
+</head>
+<body class="bay-oled daybreak-bg min-h-screen text-stone-900 font-sans antialiased selection:bg-golden-500 selection:text-white">
+
+    <audio id="bg-music" loop preload="none">
+      <source src="bay-sf-theme.m4a" type="audio/mp4">
+    </audio>
+
+    <script>
+        document.addEventListener("error", event => {
+            const img = event.target;
+            if (!(img instanceof HTMLImageElement) || !img.hasAttribute("data-editorial-image")) return;
+            const fallback = 'data:image/webp;base64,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';
+            if (img.src === fallback) return;
+            img.alt = "";
+            img.src = fallback;
+            img.style.objectFit = "scale-down";
+            img.style.backgroundColor = "#f7e9d9";
+        }, true);
+
+        document.addEventListener("load", event => {
+            const img = event.target;
+            if (!(img instanceof HTMLImageElement) || !img.hasAttribute("data-editorial-image")) return;
+            if (img.src.startsWith("data:image/") && !img.alt) return;
+            img.style.removeProperty("object-fit");
+            img.style.removeProperty("background-color");
+        }, true);
+    </script>
+
+    <!-- Left-Hand Drawer Backdrop Scrim -->
+    <div id="left-drawer-scrim" onclick="closeStoriesDrawer()" class="fixed inset-0 z-50"></div>
+
+    <!-- Left-Hand Slide-Over Frosted-Glass Drawer -->
+    <aside id="stories-drawer" inert aria-label="Site Menu" aria-hidden="true" class="glass-modal flex flex-col justify-between overflow-y-auto">
+        <div>
+            <!-- Drawer Header -->
+            <div class="drawer-glass-header px-5 py-4 border-b flex items-center justify-between sticky top-0 z-20 backdrop-blur-md">
+                <div class="flex items-center gap-2.5">
+                    <img src="data:image/webp;base64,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" alt="Bay.SF Logo" class="w-9 h-9 rounded-full ring-2 ring-white shadow-xs">
+                    <span class="font-serif font-bold italic text-2xl text-stone-950 tracking-tight">Bay<span class="text-golden-500">.</span>SF</span>
+                </div>
+                <button type="button" onclick="closeStoriesDrawer()" aria-label="Close menu" class="w-8 h-8 rounded-xl bg-white/80 hover:bg-white text-stone-800 font-bold flex items-center justify-center border border-white transition cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Vertical Category & Section Stack with Sliding Pill -->
+            <div id="drawer-category-list" class="relative px-4 py-4 space-y-1">
+                <div id="drawer-sliding-pill"></div>
+<details class="drawer-group drawer-stagger"><summary class="drawer-link">Home</summary><div class="drawer-group-links">                <a class="drawer-stagger drawer-link drawer-home relative z-10 flex min-h-11 items-center rounded-xl px-3 py-2 font-semibold text-stone-950" href="index.html">
+                    <svg class="drawer-section-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8M6 10v10h12V10m-8 10v-6h4v6"/></svg>
+                    Go to homepage
+                </a>
+<a class="drawer-stagger drawer-link relative z-10 flex min-h-11 items-center rounded-xl px-3 py-2 font-semibold" href="about.html">About Us</a>
+<a class="drawer-stagger drawer-link relative z-10 flex min-h-11 items-center rounded-xl px-3 py-2 font-semibold" href="faq.html">FAQ</a>
+
+                </div></details>
+<details class="drawer-group drawer-stagger"><summary class="drawer-link">Stories &amp; Desks</summary><div class="drawer-group-links">
+
+                <button type="button" data-desk="All" onclick="selectDrawerCategory('All')" class="drawer-stagger drawer-link relative z-10 w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold text-stone-900 text-left cursor-pointer">
+                    <span class="inline-flex items-center gap-2.5">
+                        <svg class="w-4 h-4 text-stone-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                        <span>All Stories</span>
+                    </span>
+                    <span class="desk-check text-golden-500 font-bold">✓</span>
+                </button>
+
+                <button type="button" data-desk="City Hall & Budget" onclick="selectDrawerCategory('City Hall & Budget')" class="drawer-stagger drawer-link relative z-10 w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold text-stone-900 text-left cursor-pointer">
+                    <span class="inline-flex items-center gap-2.5">
+                        <svg class="w-4 h-4 text-bay-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M4 18h16M6 18V9m4 9V9m4 9V9m4 9V9M2 9l10-6 10 6"/></svg>
+                        <span>City Hall &amp; Budget</span>
+                    </span>
+                    <span class="desk-check hidden text-golden-500 font-bold">✓</span>
+                </button>
+
+                <button type="button" data-desk="Small Business" onclick="selectDrawerCategory('Small Business')" class="drawer-stagger drawer-link relative z-10 w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold text-stone-900 text-left cursor-pointer">
+                    <span class="inline-flex items-center gap-2.5">
+                        <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9l1-5h16l1 5M4 9v11h16V9M9 20v-6h6v6"/></svg>
+                        <span>Small Business</span>
+                    </span>
+                    <span class="desk-check hidden text-golden-500 font-bold">✓</span>
+                </button>
+
+                <button type="button" data-desk="Housing & Shelter" onclick="selectDrawerCategory('Housing & Shelter')" class="drawer-stagger drawer-link relative z-10 w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold text-stone-900 text-left cursor-pointer">
+                    <span class="inline-flex items-center gap-2.5">
+                        <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+                        <span>Housing &amp; Shelter</span>
+                    </span>
+                    <span class="desk-check hidden text-golden-500 font-bold">✓</span>
+                </button>
+
+                <button type="button" data-desk="Politics & Ethics" onclick="selectDrawerCategory('Politics & Ethics')" class="drawer-stagger drawer-link relative z-10 w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold text-stone-900 text-left cursor-pointer">
+                    <span class="inline-flex items-center gap-2.5">
+                        <svg class="w-4 h-4 text-purple-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v18m-7-4l3-6 3 6H5zm11 0l3-6 3 6h-6zM4 7h16"/></svg>
+                        <span>Politics &amp; Ethics</span>
+                    </span>
+                    <span class="desk-check hidden text-golden-500 font-bold">✓</span>
+                </button>
+
+                <a class="drawer-stagger drawer-link relative z-10 flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-semibold" href="recall-daniel-lurie.html">
+                    <svg class="drawer-section-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-5 9 5H3Zm2 11h14M6 12v5m4-5v5m4-5v5m4-5v5"/></svg>
+                    Recall Daniel Lurie
+                </a>
+
+                <button type="button" data-desk="Opinion" onclick="selectDrawerCategory('Opinion')" class="drawer-stagger drawer-link relative z-10 w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold text-stone-900 text-left cursor-pointer">
+                    <span class="inline-flex items-center gap-2.5">
+                        <svg class="w-4 h-4 text-golden-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536M9 11l6.586-6.586a2 2 0 112.828 2.828L11.828 13.828a2 2 0 01-1.414.586H8v-2.414a2 2 0 01.586-1.414z"/></svg>
+                        <span>Opinion &amp; Voices</span>
+                    </span>
+                    <span class="desk-check hidden text-golden-500 font-bold">✓</span>
+                </button>
+
+                <details class="drawer-stagger queer-drawer">
+                    <summary class="drawer-link"><svg class="drawer-section-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 18 0M6 12a6 6 0 0 1 12 0M9 12a3 3 0 0 1 6 0M12 12v7"/></svg><span>LGBTQ+ Desk</span><span class="queer-chevron" aria-hidden="true">⌄</span></summary>
+                    <a class="drawer-link" href="lgbtq.html">Desk overview</a>
+                    <a class="drawer-link" href="lgbtq.html#rights-policy">Rights &amp; city policy</a>
+                    <a class="drawer-link" href="lgbtq.html#housing-safety">Housing &amp; safety</a>
+                    <a class="drawer-link" href="lgbtq.html#health-access">Health &amp; care access</a>
+                    <details class="queer-drawer trans-drawer">
+                        <summary class="drawer-link"><span>Trans Stories</span><span class="queer-chevron" aria-hidden="true">⌄</span></summary>
+                        <a class="drawer-link" href="trans-stories.html">Trans Stories overview</a>
+                        <a class="drawer-link" href="trans-stories.html#health-care">Gender-affirming care</a>
+                        <a class="drawer-link" href="trans-stories.html#housing-work">Housing &amp; work</a>
+                        <a class="drawer-link" href="trans-stories.html#rights-policy">Rights &amp; public policy</a>
+                        <a class="drawer-link" href="trans-stories.html#safety-justice">Safety &amp; justice</a>
+                        <a class="drawer-link" href="trans-stories.html#youth-schools">Youth, schools &amp; families</a>
+                        <a class="drawer-link" href="trans-stories.html#culture-voices">Culture &amp; community voices</a>
+                    </details>
+                    <a class="drawer-link" href="lgbtq.html#youth-families">Youth &amp; families</a>
+                    <a class="drawer-link" href="lgbtq.html#culture-history">Culture &amp; history</a>
+                </details>
+
+                </div></details>
+<details class="drawer-group drawer-stagger"><summary class="drawer-link">Sections &amp; Local Tools</summary><div class="drawer-group-links">
+
+                <a href="follow-the-money.html"
+                    class="money-drawer-link drawer-stagger drawer-link relative z-10 flex min-h-11 w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-stone-900 hover:bg-white/60 focus-visible:outline focus-visible:outline-2">
+                    <svg aria-hidden="true" class="h-4 w-4 text-bay-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M7 12h.01M17 12h.01"/>
+                    </svg>
+                    Follow the Money
+                </a>
+
+                <a class="drawer-stagger drawer-link flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-semibold hover:bg-white/60" href="weather.html"><svg class="drawer-section-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>Weather</a>
+                <a class="drawer-stagger drawer-link flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-semibold hover:bg-white/60" href="radio.html"><svg class="drawer-section-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="m5 8 14-5M7 12h4m-4 4h4"/><circle cx="16" cy="14" r="2"/></svg>Live Radio</a>
+
+                <a class="drawer-stagger drawer-link flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-semibold hover:bg-white/60" href="feed.html"><svg class="drawer-section-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 10h16M4 15h16M4 20h10"/></svg>The Feed</a>
+
+                <a class="drawer-stagger drawer-link flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-semibold hover:bg-white/60" href="bay-lens.html"><svg class="drawer-section-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3"/><path d="m8 6 2-3h4l2 3"/></svg>Bay Lens</a>
+
+                <a class="drawer-stagger drawer-link flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-semibold hover:bg-white/60" href="community-resources.html"><svg class="drawer-section-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m2-14a3 3 0 0 1 0 6m4 8v-2a5 5 0 0 0-4-5"/></svg>Community Resources</a>
+                <a class="drawer-stagger drawer-link flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-semibold hover:bg-white/60" href="resources.html"><svg class="drawer-section-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h7l2 2h9v11H3zM3 7V4h7l2 2h8"/></svg>Emergency Resources</a>
+                <a class="drawer-stagger drawer-link flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-semibold hover:bg-white/60" href="tips.html"><svg class="drawer-section-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4zM8 8h8m-8 4h5"/></svg>Submit a News Tip</a>
+            <div class="drawer-stagger queer-civic" aria-label="LGBTQ+ resources"><a class="drawer-link" href="lgbtq-community-resources.html"><svg class="drawer-section-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 18 0M6 12a6 6 0 0 1 12 0M9 12a3 3 0 0 1 6 0M12 12v7"/></svg>LGBTQ+ Community Resources</a><a class="drawer-link" href="lgbtq-emergency-resources.html"><svg class="drawer-section-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 18 0M6 12a6 6 0 0 1 12 0M9 12a3 3 0 0 1 6 0M12 12v7"/></svg>LGBTQ+ Emergency Resources</a></div>
+        </div></details>
+                <a class="drawer-link drawer-standalone drawer-stagger" href="subscribe.html">Subscribe</a>
+                <a class="drawer-link drawer-standalone drawer-stagger" href="donate.html">Donate</a>
+                <a class="drawer-link drawer-standalone drawer-stagger" href="download-app.html">Download App</a>
+</div>
+
+        <!-- Site Info Pinned at Bottom of Drawer -->
+        <div class="drawer-glass-footer px-4 py-4 border-t space-y-1">
+            <details class="drawer-group">
+                <summary class="drawer-link">Profile</summary>
+                <a class="drawer-link flex items-center px-3" href="profile.html">Reader Profile</a>
+            </details>
+            <details class="drawer-group">
+                <summary class="drawer-link">Settings</summary>
+                <label class="flex min-h-11 items-center gap-2 px-3 text-sm">
+                    <input id="drawer-reduce-motion" data-menu-motion type="checkbox"> Reduce menu animations
+                </label>
+            </details>
+            <p class="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-stone-600">Site Info</p>
+            <a class="drawer-stagger drawer-link flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-semibold hover:bg-white/60" aria-current="page" href="about.html"><svg class="drawer-section-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></svg>About Us</a>
+            <a class="drawer-stagger drawer-link flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-semibold hover:bg-white/60" href="contact.html"><svg class="drawer-section-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact Us</a>
+        </div>
+    </aside>
+
+    <!-- Breaking News Ticker -->
+    <div class="glass-surface border-b text-stone-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="flex items-center gap-3 overflow-hidden">
+                <span class="inline-flex items-center gap-1.5 bg-golden-500 text-white font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full text-[11px] shrink-0 shadow-xs">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                    Live Alert
+                </span>
+                <p id="ticker-text" class="truncate font-semibold text-stone-800 transition-opacity duration-300">
+                    PaySF.org FY 2026 payroll confirms five Mayor's Office comms staffers cost taxpayers $975,500.97 alongside $1.22M in private PR spend.
+                </p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="cycleTicker(-1)" aria-label="Previous alert" class="p-1.5 rounded-lg hover:bg-white/60 text-stone-600 hover:text-stone-950 transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button type="button" onclick="cycleTicker(1)" aria-label="Next alert" class="p-1.5 rounded-lg hover:bg-white/60 text-stone-600 hover:text-stone-950 transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="h-1 w-full bg-gradient-to-r from-sun-400 via-golden-500 to-bay-500"></div>
+    </div>
+
+    <!-- Masthead & Sticky Navigation -->
+    <header id="site-header" class="glass-surface border-b sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <!-- Top Masthead Row -->
+            <div class="masthead-centered">
+                <div class="masthead-identity">
+                    <div class="masthead-brand-climate">
+                        <a href="index.html" class="masthead-home flex items-center gap-3 group">
+                            <img src="data:image/webp;base64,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" alt="Bay.SF Logo" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-sm ring-2 ring-white/90 group-hover:rotate-[-4deg] group-hover:scale-105 transition duration-300 shrink-0">
+                            <div>
+                                <div class="flex items-baseline gap-2">
+                                    <span class="font-serif font-bold text-3xl sm:text-4xl tracking-tight text-stone-950">Bay<span class="text-golden-500">.</span>SF</span>
+                                    <span class="text-[11px] font-bold uppercase tracking-widest text-golden-500 bg-white/75 border border-white px-2 py-0.5 rounded-full">City Desk</span>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="masthead-brand-meta flex flex-wrap items-center gap-2 mt-1">
+                            <p id="current-date" class="text-xs text-stone-700 font-medium">Saturday, November 28, 2026 • San Francisco, CA</p>
+                            <!-- Live Micro-Climate Interactive Pill -->
+                            <div class="masthead-climate-control">
+                                <button type="button" id="microclimate-pill" aria-controls="microclimate-popover" aria-expanded="false" onclick="toggleMicroclimatePopover()" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/70 hover:bg-white/95 border border-white text-[11px] font-semibold text-stone-900 shadow-xs transition cursor-pointer">
+                                    <span id="mc-pill-icon">🌫️</span>
+                                    <span id="mc-pill-text">Civic Center: 60°F • 9 mph</span>
+                                    <svg class="w-3 h-3 text-stone-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                                </button>
+                                <!-- Micro-Climate Popover -->
+                                <div id="microclimate-popover" class="hidden absolute left-0 mt-2 w-80 sm:w-96 glass-modal rounded-2xl p-4 z-50 text-xs">
+                                    <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-white/70">
+                                        <span class="font-bold uppercase tracking-wider text-bay-700">Live SF Micro-Climates</span>
+                                        <span class="text-[11px] text-stone-500">Open-Meteo Live</span>
+                                    </div>
+                                    <div id="mc-popover-list" class="space-y-1.5"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search & Top Action Pills -->
+                <div class="masthead-actions">
+                    <form action="index.html" method="get" role="search" class="masthead-search relative flex-1 sm:w-56 min-w-[175px]">
+                        <input
+                            type="search"
+                            id="search-input"
+                            name="q"
+                            oninput="handleSearch(this.value)"
+                            placeholder="Search neighborhoods, transit..."
+                            aria-label="Search stories, neighborhoods, or transit"
+                            class="w-full pl-9 pr-3 py-2 text-sm bg-white/65 border border-white/80 focus:border-white focus:bg-white/95 text-stone-900 placeholder:text-stone-500 rounded-xl outline-none transition shadow-inner"
+                        >
+                        <svg class="w-4 h-4 text-stone-500 absolute left-3 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </form>
+                    <div class="masthead-action-group">
+                        <a href="tips.html" class="touch-action touch-primary">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                            Submit News Tip
+                        </a>
+                        <a class="touch-action touch-secondary" href="subscribe.html">Subscribe</a>
+                        <a class="touch-action touch-support" href="donate.html">Donate</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Single Top-Left Menu Button Bar -->
+            
+        </div>
+    </header>
+<nav aria-label="Primary Navigation" class="masthead-command-bar">
+                <div class="masthead-menu-group">
+                    <button type="button" id="all-stories-btn" onclick="openStoriesDrawer()" aria-expanded="false" aria-controls="stories-drawer" class="touch-action touch-menu">
+                        <svg class="w-4 h-4 text-stone-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                        <span>Menu</span>
+                    </button>
+                    <span id="active-desk-badge" class="sr-only" role="status">
+                        <span id="stories-btn-icon" class="inline-flex items-center text-golden-500">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                        </span>
+                        <span id="stories-btn-label">All Stories</span>
+                    </span>
+                </div>
+                <details id="page-profile-panel" class="dock-profile">
+                    <summary class="touch-action touch-profile" aria-label="Profile" title="Profile">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 20v-1a6.5 6.5 0 0 1 13 0v1"/></svg>
+                    </summary>
+                    <div class="dock-profile-options glass-modal" role="region" aria-label="Bay.SF profile">
+                        <h2 data-reader-name>Guest reader</h2>
+                        <nav class="reader-profile-links" aria-label="Reader menu">
+                            <a class="touch-action touch-primary" href="profile.html">Reader Profile</a>
+                            <a class="touch-action touch-secondary" href="profile.html#reader-settings">Preferences</a>
+                            <a class="touch-action touch-secondary" href="subscribe.html">Subscribe</a>
+                        </nav>
+                    </div>
+                </details>
+                <details id="page-audio-panel" class="relative">
+                    <summary class="touch-action touch-audio" aria-label="Page Audio" title="Page Audio">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9zm13 0a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg>
+                    </summary>
+                    <div class="touch-audio-options glass-modal" role="region" aria-label="Page Audio player">
+                        <div class="audio-cover" aria-hidden="true"><span>Bay.SF</span></div>
+                        <div class="audio-now">
+                            <div><p id="audio-title">Bay.SF theme</p><p id="audio-artist"></p></div></div>
+                        <div id="audio-transport" class="audio-transport" role="group" aria-label="Playback position"><div class="audio-progress">
+                                <input id="audio-seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Seek playback" disabled>
+                                <div class="audio-time"><span id="audio-elapsed">0:00</span><span id="audio-duration">—</span></div>
+                            </div></div>
+                        <p id="audio-live-status" class="audio-live-status" hidden><span class="audio-live-badge">LIVE</span><span>Joins the broadcast in progress</span></p>
+                        <div class="audio-controls" role="group" aria-label="Playback controls">
+                            <button id="audio-back" type="button" aria-label="Back 10 seconds" disabled>↶ 10</button>
+                            <button id="audio-toggle" type="button" aria-label="Play Bay.SF theme">
+                                <svg class="audio-play" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                                <svg class="audio-pause" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+                            </button>
+                            <button id="audio-forward" type="button" aria-label="Forward 10 seconds" disabled>10 ↷</button>
+                        </div>
+                        <details id="audio-radio-group" class="audio-source-group">
+                            <summary class="audio-source-toggle">
+                                <span>Live Radio <strong class="audio-live-badge">LIVE</strong></span>
+                                <span class="audio-chevron" aria-hidden="true"></span>
+                            </summary>
+                            <div class="audio-track-list" role="group" aria-label="Live stations">
+                                <button type="button" class="audio-track" data-track="radio" aria-pressed="false"><span>Live Radio</span><small>KQED 88.5 FM</small></button>
+                            </div>
+                        </details>
+                        <details id="audio-music-group" class="audio-source-group is-current">
+                            <summary class="audio-source-toggle">
+                                <span><span id="audio-music-label">Bay.SF theme</span><small class="audio-source-note">Bay.SF Favorites</small></span>
+                                <span class="audio-chevron" aria-hidden="true"></span>
+                            </summary>
+                            <div class="audio-track-list" role="group" aria-label="Bay.SF Favorites">
+                                <button type="button" class="audio-track" data-track="" aria-pressed="true"><span>Bay.SF theme</span><small></small></button>
+                                <button type="button" class="audio-track" data-track="bay-sf-Passion-intro.m4a" aria-pressed="false"><span>Passion</span><small>Milky Chance</small></button>
+                                <button type="button" class="audio-track" data-track="bay-sf-Sweet Oh-Child.m4a" aria-pressed="false"><span>Sweet Child O’ Mine</span><small>The Piano Guys</small></button>
+                                <button type="button" class="audio-track" data-track="bay-sf-Summer.m4a" aria-pressed="false"><span>Summer</span><small>Symphoniacs</small></button>
+                                <button type="button" class="audio-track" data-track="bay-sf-lights-are-on-teaser.m4a" aria-pressed="false"><span>Lights Are On (teaser)</span><small></small></button>
+                            </div>
+                        </details>
+                        <p id="page-audio-status" role="status"></p>
+                    </div>
+                </details>
+            </nav>
+
+    <!-- Main Editorial Content -->
+    <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12 transition"><audio id="live-radio" preload="none" src="https://streams.kqed.org/kqedradio.mp3"></audio><p id="radio-error" hidden></p><div id="about-us" class="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-bay-700">Editorial Mission</span>
+                <h1 class="font-serif font-bold text-2xl sm:text-3xl text-stone-950">About Bay.SF</h1>
+                <p class="text-sm sm:text-base text-stone-800 leading-relaxed">
+                    <strong>Bay.SF</strong> is an independent, reader-supported local newsroom built on a simple standard: <em>The Protective Neighbor</em>. We pair on-the-ground San Francisco neighborhood reporting with primary public records—PaySF.org payroll databases, FEC campaign filings, SF.gov Point-in-Time shelter counts, and Sunshine Ordinance rulings.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
+                    <div class="glass-inner rounded-2xl p-3.5">
+                        <p class="font-bold text-stone-950">Primary-Source Receipts</p>
+                        <p class="text-stone-700 mt-1">Every investigative claim links directly to public budgets, audits, or official records.</p>
+                    </div>
+                    <div class="glass-inner rounded-2xl p-3.5">
+                        <p class="font-bold text-stone-950">Actionable Utility</p>
+                        <p class="text-stone-700 mt-1">Every dispatch closes with verified hotlines, clinics, and civic deadlines neighbors can use today.</p>
+                    </div>
+                </div>
+            </div><p class="text-sm"><a href="tips.html" class="inline-flex min-h-11 items-center font-semibold underline">Share a news tip with Bay.SF</a></p></main>
+
+    <!-- Footer -->
+    <footer class="glass-surface border-t mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div class="flex items-start gap-3">
+                <img src="data:image/webp;base64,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" alt="Bay.SF Logo" class="w-11 h-11 rounded-full shrink-0 ring-2 ring-white">
+                <div>
+                    <span class="font-serif font-bold text-2xl text-stone-950">Bay<span class="text-golden-500">.</span>SF</span>
+                    <p class="text-xs text-stone-700 mt-1 max-w-md">
+                        Reader-supported local journalism covering all 49 square miles of San Francisco and the greater Bay Area.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 mt-2 text-xs font-semibold text-stone-700">
+                        <a href="https://www.tiktok.com/@baydotsf" target="_blank" rel="noopener noreferrer" class="hover:text-golden-500 transition">TikTok</a>
+                        <span>•</span>
+                        <a href="https://www.youtube.com/@baydotsf" target="_blank" rel="noopener noreferrer" class="hover:text-golden-500 transition">YouTube</a>
+                        <span>•</span>
+                        <a href="https://www.instagram.com/baydotsf/" target="_blank" rel="noopener noreferrer" class="hover:text-golden-500 transition">Instagram</a>
+                        <span>•</span>
+                        <a href="https://x.com/baydotsf" target="_blank" rel="noopener noreferrer" class="hover:text-golden-500 transition">X</a>
+                        <span>•</span>
+                        <a href="https://www.threads.net/@baydotsf" target="_blank" rel="noopener noreferrer" class="hover:text-golden-500 transition">Threads</a>
+                        <span>•</span>
+                        <a href="https://bsky.app/profile/baydotsf.bsky.social" target="_blank" rel="noopener noreferrer" class="hover:text-golden-500 transition">Bluesky</a>
+                    </div>
+                </div>
+            </div>
+            <nav aria-label="Footer" class="flex flex-wrap gap-x-4 text-sm font-semibold text-stone-700">
+                <a class="inline-flex min-h-11 items-center underline" href="index.html">Home</a>
+                <a class="inline-flex min-h-11 items-center underline" href="follow-the-money.html">Follow the Money</a>
+                <a class="inline-flex min-h-11 items-center underline" href="radio.html">Live Radio</a>
+                <a class="inline-flex min-h-11 items-center underline" href="weather.html">Weather</a>
+                <a class="inline-flex min-h-11 items-center underline" href="feed.html">The Feed</a>
+                <a class="inline-flex min-h-11 items-center underline" href="bay-lens.html">Bay Lens</a>
+                <a class="inline-flex min-h-11 items-center underline" href="community-resources.html">Community Resources</a>
+                <a class="inline-flex min-h-11 items-center underline" href="resources.html">Emergency Resources</a>
+                <a class="inline-flex min-h-11 items-center underline" href="about.html">About Us</a>
+                <a class="inline-flex min-h-11 items-center underline" href="contact.html">Contact Us</a>
+                <a class="inline-flex min-h-11 items-center underline" href="tips.html">Submit a News Tip</a>
+            <a class="inline-flex min-h-11 items-center underline" href="lgbtq.html">LGBTQ+ Desk</a>
+                <a class="inline-flex min-h-11 items-center underline" href="lgbtq-community-resources.html">LGBTQ+ Community Resources</a>
+                <a class="inline-flex min-h-11 items-center underline" href="lgbtq-emergency-resources.html">LGBTQ+ Emergency Resources</a>
+                
+<a class="inline-flex min-h-11 items-center font-semibold underline" href="faq.html">FAQ</a>
+</nav>
+        </div>
+    </footer>
+
+    <!-- Full Article Reader Modal -->
+    <div id="article-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-50 bg-stone-950/35 backdrop-blur-md overflow-y-auto p-4 sm:p-6 flex items-start justify-center">
+        <div class="glass-modal rounded-3xl max-w-3xl w-full my-6 sm:my-10 overflow-hidden">
+            <div class="px-6 py-4 border-b border-white/70 flex items-center justify-between gap-4 bg-white/50">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span id="modal-category" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-bay-100 text-bay-900"></span>
+                    <span id="modal-neighborhood" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/80 text-stone-800 border border-white"></span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" id="copy-link-btn" onclick="copyArticleLink()" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-white/80 hover:bg-white text-stone-800 border border-white transition cursor-pointer">Copy Link</button>
+                    <button type="button" onclick="closeArticleModal()" aria-label="Close article" class="p-1.5 rounded-xl bg-white/80 hover:bg-white text-stone-700 hover:text-stone-950 transition cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6 sm:p-8 space-y-5">
+                <div id="modal-money-banner" class="money-masthead" hidden></div>
+                <a id="full-story-link" href="feed.html" class="inline-flex min-h-11 items-center font-semibold underline text-bay-900">Open full story</a>
+                <h2 id="modal-title" class="font-serif font-bold text-2xl sm:text-3xl text-stone-950 leading-tight"></h2>
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-600 border-b border-white/60 pb-4">
+                    <span id="modal-author" class="font-semibold text-stone-900"></span>
+                    <span>•</span>
+                    <span id="modal-date"></span>
+                    <span>•</span>
+                    <span id="modal-readtime" class="font-semibold text-bay-700"></span>
+                </div>
+                <figure class="space-y-2">
+                    <img data-editorial-image id="modal-image" src="" alt="" class="w-full h-64 sm:h-80 object-cover rounded-2xl bg-stone-100">
+                    <figcaption id="modal-caption" class="text-xs text-stone-600 italic"></figcaption>
+                </figure>
+                <div id="modal-content" class="space-y-4 text-stone-800 text-base sm:text-[17px] leading-relaxed font-sans"></div>
+                <div class="pt-4 border-t border-white/60 flex items-center justify-between gap-4">
+                    <span class="text-xs text-stone-600">Bay.SF City Desk • Independent Local Reporting</span>
+                    <button type="button" onclick="closeArticleModal()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-stone-900 hover:bg-golden-500 text-white transition cursor-pointer">Back to Dispatches</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Newsletter Modal -->
+    <div id="newsletter-modal" role="dialog" aria-modal="true" aria-labelledby="newsletter-title" class="hidden fixed inset-0 z-50 bg-stone-950/35 backdrop-blur-md p-4 flex items-center justify-center">
+        <div class="glass-modal rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-4">
+            <div class="flex items-start justify-between">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-bay-700">Bay.SF Dispatches</span>
+                    <h2 id="newsletter-title" class="font-serif font-bold text-2xl text-stone-950 mt-0.5">Subscribe to Bay.SF</h2>
+                </div>
+                <button type="button" onclick="closeNewsletterModal()" aria-label="Close newsletter modal" class="p-1.5 rounded-xl bg-white/80 hover:bg-white text-stone-700 cursor-pointer">✕</button>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">Get City Hall receipts, neighborhood housing alerts, and SF Flood Prep updates delivered straight to your inbox.</p>
+            <div class="flex gap-2 text-xs font-semibold">
+                <button type="button" id="nl-daily-btn" onclick="setNewsletterCadence('Daily')" class="flex-1 py-2 rounded-xl bg-stone-900 text-white cursor-pointer">Daily Briefing</button>
+                <button type="button" id="nl-weekly-btn" onclick="setNewsletterCadence('Weekly')" class="flex-1 py-2 rounded-xl bg-white/75 border border-white text-stone-800 cursor-pointer">Weekly Digest</button>
+            </div>
+            <form id="newsletter-form" onsubmit="submitNewsletter(event)" class="space-y-3">
+                <input type="email" id="newsletter-email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 text-sm bg-white/80 border border-white rounded-xl outline-none focus:bg-white text-stone-900">
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-golden-500 hover:bg-golden-600 text-white text-sm font-semibold transition cursor-pointer">Subscribe Free</button>
+            </form>
+            <div id="newsletter-confirmation" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold"></div>
+        </div>
+    </div>
+
+    <!-- Donate Modal -->
+    <div id="donate-modal" role="dialog" aria-modal="true" aria-labelledby="donate-title" class="hidden fixed inset-0 z-50 bg-stone-950/35 backdrop-blur-md p-4 flex items-center justify-center">
+        <div class="glass-modal rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-4">
+            <div class="flex items-start justify-between">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-golden-500">Reader-Supported</span>
+                    <h2 id="donate-title" class="font-serif font-bold text-2xl text-stone-950 mt-0.5">Support Bay.SF</h2>
+                </div>
+                <button type="button" onclick="closeDonateModal()" aria-label="Close donate modal" class="p-1.5 rounded-xl bg-white/80 hover:bg-white text-stone-700 cursor-pointer">✕</button>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-700">100% of reader contributions fund independent public-records journalism across San Francisco.</p>
+            <div class="flex gap-2 text-xs font-semibold">
+                <button type="button" id="don-monthly-btn" onclick="setDonateFreq('Monthly')" class="flex-1 py-2 rounded-xl bg-stone-900 text-white cursor-pointer">Monthly</button>
+                <button type="button" id="don-once-btn" onclick="setDonateFreq('One-Time')" class="flex-1 py-2 rounded-xl bg-white/75 border border-white text-stone-800 cursor-pointer">One-Time</button>
+            </div>
+            <div class="grid grid-cols-4 gap-2 text-xs font-bold">
+                <button type="button" onclick="selectDonateTier(5)" class="don-tier-btn py-2.5 rounded-xl bg-white/75 border border-white text-stone-900 hover:bg-white cursor-pointer">$5</button>
+                <button type="button" onclick="selectDonateTier(15)" class="don-tier-btn py-2.5 rounded-xl bg-stone-900 text-white cursor-pointer">$15</button>
+                <button type="button" onclick="selectDonateTier(50)" class="don-tier-btn py-2.5 rounded-xl bg-white/75 border border-white text-stone-900 hover:bg-white cursor-pointer">$50</button>
+                <button type="button" onclick="selectDonateTier('Custom')" class="don-tier-btn py-2.5 rounded-xl bg-white/75 border border-white text-stone-900 hover:bg-white cursor-pointer">Custom</button>
+            </div>
+            <input type="number" id="donate-custom-input" min="1" placeholder="Enter custom amount ($)" class="hidden w-full px-3.5 py-2 text-sm bg-white/80 border border-white rounded-xl outline-none text-stone-900">
+            <button type="button" onclick="submitDonation()" class="w-full py-2.5 rounded-xl bg-golden-500 hover:bg-golden-600 text-white text-sm font-semibold transition cursor-pointer">
+                Continue with <span id="donate-cta-label">$15 / Monthly</span>
+            </button>
+            <div id="donate-confirmation" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold"></div>
+        </div>
+    </div>
+
+    <!-- Bay Lens Lightbox Modal -->
+    <div id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-md p-4 sm:p-6 flex items-center justify-center">
+        <div class="glass-modal rounded-3xl max-w-3xl w-full overflow-hidden">
+            <div class="px-5 py-3 border-b border-white/70 flex items-center justify-between bg-white/50">
+                <span id="lightbox-loc" class="text-xs font-bold uppercase tracking-wider text-bay-700"></span>
+                <button type="button" onclick="closeLightbox()" aria-label="Close lightbox" class="p-1.5 rounded-xl bg-white/80 hover:bg-white text-stone-800 cursor-pointer">✕</button>
+            </div>
+            <img data-editorial-image id="lightbox-img" src="" alt="" class="w-full max-h-[65vh] object-contain bg-stone-900/5">
+            <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <p id="lightbox-caption" class="text-sm text-stone-800 font-medium"></p>
+                <span id="lightbox-credit" class="text-xs text-stone-600 shrink-0 font-semibold"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="site.js?v=reader-accounts"></script>
+    <script type="module" src="profile-auth.js"></script>
+</body>
+</html>
