@@ -673,22 +673,16 @@
             <aside id="homepage-sidebar" aria-label="Bay.SF quick tools" class="lg:col-span-4 space-y-4">
 
                 <div class="quick-tools-panel">
-                <!-- Live Muni / BART Transit Pulse Bar -->
-        <section id="transit-pulse" aria-label="Live Transit Pulse" class="quick-tools-item space-y-3 text-sm">
-            <div class="flex items-center gap-2 font-bold uppercase tracking-wider text-stone-800">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>SF Transit Pulse</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-1 rounded-full glass-inner font-semibold text-stone-800">🚇 Muni N/L: <span class="text-emerald-700">On Time (7–9m)</span></span>
-                <span class="px-2.5 py-1 rounded-full glass-inner font-semibold text-stone-800">🚆 BART Transbay: <span class="text-amber-700">15m Delay</span></span>
-                <span class="px-2.5 py-1 rounded-full glass-inner font-semibold text-stone-800">🌉 Bay Bridge I-80: <span class="text-emerald-700">Clear (18m)</span></span>
-                <span class="px-2.5 py-1 rounded-full glass-inner font-semibold text-stone-800">⛴️ GG Ferry: <span class="text-emerald-700">Active</span></span>
-            </div>
-            <button type="button" onclick="refreshTransit()" id="refresh-transit-btn" class="text-xs font-semibold px-3 py-1 rounded-lg bg-white/75 hover:bg-white border border-white text-stone-800 transition cursor-pointer">
-                Refresh Pulse
-            </button>
-        </section>
+                <section id="transit-pulse" aria-labelledby="transit-pulse-heading" class="quick-tools-item space-y-3 text-sm">
+                    <h2 id="transit-pulse-heading" class="font-serif font-bold text-xl">Transit updates</h2>
+                    <p class="text-sm text-stone-700">For current service and traffic, check the agencies directly.</p>
+                    <ul class="m-0 list-none flex flex-wrap gap-2 p-0">
+                        <li><a class="inline-flex min-h-11 items-center rounded-full glass-inner px-3 py-1 font-semibold text-stone-800 underline underline-offset-4" href="https://www.sfmta.com/getting-around/muni/muni-alerts">Muni alerts</a></li>
+                        <li><a class="inline-flex min-h-11 items-center rounded-full glass-inner px-3 py-1 font-semibold text-stone-800 underline underline-offset-4" href="https://www.bart.gov/schedules/advisories">BART advisories</a></li>
+                        <li><a class="inline-flex min-h-11 items-center rounded-full glass-inner px-3 py-1 font-semibold text-stone-800 underline underline-offset-4" href="https://quickmap.dot.ca.gov/">Bay Bridge traffic</a></li>
+                        <li><a class="inline-flex min-h-11 items-center rounded-full glass-inner px-3 py-1 font-semibold text-stone-800 underline underline-offset-4" href="https://www.goldengate.org/ferry/riding-the-ferry/customer-service/service-alerts/">Golden Gate Ferry alerts</a></li>
+                    </ul>
+                </section>
 
                 <section aria-labelledby="radio-heading" class="quick-tools-item">
                     <h2 id="radio-heading" class="font-serif font-bold text-xl">The Bay Dial</h2>
