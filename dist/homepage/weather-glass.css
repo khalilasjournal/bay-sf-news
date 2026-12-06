@@ -1,0 +1,234 @@
+/* Keep forecast controls in the same blue family as the weather dashboard. */
+body.wx-page {
+ --wx-gap-top:#352229;
+ --wx-gap-mid:#273243;
+ --wx-control-track:#17283b;
+ --wx-control-ink:#e5f1fc;
+ --wx-control-active-ink:#f5fbff;
+ --wx-control-hover:#294560;
+ --wx-control-focus:#e0f0ff;
+ --wx-tab-selection:#345574;
+ --wx-picker-surface:#29435d;
+ --wx-control-edge:#0d1726a6;
+ --wx-control-reflection:#d3e8ff19;
+ --wx-control-sheen:#daeaff10;
+}
+html[data-resolved-theme="light"] body.wx-page {
+ --wx-gap-top:#f1ded1;
+ --wx-gap-mid:#edebeb;
+ --wx-control-track:#c5d8e8;
+ --wx-control-ink:#273c52;
+ --wx-control-active-ink:#152b42;
+ --wx-control-hover:#b0c8dc;
+ --wx-control-focus:#234f78;
+ --wx-tab-selection:#f3faff;
+ --wx-picker-surface:#eaf3ff;
+ --wx-control-edge:#375b774d;
+ --wx-control-reflection:#fff9;
+ --wx-control-sheen:#fff5;
+}
+html[data-theme-mode="dynamic"] body.wx-page {
+ --wx-gap-top:#312732;
+ --wx-gap-mid:#303951;
+ --wx-control-track:#26283f;
+ --wx-control-ink:#e1eaff;
+ --wx-control-active-ink:#fbf8ff;
+ --wx-control-hover:#343c5b;
+ --wx-control-focus:#e7e3ff;
+ --wx-tab-selection:#434c72;
+ --wx-picker-surface:#3b4268;
+ --wx-control-edge:#180f2ba8;
+ --wx-control-reflection:#ddd0ff20;
+ --wx-control-sheen:#c9d8ff10;
+}
+
+/* Fill the masthead-to-card space without changing layout. */
+html body.wx-page #top {position:relative;isolation:isolate}
+html body.wx-page #top::before {
+ content:"";position:absolute;inset:0 0 auto;block-size:clamp(6rem,18vw,11rem);z-index:-1;pointer-events:none;
+ background:linear-gradient(180deg,var(--wx-gap-top) 0%,var(--wx-gap-mid) 48%,transparent 100%);
+}
+#weather-dashboard .wx-location-control {
+ color:var(--wx-control-ink);background:var(--wx-control-track);border-color:var(--wx-control-edge);
+}
+.wx-neighborhood-glass {display:inline-grid;min-inline-size:0;isolation:isolate;border-radius:.69rem}
+#top #weather-dashboard .wx-neighborhood-glass select {
+ grid-area:1/1;z-index:1;background:transparent;color:var(--wx-control-active-ink);position:relative;min-inline-size:0;
+}
+#top #weather-dashboard .wx-neighborhood-glass select:focus-visible {
+ outline:2px solid var(--wx-control-focus);outline-offset:-4px;
+}
+.wx-neighborhood-glass::before {
+ content:"";grid-area:1/1;border-radius:inherit;
+ background:radial-gradient(ellipse at 34% 0%,var(--wx-control-reflection),transparent 70%),var(--wx-picker-surface);
+ box-shadow:inset 0 0 0 1px var(--wx-control-edge);
+ transition:scale var(--glass-control-feedback) var(--glass-control-spring);
+}
+.wx-neighborhood-glass:active::before {scale:.97 .9}
+.wx-neighborhood-glass[data-glass-travel="a"]::before {animation:glass-switch-a var(--glass-control-travel) var(--glass-control-spring)}
+.wx-neighborhood-glass[data-glass-travel="b"]::before {animation:glass-switch-b var(--glass-control-travel) var(--glass-control-spring)}
+#weather-dashboard .wx-tabs[data-glass-switch] {
+ position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:2px;
+ --glass-control-selection:var(--wx-tab-selection);
+ --glass-control-solid:var(--wx-tab-selection);
+ --glass-control-edge:var(--wx-control-edge);
+ --glass-control-reflection:var(--wx-control-reflection);
+ --glass-control-sheen:var(--wx-control-sheen);
+ border-radius:999px;background:var(--wx-control-track);max-inline-size:32rem;
+}
+#weather-dashboard .wx-tabs[data-glass-switch]::before {
+ content:"";position:absolute;inset:2px auto 2px 2px;
+ inline-size:calc((100% - 4px) / 3);z-index:-1;
+}
+/* Both label colors stay legible on the track and on the moving facet. */
+#weather-dashboard .wx-tabs[data-glass-switch] button {
+ border:0;background:transparent;color:var(--wx-control-ink);min-width:0;font-size:clamp(.72rem,2.45vw,.94rem);
+ padding:.3rem .16rem;overflow-wrap:anywhere;border-radius:999px;
+}
+#weather-dashboard .wx-tabs[data-glass-switch] button[aria-pressed="true"] {color:var(--wx-control-active-ink)}
+#weather-dashboard .wx-tabs[data-glass-switch]:where(:not([data-glass-ready])) button[aria-pressed="true"] {background:var(--wx-tab-selection)}
+#weather-dashboard .wx-tabs[data-glass-ready] button[aria-pressed="true"]:not(:focus-visible) {outline:none}
+#weather-dashboard .wx-tabs[data-glass-switch] button:focus-visible {outline:2px solid var(--wx-control-focus);outline-offset:-4px}
+@media(hover:hover) and (not (forced-colors:active)) {
+ #weather-dashboard .wx-tabs[data-glass-switch] button[aria-pressed="false"]:hover {background:var(--wx-control-hover)}
+}
+@media(forced-colors:active) {
+ #weather-dashboard .wx-tabs[data-glass-switch] {background:Canvas}
+ #weather-dashboard .wx-tabs[data-glass-switch] button {color:ButtonText}
+ #weather-dashboard .wx-tabs[data-glass-switch] button[aria-pressed="true"] {color:HighlightText;background:Highlight}
+ #weather-dashboard .wx-tabs[data-glass-switch] button:focus-visible {outline-color:ButtonText}
+ #weather-dashboard .wx-tabs[data-glass-switch] button[aria-pressed="true"]:focus-visible {outline-color:HighlightText}
+ #weather-dashboard .wx-location-control {color:CanvasText;background:Canvas;border-color:CanvasText}
+ #top #weather-dashboard .wx-neighborhood-glass select {color:ButtonText;background:ButtonFace}
+ #top #weather-dashboard .wx-neighborhood-glass select:focus-visible {outline-color:ButtonText}
+}
+@media(prefers-reduced-motion:reduce) {
+ .wx-neighborhood-glass::before {scale:none!important;transition:none;animation:none!important}
+ .wx-neighborhood-glass[data-glass-travel="a"]::before {animation:wx-picker-fade-a .14s ease-out!important}
+ .wx-neighborhood-glass[data-glass-travel="b"]::before {animation:wx-picker-fade-b .14s ease-out!important}
+ @keyframes wx-picker-fade-a {from{opacity:.78} to{opacity:1}}
+ @keyframes wx-picker-fade-b {from{opacity:.78} to{opacity:1}}
+}
+@media(prefers-reduced-transparency:reduce) {
+ .wx-neighborhood-glass::before {background:var(--wx-picker-surface)}
+}
+
+/* The neighbourhood is a field, not two tabs. Only the actual select has glass. */
+#weather-dashboard {
+ --wx-ground:#1c2d40;--wx-depth:#111e2d;--wx-scene-ink:#f4f8fc;--wx-label:#d3d9df;
+ --wx-polish-copy:#d3e1ed;--wx-caption-shade:rgba(14,27,42,.81);--wx-sky-mix:74%;
+ --wx-sky-top:#41566c;--wx-sky-low:#5d7687;--wx-cloud-rgb:212 226 236;
+ --wx-near:0;--wx-far:0;
+ background:linear-gradient(180deg,var(--wx-ground),var(--wx-depth));
+ color:var(--wx-scene-ink);
+}
+html[data-theme-mode="dynamic"] #weather-dashboard {
+ --wx-ground:#222d42;--wx-depth:#172034;--wx-caption-shade:rgba(24,29,49,.82);
+}
+html[data-resolved-theme="light"] #weather-dashboard {
+ --wx-ground:#e2eaf1;--wx-depth:#dbe5ec;--wx-scene-ink:#142a3d;--wx-label:#384858;
+ --wx-polish-copy:#354a5e;--wx-caption-shade:rgba(229,238,245,.83);--wx-sky-mix:32%;
+}
+html[data-resolved-theme="light"] #weather-dashboard .wx-card {
+ border-color:#526d841f;background:#fff8;
+}
+html[data-resolved-theme="light"] #weather-dashboard :is(.wx-credit,.wx-hour small,.wx-day small) {color:var(--wx-polish-copy)}
+html[data-resolved-theme="light"] #weather-dashboard .wx-day,html[data-resolved-theme="light"] #weather-dashboard .wx-hour {border-color:#546d8538}
+#weather-dashboard .wx-hero {
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:center;gap:.8rem;
+ padding:clamp(.9rem,2.4vw,1.6rem) clamp(.95rem,3vw,2rem) clamp(1.65rem,4vw,2.8rem);
+}
+#weather-dashboard .wx-location-control {
+ position:relative;inset:auto;display:grid;justify-self:end;align-items:start;gap:.25rem;
+ inline-size:fit-content;max-inline-size:100%;border:0;border-radius:0;padding:0;background:none;
+}
+#weather-dashboard .wx-location-control label {
+ justify-self:start;color:var(--wx-label);font-size:.8125rem;font-weight:560;line-height:1.35;
+ padding:0 .15rem;text-align:start;letter-spacing:.015em;
+}
+#weather-dashboard .wx-neighborhood-glass {max-inline-size:100%}
+#top #weather-dashboard .wx-neighborhood-glass select {appearance:auto;box-sizing:border-box;max-inline-size:100%;inline-size:100%;min-height:44px}
+#weather-dashboard .wx-hero-readout {z-index:1;color:var(--wx-scene-ink);text-shadow:none}
+#weather-dashboard .wx-hero-readout :is(h1,.wx-temperature,#wx-condition) {color:inherit}
+#weather-dashboard #wx-status {font-size:.8125rem;line-height:1.4}
+@media(max-width:640px) {
+ #weather-dashboard .wx-location-control {width:fit-content;justify-self:center}
+}
+
+/* An illustrative sky informed by the current model reading. The layer stops at
+   the hero; its edges frost out to the actual material beneath the forecast. */
+#weather-dashboard[data-sky="clear"] {--wx-sky-top:#3274ad;--wx-sky-low:#97bfd0}
+#weather-dashboard[data-sky="mostly-clear"] {--wx-sky-top:#497eab;--wx-sky-low:#98b6c8;--wx-far:.46;--wx-near:.26}
+#weather-dashboard[data-sky="partly-cloudy"] {--wx-sky-top:#4b759c;--wx-sky-low:#8aa9bc;--wx-far:.8;--wx-near:.72}
+#weather-dashboard[data-sky="overcast"] {--wx-sky-top:#5a7083;--wx-sky-low:#94a6b4;--wx-far:.86;--wx-near:.83}
+#weather-dashboard[data-sky="fog"] {--wx-sky-top:#83919c;--wx-sky-low:#9facb6;--wx-far:.88;--wx-near:.87}
+#weather-dashboard:is([data-sky="rain"],[data-sky="storm"]) {--wx-sky-top:#43556f;--wx-sky-low:#70839a;--wx-far:.74;--wx-near:.9}
+#weather-dashboard[data-sky="snow"] {--wx-sky-top:#748c9b;--wx-sky-low:#a9bac6;--wx-far:.8;--wx-near:.85}
+#weather-dashboard[data-sunlight="night"] {--wx-sky-top:#202d4d;--wx-sky-low:#425574;--wx-cloud-rgb:133 153 184}
+#weather-dashboard:not([data-sky]) .wx-sky-motion {display:none}
+#weather-dashboard .wx-sky-motion {
+ z-index:-3;inset:0;contain:paint;pointer-events:none;
+ background:linear-gradient(165deg,var(--wx-sky-top),var(--wx-sky-low));
+ background:linear-gradient(165deg,color-mix(in srgb,var(--wx-sky-top) var(--wx-sky-mix),var(--wx-ground)),color-mix(in srgb,var(--wx-sky-low) var(--wx-sky-mix),var(--wx-ground)));
+ -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 37%,#000c 62%,#0005 83%,transparent 100%);
+ mask-image:linear-gradient(to bottom,#000 0%,#000 37%,#000c 62%,#0005 83%,transparent 100%);
+}
+#weather-dashboard .wx-hero::before {
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse 48% 72% at center 57%,var(--wx-caption-shade) 0 26%,transparent 100%),
+            linear-gradient(to bottom,var(--wx-caption-shade) 0% 14%,transparent 32%),
+            linear-gradient(238deg,var(--wx-caption-shade),transparent 38%);
+}
+#weather-dashboard .wx-sky-motion::before,#weather-dashboard .wx-sky-motion::after {
+ content:"";position:absolute;z-index:1;inset:-10% -16% 0;filter:none;transform:none;opacity:var(--wx-far);
+ background:radial-gradient(ellipse 24% 14% at 17% 33%,rgb(var(--wx-cloud-rgb)/.78) 5%,rgb(var(--wx-cloud-rgb)/.48) 39%,transparent 90%),
+            radial-gradient(ellipse 22% 16% at 24% 30%,rgb(var(--wx-cloud-rgb)/.58) 8%,transparent 86%),
+            radial-gradient(ellipse 26% 7% at 78% 24%,rgb(var(--wx-cloud-rgb)/.68) 12%,transparent 93%),
+            radial-gradient(ellipse 23% 11% at 84% 22%,rgb(var(--wx-cloud-rgb)/.55) 12%,transparent 85%);
+ animation:wx-sky-east 32s ease-in-out -11s infinite alternate;
+}
+#weather-dashboard .wx-sky-motion::after {
+ opacity:var(--wx-near);
+ background:radial-gradient(ellipse 27% 8% at 8% 61%,rgb(var(--wx-cloud-rgb)/.72) 20%,transparent 94%),
+            radial-gradient(ellipse 23% 13% at 17% 58%,rgb(var(--wx-cloud-rgb)/.7) 8%,transparent 92%),
+            radial-gradient(ellipse 21% 9% at 74% 48%,rgb(var(--wx-cloud-rgb)/.55) 10%,transparent 89%),
+            radial-gradient(ellipse 31% 12% at 88% 48%,rgb(var(--wx-cloud-rgb)/.66) 13%,transparent 91%);
+ animation:wx-sky-west 23s ease-in-out -8s infinite alternate;
+}
+#weather-dashboard[data-sky="clear"] .wx-sky-motion::before,#weather-dashboard[data-sky="clear"] .wx-sky-motion::after {display:none}
+#weather-dashboard[data-sky="fog"] .wx-sky-motion::after {
+ background:repeating-linear-gradient(174deg,transparent 8%,rgb(var(--wx-cloud-rgb)/.36) 23%,transparent 35%);
+}
+#weather-dashboard .wx-scene-light {display:none}
+#weather-dashboard:is([data-sky="clear"],[data-sky="mostly-clear"],[data-sky="partly-cloudy"])[data-sunlight="day"] .wx-scene-light {
+ display:block;position:absolute;left:clamp(1.1rem,17%,14rem);top:25%;
+ width:clamp(2.35rem,6.5vw,4.6rem);aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 44% 43%,#fffbe9 35%,#ffe6b5 72%,#ffe5b2a3 96%,transparent);
+ box-shadow:0 0 1.4rem .6rem #ffe0a74d,0 0 4rem 2rem #ffdc8b24;
+ animation:wx-sky-light 23s ease-in-out -9s infinite alternate;
+}
+/* The night glow has no sun or invented moon phase. */
+#weather-dashboard[data-sky="clear"][data-sunlight="night"] .wx-scene-light {
+ display:block;position:absolute;inset:0;background:radial-gradient(ellipse at 21% 27%,#adbede3d,transparent 39%);
+ animation:wx-sky-east 38s ease-in-out -13s infinite alternate;
+}
+#weather-dashboard .wx-sky-motion[data-paused="true"]::before,#weather-dashboard .wx-sky-motion[data-paused="true"]::after,
+#weather-dashboard .wx-sky-motion[data-paused="true"] .wx-scene-light {animation-play-state:paused}
+@keyframes wx-sky-east {from{transform:translate3d(-6%,1%,0)}to{transform:translate3d(8%,-2%,0)}}
+@keyframes wx-sky-west {from{transform:translate3d(8%,-1%,0)}to{transform:translate3d(-8%,2%,0)}}
+@keyframes wx-sky-light {from{transform:translate3d(-.16rem,-.06rem,0) scale(.96)}to{transform:translate3d(.4rem,.22rem,0) scale(1.04)}}
+@media(prefers-reduced-motion:reduce) {
+ #weather-dashboard .wx-sky-motion::before,#weather-dashboard .wx-sky-motion::after,
+ #weather-dashboard[data-sky][data-sunlight] .wx-sky-motion .wx-scene-light {animation:none}
+}
+@supports not (background:color-mix(in srgb,white,black)) {
+ html[data-resolved-theme="light"] #weather-dashboard .wx-sky-motion {background:linear-gradient(165deg,#bfd2df,#d9e5eb)}
+}
+@media(prefers-reduced-transparency:reduce) {
+ #weather-dashboard .wx-hero::before {background:var(--wx-ground);opacity:.88}
+}
+@media(forced-colors:active) {
+ #weather-dashboard .wx-sky-motion,#weather-dashboard .wx-hero::before {display:none}
+ #weather-dashboard .wx-location-control label,#weather-dashboard .wx-hero-readout {color:CanvasText}
+ #weather-dashboard .wx-location-control {background:Canvas}
+}

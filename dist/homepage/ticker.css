@@ -1,0 +1,25 @@
+/* Motion is applied only while automatic alerts are running. */
+#bay-live-alerts .bay-alert-row { gap:.4rem; min-block-size:2.8rem; }
+#bay-live-alerts .bay-alert-content { gap:.55rem; flex:1; min-inline-size:0; }
+#bay-live-alerts .bay-alert-content > span { white-space:nowrap; }
+#bay-live-alerts .bay-alert-viewport { flex:1; min-inline-size:0; overflow:hidden; }
+#bay-live-alerts #ticker-text { margin:0; line-height:1.35; overflow-wrap:anywhere; }
+#bay-live-alerts.bay-alert-autoplay #ticker-text { display:inline-block; inline-size:max-content; white-space:nowrap; overflow-wrap:normal; }
+#bay-live-alerts .bay-alert-controls { gap:0; }
+#bay-live-alerts .bay-alert-controls button { display:inline-grid; place-items:center; inline-size:44px; block-size:44px; padding:0; }
+#bay-live-alerts .bay-alert-controls button[hidden] { display:none; }
+#bay-alert-playback { border:0; background:none; color:inherit; font-size:.83rem; font-weight:800; cursor:pointer; }
+#bay-live-alerts button:focus-visible { outline:2px solid currentColor; outline-offset:-3px; }
+@media(max-width:420px) {
+    #bay-live-alerts .bay-alert-row { gap:.18rem; padding-inline:.45rem; }
+    #bay-live-alerts .bay-alert-content { gap:.3rem; }
+    #bay-live-alerts .bay-alert-content > span { padding-inline:.4rem; gap:.22rem; }
+}
+/* Shared by the homepage and each reader masthead, even without Tailwind. */
+#bay-live-alerts .bay-alert-row,#bay-live-alerts .bay-alert-content,#bay-live-alerts .bay-alert-controls {display:flex;align-items:center}
+#bay-live-alerts .bay-alert-controls {flex:none}
+#bay-live-alerts .bay-alert-controls svg {inline-size:1rem;block-size:1rem}
+#bay-live-alerts .bay-alert-content > span {flex:none}
+#bay-live-alerts.bay-alert-autoplay #ticker-text {max-inline-size:none;text-overflow:clip}
+#bay-live-alerts #ticker-text.bay-alert-css-travel {animation:bay-alert-travel var(--bay-alert-travel-time) 1500ms linear both}
+@keyframes bay-alert-travel {to {transform:translateX(var(--bay-alert-travel-x))}}

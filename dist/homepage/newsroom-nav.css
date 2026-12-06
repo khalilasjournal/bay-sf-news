@@ -1,0 +1,1393 @@
+/* Shared navigation shell. Its positions do not depend on the current section or theme. */
+html.bay-nav-shell #site-header .masthead-actions {
+    --masthead-gap: .5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 62rem;
+    gap: var(--masthead-gap);
+    justify-items: stretch;
+    min-width: 0;
+    box-sizing: border-box;
+}
+html.bay-nav-shell #site-header .masthead-search {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    position: relative;
+}
+html.bay-nav-shell #site-header .masthead-action-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    gap: .35rem;
+}
+html.bay-nav-shell #site-header .masthead-action-group > * { flex: 0 0 auto; }
+html.bay-nav-shell #site-header .masthead-action-group :is(.touch-action,.theme-select) {
+    min-width: 44px;
+    min-height: 44px;
+    white-space: nowrap;
+}
+html.bay-nav-shell #site-header .masthead-action-group .touch-action { padding-inline: .6rem; }
+html.bay-nav-shell #site-header [data-home-desktop-nav] { display: none; }
+html.bay-nav-shell #site-header .masthead-appearance {
+    --dock-edge: #905e4e3a;
+    --dock-focus: #215e73;
+    width: 6.2rem;
+    min-width: 0;
+    position: relative;
+}
+html.bay-nav-shell #site-header .masthead-appearance .theme-select {
+    font: 700 .875rem/1 system-ui, sans-serif;
+    font-size: max(.875rem, 14px);
+    padding-inline: .45rem 1.2rem;
+}
+html.bay-nav-shell[data-resolved-theme="dark"] #site-header .masthead-appearance {
+    --dock-edge: #ffffff33;
+    --dock-focus: #ffcfb3;
+}
+html.bay-nav-shell #site-header .masthead-tip-short { display: none; }
+html.bay-nav-shell body.bay-newsroom-page .masthead-command-bar {
+    grid-template-columns: minmax(0, auto) auto;
+    inset: auto auto calc(.65rem + env(safe-area-inset-bottom, 0px)) 50%;
+    transform: translateX(-50%);
+}
+html.bay-nav-shell body.bay-newsroom-page .masthead-command-bar .masthead-menu-group {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-wrap: nowrap;
+}
+html.bay-nav-shell body.bay-newsroom-page .masthead-command-bar #page-audio-panel { grid-area: 1 / 2; }
+html.bay-nav-shell[data-device="mobile"] #site-header { position: relative; }
+html.bay-nav-shell[data-device="mobile"] body.bay-newsroom-page .masthead-command-bar {
+    bottom: calc(4.4rem + env(safe-area-inset-bottom, 0px));
+}
+html.bay-nav-shell[data-device="mobile"] body.bay-newsroom-page {
+    padding-bottom: calc(8.5rem + env(safe-area-inset-bottom, 0px));
+}
+html.bay-nav-shell #mobile-bottom-dock {
+    display: none;
+    padding-left: max(.45rem, env(safe-area-inset-left, 0px));
+    padding-right: max(.45rem, env(safe-area-inset-right, 0px));
+}
+html.bay-nav-shell[data-device="mobile"] #mobile-bottom-dock { display: block; }
+html.bay-nav-shell #mobile-bottom-dock :is(a,button) { min-height: 44px; color: inherit; text-decoration: none; }
+html.bay-nav-shell[data-resolved-theme="dark"] #mobile-bottom-dock :is(a,button) { color: #f2e9ea; }
+html.bay-nav-shell #mobile-bottom-dock [aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+#stories-drawer .record-drawer-links { margin: .2rem 0 .45rem .6rem; padding-inline-start: .4rem; border-inline-start: 1px solid #98724554; }
+#stories-drawer [data-record-drawer] > summary { list-style: none; cursor: pointer; }
+#stories-drawer [data-record-drawer] > summary::-webkit-details-marker { display: none; }
+#stories-drawer [data-record-drawer] > summary::after {
+    content: "";
+    width: .48rem;
+    height: .48rem;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    margin-inline-start: auto;
+    margin-inline-end: .4rem;
+    transform: rotate(45deg);
+}
+#stories-drawer [data-record-drawer][open] > summary::after { transform: rotate(225deg); }
+
+@media (max-width: 500px) {
+    html.bay-nav-shell #site-header .masthead-tip-long { display: none; }
+    html.bay-nav-shell #site-header .masthead-tip-short { display: inline; }
+    html.bay-nav-shell #site-header .masthead-action-group .touch-action { padding-inline: .46rem; }
+    html.bay-nav-shell #site-header .masthead-appearance { width: 5.25rem; }
+}
+@media (min-width: 900px) {
+    html.bay-nav-shell #site-header [data-home-desktop-nav] { display: none; }
+    html.bay-nav-shell #site-header .masthead-actions {
+        grid-template-columns: minmax(10rem, 1fr) auto;
+        align-items: center;
+        padding: .4rem .6rem;
+        border: 1px solid #9e8a792e;
+        border-radius: 1.15rem;
+        background: #fff5;
+        /* The masthead itself is glass. Do not sample and blur it a second time. */
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+    html.bay-nav-shell[data-resolved-theme="dark"] #site-header .masthead-actions {
+        background: #21182298;
+        border-color: #ffffff20;
+    }
+    html.bay-nav-shell #site-header .masthead-action-group {
+        flex-wrap: nowrap;
+        width: auto;
+    }
+    html.bay-nav-shell body.bay-newsroom-page .masthead-command-bar {
+        grid-template-columns: auto;
+        inset: auto calc(1rem + env(safe-area-inset-right, 0px)) calc(1rem + env(safe-area-inset-bottom, 0px)) auto;
+        transform: none;
+    }
+    html.bay-nav-shell body.bay-newsroom-page .masthead-command-bar .masthead-menu-group { display: none; }
+    html.bay-nav-shell body.bay-newsroom-page .masthead-command-bar #page-audio-panel { grid-area: 1 / 1; }
+}
+
+/* One painted mesh, two quarter-phase transforms: when one axis turns, the
+   other is still moving. No hue filters, background repaints, or moving labels. */
+@keyframes bay-newsroom-tidal-drift {
+    0%, 100% { transform: translate3d(-17%, 0, 0) scale(1.035); opacity: .88; }
+    50%      { transform: translate3d(17%, 0, 0) scale(1.095); opacity: .98; }
+}
+@keyframes bay-newsroom-cross-current {
+    0%, 100% { translate: 0 -12%; }
+    50%      { translate: 0 12%; }
+}
+html.bay-nav-shell[data-theme-mode="dynamic"] body.bay-newsroom-page.bay-oled {
+    background: #101c35;
+}
+html.bay-nav-shell[data-theme-mode="dynamic"] body.bay-newsroom-page.bay-oled::before {
+    inset: -18% -25%;
+    -webkit-mask-image: none;
+    mask-image: none;
+    /* Offset lobes pass the same screen position in turn. Chroma, not
+       white highlights, gives the cool colors presence behind the content. */
+    background:
+        radial-gradient(ellipse 44% 65% at 22% 34%, #28acc0bb, #167aab8c 34%, transparent 76%),
+        radial-gradient(ellipse 39% 51% at 72% 46%, #9069ecc9, #5a40ac90 42%, transparent 80%),
+        radial-gradient(ellipse 63% 46% at 62% 82%, transparent 23%, #258dcca8 43%, #315cc391 57%, transparent 78%),
+        radial-gradient(ellipse 48% 48% at 26% 87%, #5869ccad, #364e9266 47%, transparent 80%),
+        linear-gradient(146deg, #102738, #222346 42%, #183d52 69%, #161e37);
+    /* Fixed exposure for overlays, with color travel rather than flashing. */
+    opacity: .92;
+    animation: bay-newsroom-tidal-drift 14s cubic-bezier(.37,0,.63,1) infinite,
+               bay-newsroom-cross-current 14s cubic-bezier(.37,0,.63,1) -3.5s infinite;
+}
+html.bay-nav-shell[data-theme-mode="dynamic"] body.bay-newsroom-page.bay-oled::after { content: none; }
+html.bay-nav-shell[data-theme-mode="dynamic"] body.bay-newsroom-page.bay-oled #site-header {
+    background: #1518276b;
+}
+html.bay-nav-shell[data-theme-mode="dynamic"] #site-header::before {
+    background: linear-gradient(160deg, #ffc9b81c, transparent 58%);
+    opacity: 1;
+    animation: none;
+}
+html.bay-nav-shell[data-theme-mode="dynamic"] body.bay-newsroom-page .masthead-command-bar::before {
+    opacity: .38;
+    animation: none;
+}
+html.bay-nav-shell.bay-motion-paused[data-theme-mode="dynamic"] body.bay-newsroom-page.bay-oled::before {
+    animation-play-state: paused;
+}
+html.bay-nav-shell.bay-masthead-outside-view[data-theme-mode="dynamic"] #site-header::before {
+    visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+    html.bay-nav-shell #stories-drawer:not(.is-open) { visibility: hidden; }
+    html.bay-nav-shell[data-theme-mode="dynamic"] body.bay-newsroom-page.bay-oled::before {
+        animation: none;
+    }
+}
+@media (forced-colors: active) {
+    html.bay-nav-shell[data-theme-mode="dynamic"] body.bay-newsroom-page.bay-oled::before {
+        content: none;
+        animation: none;
+    }
+}
+
+html.bay-nav-shell[data-resolved-theme="light"] .bay-narrow-civic {
+    --paper: #f8f5ee; --card: #fffdf8; --ink: #252522; --muted: #53534c;
+    --line: #d8d5cc; --accent: #8b342b; --soft: #f4e7e1;
+}
+html.bay-nav-shell[data-resolved-theme="dark"] .bay-narrow-civic {
+    --paper: #181817; --card: #20201e; --ink: #f1eee6; --muted: #c3bfb5;
+    --line: #464540; --accent: #ffb7a3; --soft: #42302a;
+}
+html.bay-nav-shell #site-header .masthead-search:focus-within { z-index: 4; }
+@media (width < 900px) {
+    html.bay-nav-shell body.bay-newsroom-page .masthead-command-bar .masthead-menu-group [data-bay-apps] { display: inline-flex; }
+    html.bay-nav-shell #mobile-bottom-dock [data-bay-apps] { display: none; }
+    html.bay-nav-shell #mobile-bottom-dock > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    html.bay-nav-shell #site-header .masthead-actions {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+/* Only Menu/Apps/Volume move. Search and reader actions stay in the masthead. */
+html.bay-nav-shell #site-header [data-home-desktop-nav] { display: none !important; }
+html.bay-nav-shell body.bay-newsroom-page #site-header .bay-controls-top {
+    position: relative;
+    inset: auto;
+    transform: none;
+    z-index: 7;
+    display: inline-grid;
+    grid-template-columns: max-content max-content;
+    justify-content: center;
+    align-self: center;
+    margin: .3rem auto .55rem;
+    max-width: 100%;
+}
+html.bay-nav-shell body.bay-newsroom-page #site-header .bay-controls-top .masthead-menu-group { display: flex; grid-area: 1 / 1; }
+html.bay-nav-shell body.bay-newsroom-page #site-header .bay-controls-top #page-audio-panel { grid-area: 1 / 2; position: static; }
+html.bay-nav-shell body.bay-newsroom-page #site-header .bay-controls-top #page-audio-panel .touch-audio-options {
+    top: calc(100% + .5rem);
+    bottom: auto;
+    right: 0;
+}
+html.bay-nav-shell body.bay-newsroom-page .masthead-command-bar:not(.bay-controls-top) .masthead-menu-group { display: flex; }
+html.bay-nav-shell body.bay-newsroom-page .masthead-command-bar .masthead-menu-group [data-bay-apps] { display: inline-flex; }
+
+html.bay-nav-shell #site-header .masthead-actions:has(.bay-header-pill-row) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+}
+html.bay-nav-shell #site-header .bay-header-pill-row,
+html.bay-nav-shell #site-header .bay-header-pill-row .masthead-action-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .4rem;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+}
+html.bay-nav-shell body.bay-newsroom-page #site-header .bay-controls-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+html.bay-nav-shell body.bay-newsroom-page #site-header .bay-controls-top::before { display: none; }
+html.bay-nav-shell body.bay-newsroom-page #site-header .bay-controls-top .masthead-menu-group { gap: .4rem; }
+html.bay-nav-shell body.bay-newsroom-page #site-header .bay-controls-top #page-audio-panel { position: relative; }
+html.bay-nav-shell.bay-wide-controls #mobile-bottom-dock { display: none; }
+html.bay-nav-shell #site-header .masthead-tip-long { display: inline; }
+html.bay-nav-shell #site-header .masthead-tip-short { display: none; }
+html.bay-nav-shell #site-header .bay-header-pill-row :is(.touch-action,.theme-select),
+html.bay-nav-shell body.bay-newsroom-page .masthead-command-bar:not(.bay-controls-top) :is(#all-stories-btn,[data-bay-apps],.touch-audio) {
+    min-height: 44px;
+    min-width: 44px;
+    border-radius: 999px;
+    font-size: .875rem;
+}
+html.bay-nav-shell #site-header .bay-header-pill-row .theme-select { padding-inline: .7rem 1.2rem; }
+html.bay-nav-shell .masthead-command-bar #page-audio-panel .touch-audio { width: auto; padding-inline: .62rem; }
+html.bay-nav-shell .bay-volume-label { white-space: nowrap; }
+
+/* One frost layer on the compact dock; never blur each button separately. */
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    html.bay-nav-shell body.bay-newsroom-page .masthead-command-bar:not(.bay-controls-top) {
+        background: rgba(255, 251, 246, .71);
+        border-color: rgba(255, 255, 255, .78);
+        -webkit-backdrop-filter: blur(14px) saturate(115%);
+        backdrop-filter: blur(14px) saturate(115%);
+    }
+    html.bay-nav-shell[data-resolved-theme="dark"] body.bay-newsroom-page .masthead-command-bar:not(.bay-controls-top) {
+        background: rgba(27, 25, 31, .70);
+        border-color: rgba(255, 255, 255, .23);
+    }
+}
+@media (prefers-reduced-transparency: reduce) {
+    html.bay-nav-shell body.bay-newsroom-page .masthead-command-bar:not(.bay-controls-top) {
+        background: var(--dock-panel);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+html.bay-nav-shell body.bay-newsroom-page .masthead-command-bar #page-audio-panel > .touch-audio {
+    inline-size: 44px;
+    block-size: 44px;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+html.bay-nav-shell .masthead-command-bar .bay-volume-label { display: none; }
+
+/* Clear Liquid Glass buttons in Light only. The dock is the single blur layer. */
+html.bay-nav-shell[data-theme-mode="light"] body.bay-newsroom-page .masthead-command-bar :is(#all-stories-btn,[data-bay-apps],#page-audio-panel > .touch-audio) {
+    color: #162938;
+    background: linear-gradient(156deg, rgba(255, 255, 255, .78) 0%, rgba(255, 255, 255, .25) 57%, rgba(248, 251, 254, .46) 100%);
+    border-color: rgba(255, 255, 255, .82);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(86, 104, 118, .15), 0 2px 7px rgba(30, 45, 58, .16);
+}
+html.bay-nav-shell[data-theme-mode="light"] body.bay-newsroom-page .masthead-command-bar :is(#all-stories-btn,[data-bay-apps],#page-audio-panel > .touch-audio) svg { color: inherit; }
+@media (prefers-reduced-transparency: reduce) {
+    html.bay-nav-shell[data-theme-mode="light"] body.bay-newsroom-page .masthead-command-bar :is(#all-stories-btn,[data-bay-apps],#page-audio-panel > .touch-audio) { background: #fffdf9; }
+}
+
+/* Shared v11 header: the wrapping controls determine the width, not Search. */
+html.bay-nav-shell #site-header .masthead-actions:has(.bay-header-pill-row) {
+    width: max-content;
+    max-width: min(62rem, 100%);
+}
+html.bay-nav-shell #site-header .bay-header-pill-row {
+    justify-content: flex-start;
+}
+html.bay-nav-shell #site-header .bay-search-app-row {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: .4rem;
+    align-items: center;
+    contain: inline-size;
+    min-width: 0;
+}
+html.bay-nav-shell #site-header .bay-search-app-row [data-bay-apps] {
+    min-height: 44px;
+    border-radius: 999px;
+    white-space: nowrap;
+    padding-inline: .65rem;
+}
+html.bay-nav-shell[data-theme-mode="light"] #site-header .bay-search-app-row [data-bay-apps] {
+    color: #162938;
+    background: linear-gradient(156deg, #ffffffc7, #ffffff40 57%, #f8fbfe75);
+    border-color: #ffffffd1;
+    box-shadow: inset 0 1px #ffffffe6, 0 2px 7px #1e2d3a29;
+}
+@media (prefers-reduced-transparency: reduce) {
+    html.bay-nav-shell[data-theme-mode="light"] #site-header .bay-search-app-row [data-bay-apps] { background: #fffdf9; }
+}
+html.bay-nav-shell body.bay-newsroom-page #site-header .bay-controls-top {
+    justify-content: flex-start;
+    align-items: center;
+}
+html.bay-nav-shell #site-header .bay-controls-top .masthead-action-group {
+    display: contents;
+}
+html.bay-nav-shell body.bay-newsroom-page .masthead-command-bar:not(.bay-controls-top) {
+    grid-template-columns: max-content 44px 44px;
+    align-items: center;
+}
+html.bay-nav-shell body.bay-newsroom-page .masthead-command-bar:not(.bay-controls-top) #theme-controls-slot {
+    grid-area: 1 / 3;
+}
+html.bay-nav-shell body.bay-newsroom-page .masthead-command-bar #theme-controls-slot {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    color: var(--dock-ink);
+    background: var(--dock-button);
+    border: 1px solid var(--dock-edge);
+    border-radius: 50%;
+    box-sizing: border-box;
+}
+html.bay-nav-shell .masthead-command-bar #theme-controls-slot:focus-within {
+    outline: 2px solid var(--dock-focus);
+    outline-offset: 2px;
+}
+html.bay-nav-shell .masthead-command-bar #theme-controls-slot .theme-select {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 44px;
+}
+.bay-mode-icon { display:grid; pointer-events:none; }
+.bay-mode-icon svg, .bay-mode-icon .bay-dynamic-glow { display:none; width:21px; height:21px; }
+[data-theme-mode="light"] [data-mode-icon="light"],
+[data-theme-mode="dark"] [data-mode-icon="dark"],
+[data-theme-mode="dynamic"] [data-mode-icon="dynamic"] { display:block; }
+
+/* The button stays round; the soft light inside has no hard edge. */
+.bay-dynamic-glow { position:relative; }
+.bay-dynamic-glow::before, .bay-dynamic-glow::after {
+    content:""; position:absolute; inset:-3px; pointer-events:none;
+}
+.bay-dynamic-glow::before {
+    background:
+        radial-gradient(ellipse 35% 44% at 42% 49%, #ffdcab, #df9563b8 34%, transparent 100%),
+        radial-gradient(ellipse 33% 39% at 57% 58%, #eab7cf, #bd7899b2 45%, transparent 100%),
+        radial-gradient(ellipse 43% 36% at 52% 37%, #92c7cf, #497d93ad 54%, transparent 100%);
+}
+.bay-dynamic-glow::after {
+    background:
+        radial-gradient(ellipse 40% 35% at 56% 42%, #d2efed, #6097a4c7 41%, transparent 100%),
+        radial-gradient(ellipse 31% 38% at 46% 56%, #e9c8ef, #a482bbad 43%, transparent 100%);
+    opacity:.32;
+}
+[data-theme-mode="dynamic"] .bay-dynamic-glow::after { animation:bay-dynamic-light 12s ease-in-out infinite; }
+@keyframes bay-dynamic-light {
+    0%,100% { opacity:.13; transform:translate(-.7px,.5px) scale(.93); }
+    50% { opacity:.82; transform:translate(.7px,-.5px) scale(1.07); }
+}
+.bay-motion-paused .bay-dynamic-glow::after,
+.bay-masthead-outside-view .bay-controls-top .bay-dynamic-glow::after { animation-play-state:paused; }
+.reduce-menu-motion .bay-dynamic-glow::after { animation:none; }
+@media (prefers-reduced-motion: reduce) {
+    [data-theme-mode="dynamic"] .bay-dynamic-glow::after { animation:none; opacity:.32; transform:none; }
+}
+@media (forced-colors: active) {
+    .bay-dynamic-glow::before { content:"•"; background:none; color:ButtonText; font:700 1.25rem/27px system-ui,sans-serif; text-align:center; }
+    [data-theme-mode="dynamic"] .bay-dynamic-glow::after { display:none; animation:none; }
+}
+
+/* Shared Liquid Glass palette. Paint controls, not articles; blur the compact shell once. */
+html[data-theme-mode] {
+    --bay-glass-text: #24211f;
+    --bay-glass-base: #fffbf4e6;
+    --bay-glass-solid: #fffaf2;
+    --bay-glass-reflection: #ffffffd9;
+    --bay-glass-facet: #ffffffba;
+    --bay-glass-shadow: #39291d21;
+    --bay-glass-focus: #1d6278;
+}
+html[data-resolved-theme="dark"] {
+    --bay-glass-text: #fff4f6;
+    --bay-glass-base: #282632e6;
+    --bay-glass-solid: #2c2a36;
+    --bay-glass-reflection: #ffffff34;
+    --bay-glass-facet: #ffffff25;
+    --bay-glass-shadow: #00000050;
+    --bay-glass-focus: #ffcfb3;
+}
+html[data-theme-mode="dynamic"][data-resolved-theme="dark"] {
+    --bay-glass-base: #312a41e6;
+    --bay-glass-solid: #322a40;
+    --bay-glass-reflection: #edddff47;
+}
+html.bay-nav-shell.bay-segment-ready #site-header .bay-search-app-row {
+    grid-template-columns: minmax(0, 1fr);
+}
+html.bay-nav-shell.bay-segment-ready body.bay-newsroom-page .masthead-command-bar:not(.bay-controls-top) {
+    bottom: calc(.5rem + env(safe-area-inset-bottom, 0px));
+    max-inline-size: calc(100% - max(.5rem, env(safe-area-inset-left, 0px)) - max(.5rem, env(safe-area-inset-right, 0px)));
+    grid-template-columns: minmax(0, auto) 44px 44px;
+    gap: .35rem;
+    padding: .35rem;
+    border: 0;
+    color: var(--bay-glass-text);
+    background: linear-gradient(166deg, var(--bay-glass-reflection), transparent 72%), var(--bay-glass-base);
+    box-shadow: 0 6px 22px var(--bay-glass-shadow);
+}
+html.bay-nav-shell.bay-segment-ready body.bay-newsroom-page .masthead-command-bar:not(.bay-controls-top)::before {
+    display: none;
+}
+html.bay-nav-shell.bay-segment-ready #mobile-bottom-dock { display: none; }
+html.bay-nav-shell.bay-segment-ready:not(.bay-wide-controls) body.bay-newsroom-page {
+    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+}
+html.bay-nav-shell.bay-segment-ready #site-header .bay-header-pill-row .touch-action,
+html.bay-nav-shell.bay-segment-ready #site-header .masthead-search input,
+html.bay-nav-shell.bay-segment-ready body.bay-newsroom-page .masthead-command-bar :is(#page-audio-panel > .touch-audio,#theme-controls-slot,.bay-glass-segments) {
+    color: var(--bay-glass-text);
+    border: 0;
+    background: linear-gradient(165deg, var(--bay-glass-reflection), transparent 70%), var(--bay-glass-base);
+    box-shadow: 0 2px 7px var(--bay-glass-shadow);
+}
+html.bay-nav-shell.bay-segment-ready #site-header .masthead-search input::placeholder {
+    color: var(--bay-glass-text);
+    opacity: .77;
+}
+html.bay-nav-shell.bay-segment-ready .bay-glass-segments {
+    display: inline-grid;
+    grid-template-columns: repeat(3, minmax(44px, 1fr));
+    position: relative;
+    isolation: isolate;
+    flex: 1 1 auto;
+    border-radius: 999px;
+    padding: 2px;
+    min-width: 0;
+}
+html.bay-nav-shell.bay-segment-ready .bay-glass-segments::before {
+    content: "";
+    position: absolute;
+    inset: 2px auto 2px 2px;
+    inline-size: calc((100% - 4px) / 3);
+    border-radius: 999px;
+    background: linear-gradient(165deg, var(--bay-glass-reflection), transparent 75%), var(--bay-glass-facet);
+    transform: translateX(200%);
+    opacity: 0;
+    transition: transform .3s cubic-bezier(.2,.75,.25,1), opacity .18s ease;
+    pointer-events: none;
+    z-index: -1;
+}
+html.bay-nav-shell.bay-segment-ready .bay-glass-segments:has([aria-current="page"])::before { opacity: 1; }
+html.bay-nav-shell.bay-segment-ready .bay-glass-segments:has([data-bay-menu][aria-expanded="true"])::before { opacity: 1; transform: translateX(0); }
+html.bay-nav-shell.bay-segment-ready.bay-apps-open .bay-glass-segments::before { opacity: 1; transform: translateX(100%); }
+html.bay-nav-shell.bay-segment-ready body.bay-newsroom-page .masthead-command-bar .bay-glass-segments :is(#all-stories-btn,[data-bay-apps],.bay-home-segment) {
+    display: inline-flex;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    justify-content: center;
+    align-items: center;
+    gap: .28rem;
+    padding: 0 .38rem;
+    color: var(--bay-glass-text);
+    font-family: inherit;
+    font-size: .8rem;
+    font-weight: 650;
+    line-height: 1.1;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+    transform: none;
+}
+html.bay-nav-shell.bay-segment-ready .bay-glass-segments svg { color: inherit; }
+html.bay-nav-shell.bay-segment-ready :is(#site-header,.masthead-command-bar) :is(button,a,input,summary,select):focus-visible {
+    outline: 2px solid var(--bay-glass-focus);
+    outline-offset: 2px;
+}
+@media (max-width: 365px) {
+    html.bay-nav-shell.bay-segment-ready .bay-glass-segments :is(svg,span[aria-hidden="true"]) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html.bay-nav-shell.bay-segment-ready .bay-glass-segments::before { transition: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+    html.bay-nav-shell.bay-segment-ready body.bay-newsroom-page .masthead-command-bar:not(.bay-controls-top),
+    html.bay-nav-shell.bay-segment-ready #site-header .bay-header-pill-row .touch-action,
+    html.bay-nav-shell.bay-segment-ready #site-header .masthead-search input,
+    html.bay-nav-shell.bay-segment-ready body.bay-newsroom-page .masthead-command-bar :is(#page-audio-panel > .touch-audio,#theme-controls-slot,.bay-glass-segments) {
+        background: var(--bay-glass-solid);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+@media (forced-colors: active) {
+    html.bay-nav-shell.bay-segment-ready .bay-glass-segments [aria-current="page"] { text-decoration: underline; }
+}
+
+/* Decorative reflection pulses with the established Dynamic cycle, never on Light. */
+html.bay-nav-shell.bay-segment-ready[data-theme-mode="dynamic"] .bay-glass-segments::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    background: linear-gradient(164deg, #e9d7ff2b, transparent 49%);
+    animation: bay-newsroom-glass-breath 15s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+html.bay-nav-shell.bay-motion-paused[data-theme-mode="dynamic"] .bay-glass-segments::after,
+html.bay-nav-shell.bay-masthead-outside-view[data-theme-mode="dynamic"] .bay-controls-top .bay-glass-segments::after {
+    animation-play-state: paused;
+}
+html.bay-nav-shell.reduce-menu-motion[data-theme-mode="dynamic"] .bay-glass-segments::after { animation: none; }
+@media (prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce) {
+    html.bay-nav-shell.bay-segment-ready[data-theme-mode="dynamic"] .bay-glass-segments::after { display: none; }
+}
+
+/* One transparent shell; one refractive indicator. Extra clearance belongs to the page,
+   not to the glass, so the final line always scrolls above the safe-area dock. */
+html.bay-nav-shell.bay-segment-ready:not(.bay-wide-controls) body.bay-newsroom-page {
+    padding-bottom: calc(7.25rem + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: calc(7.25rem + env(safe-area-inset-bottom, 0px));
+}
+html.bay-nav-shell.bay-segment-ready:not(.bay-wide-controls) {
+    scroll-padding-bottom: calc(7.25rem + env(safe-area-inset-bottom, 0px));
+}
+html.bay-nav-shell.bay-segment-ready .bay-glass-segments::before {
+    background:
+        radial-gradient(ellipse at 50% 0%, var(--bay-glass-reflection), transparent 72%),
+        linear-gradient(161deg, transparent 10%, var(--bay-glass-facet) 72%, transparent);
+    box-shadow: 0 2px 7px var(--bay-glass-shadow);
+    transform: translateX(100%);
+}
+html.bay-nav-shell.bay-segment-ready .bay-glass-segments:has([data-bay-menu][aria-expanded="true"])::before { transform: translateX(0); }
+html.bay-nav-shell.bay-segment-ready.bay-apps-open .bay-glass-segments::before { transform: translateX(200%); }
+html.bay-nav-shell.bay-segment-ready .bay-glass-segments :is([aria-current="page"],[aria-expanded="true"]),
+html.bay-nav-shell.bay-segment-ready.bay-apps-open .bay-glass-segments [data-bay-apps] {
+    text-decoration: underline;
+    text-decoration-thickness: .08em;
+    text-underline-offset: .22em;
+}
+html.bay-nav-shell.bay-segment-ready .bay-glass-segments:has([data-bay-menu][aria-expanded="true"]) .bay-home-segment,
+html.bay-nav-shell.bay-segment-ready.bay-apps-open .bay-glass-segments .bay-home-segment { text-decoration: none; }
+.bay-panel-shortcuts { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; }
+#stories-drawer > .bay-panel-shortcuts { padding: .3rem .95rem; }
+.bay-panel-shortcuts :is(a,button) {
+    display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px;
+    padding-inline: .55rem; color: inherit; text-decoration: underline; text-underline-offset: .2em;
+}
+.bay-settings section { margin-block-start: 1.35rem; padding-block-start: .8rem; border-block-start: 1px solid currentColor; }
+.bay-settings h2 { font-size: 1.13rem; font-weight: 750; }
+.bay-settings label { display: block; margin-block: .55rem .3rem; }
+.bay-settings label.bay-settings-toggle { display: flex; min-height: 44px; align-items: center; gap: .6rem; }
+.bay-settings a { text-decoration: underline; }
+@media (prefers-reduced-transparency: reduce) {
+    html.bay-nav-shell.bay-segment-ready .bay-glass-segments::before { background: var(--bay-glass-facet); box-shadow: none; }
+}
+
+/* A wide browser has no bottom dock: Apps uses the same trigger beside Search.
+   Phone-size browsing and installed app keep all three dock labels together. */
+html.bay-nav-shell.bay-segment-ready.bay-header-search-apps #site-header .bay-search-app-row {
+    grid-template-columns: max-content minmax(0, 1fr);
+}
+html.bay-nav-shell.bay-segment-ready.bay-header-search-apps .bay-glass-segments {
+    grid-template-columns: repeat(2,minmax(44px,1fr));
+}
+html.bay-nav-shell.bay-segment-ready.bay-header-search-apps .bay-glass-segments::before {
+    inline-size: calc((100% - 4px) / 2);
+}
+html.bay-nav-shell.bay-segment-ready.bay-header-search-apps.bay-apps-open .bay-glass-segments::before {
+    opacity: 0;
+}
+html.bay-nav-shell.bay-segment-ready.bay-header-search-apps #site-header .bay-search-app-row [data-bay-apps] {
+    color: var(--bay-glass-text);
+    border: 0;
+    background: linear-gradient(165deg,var(--bay-glass-reflection),transparent 70%), var(--bay-glass-base);
+    box-shadow: 0 2px 7px var(--bay-glass-shadow);
+}
+html.bay-nav-shell.bay-segment-ready.bay-header-search-apps.bay-apps-open #site-header .bay-search-app-row [data-bay-apps] {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+@media (prefers-reduced-transparency: reduce) {
+    html.bay-nav-shell.bay-segment-ready.bay-header-search-apps #site-header .bay-search-app-row [data-bay-apps] {
+        background: var(--bay-glass-solid);
+    }
+}
+
+/* Settings is a current Menu destination, not an open drawer. */
+html.bay-nav-shell.bay-segment-ready:not(.bay-apps-open) .bay-settings-page .bay-glass-segments::before {
+    opacity: 1;
+    transform: translateX(0);
+}
+html.bay-nav-shell.bay-segment-ready:not(.bay-apps-open) .bay-settings-page .bay-glass-segments [data-bay-menu] {
+    text-decoration: underline;
+    text-decoration-thickness: .08em;
+    text-underline-offset: .22em;
+}
+
+/* Website content only: when the browser exposes a top safe area, one thin
+   inert layer lets page content scroll behind it. With no inset it paints zero
+   height. The browser's own toolbars and status text are not in this layer. */
+html.bay-nav-shell:has(> body.bay-newsroom-page) {
+    --bay-top-safe-inset: env(safe-area-inset-top, 0px);
+    --bay-status-solid: #fffaf2;
+    --bay-status-glass: #fffaf2bd;
+    scroll-padding-top: var(--bay-top-safe-inset);
+}
+html.bay-nav-shell[data-resolved-theme="dark"]:has(> body.bay-newsroom-page) {
+    --bay-status-solid: #25232d;
+    --bay-status-glass: #25232dbd;
+}
+html.bay-nav-shell:has(> body.bay-newsroom-page)::after {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 80;
+    block-size: var(--bay-top-safe-inset);
+    pointer-events: none;
+    background: var(--bay-status-solid);
+}
+html.bay-nav-shell:has(> body.bay-newsroom-page) > body {
+    padding-block-start: var(--bay-top-safe-inset);
+}
+html.bay-nav-shell:has(> body.bay-newsroom-page) #site-header {
+    top: var(--bay-top-safe-inset);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    html.bay-nav-shell:has(> body.bay-newsroom-page)::after {
+        background: var(--bay-status-glass);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+    html.bay-nav-shell:has(> body.bay-newsroom-page)::after {
+        background: var(--bay-status-solid);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+@media (forced-colors: active) {
+    html.bay-nav-shell:has(> body.bay-newsroom-page)::after { background: Canvas; }
+}
+
+/* Clear floating dock on narrow layouts; the normal wide masthead is untouched. */
+html.bay-nav-shell.bay-segment-ready:not(.bay-wide-controls) .masthead-command-bar {
+    --compact-shell: #fffaf599;
+    --compact-reflection: #ffffff8a;
+    --compact-button: #fffaf54f;
+    --compact-ink: #211b18;
+    border: 0;
+    border-radius: 999px;
+}
+html.bay-nav-shell.bay-segment-ready:not(.bay-wide-controls)[data-resolved-theme="dark"] .masthead-command-bar {
+    --compact-shell: #211d29b3;
+    --compact-reflection: #eee0ff38;
+    --compact-button: #211d294f;
+    --compact-ink: #fff8f6;
+}
+html.bay-nav-shell.bay-segment-ready:not(.bay-wide-controls)[data-theme-mode="dynamic"] .masthead-command-bar {
+    --compact-shell: var(--glass-control-surface);
+    --compact-reflection: var(--glass-control-sheen);
+    --compact-button: #49354a71;
+    --compact-ink: var(--glass-control-ink);
+}
+html.bay-nav-shell.bay-segment-ready:not(.bay-wide-controls) body.bay-newsroom-page .masthead-command-bar:not(.bay-controls-top) {
+    background: var(--bay-glass-solid);
+    color: var(--compact-ink);
+    border-radius: 999px;
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    html.bay-nav-shell.bay-segment-ready:not(.bay-wide-controls) body.bay-newsroom-page .masthead-command-bar:not(.bay-controls-top) {
+        background: linear-gradient(155deg, var(--compact-reflection), transparent 68%), var(--compact-shell);
+    }
+    html.bay-nav-shell.bay-segment-ready:not(.bay-wide-controls) body.bay-newsroom-page .masthead-command-bar :is(.bay-glass-segments,#page-audio-panel > .touch-audio,#theme-controls-slot) {
+        background: var(--compact-button);
+        box-shadow: none;
+    }
+}
+html.bay-nav-shell.bay-segment-ready:not(.bay-wide-controls) body.bay-newsroom-page .masthead-command-bar .bay-glass-segments :is(#all-stories-btn,[data-bay-apps],.bay-home-segment) {
+    color: var(--compact-ink);
+}
+html.bay-nav-shell.bay-segment-ready:not(.bay-wide-controls) body:has(#article-modal:not(.hidden)) .masthead-command-bar:not(.bay-controls-top) {
+    visibility: hidden;
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+    html.bay-nav-shell.bay-segment-ready:not(.bay-wide-controls) body.bay-newsroom-page .masthead-command-bar:not(.bay-controls-top),
+    html.bay-nav-shell.bay-segment-ready:not(.bay-wide-controls) body.bay-newsroom-page .masthead-command-bar :is(.bay-glass-segments,#page-audio-panel > .touch-audio,#theme-controls-slot) {
+        background: var(--bay-glass-solid);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+@media (forced-colors: active) {
+    html.bay-nav-shell.bay-segment-ready:not(.bay-wide-controls) body.bay-newsroom-page .masthead-command-bar .bay-glass-segments :is(#all-stories-btn,[data-bay-apps],.bay-home-segment) {
+        color: ButtonText;
+    }
+}
+
+/* Search matches the occupied reader-controls row; it never sets its width. */
+html.bay-nav-shell.bay-segment-ready #site-header .bay-search-app-row {
+    box-sizing: border-box;
+    justify-self: start;
+    inline-size: min(100%, var(--bay-search-row-cap, 100%));
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    grid-template-columns: minmax(0, 1fr);
+}
+html.bay-nav-shell.bay-segment-ready.bay-header-search-apps #site-header .bay-search-app-row {
+    grid-template-columns: max-content minmax(0, 1fr);
+}
+html.bay-nav-shell.bay-segment-ready #site-header .bay-search-app-row :is(.masthead-search,#search-input) {
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+}
+
+/* Subtle static frosting just for the Search field, never for its layout or results. */
+html.bay-nav-shell.bay-segment-ready #site-header .masthead-search #search-input {
+    --bay-search-frost: #fffaf2cc;
+    color: var(--bay-glass-text);
+    background: var(--bay-glass-solid);
+}
+html.bay-nav-shell.bay-segment-ready[data-resolved-theme="dark"] #site-header .masthead-search #search-input {
+    --bay-search-frost: #2c2a36d1;
+}
+html.bay-nav-shell.bay-segment-ready[data-theme-mode="dynamic"] #site-header .masthead-search #search-input {
+    --bay-search-frost: #322a40d1;
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    html.bay-nav-shell.bay-segment-ready #site-header .masthead-search #search-input {
+        background: var(--bay-search-frost);
+        -webkit-backdrop-filter: blur(7px);
+        backdrop-filter: blur(7px);
+    }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+    html.bay-nav-shell.bay-segment-ready #site-header .masthead-search #search-input {
+        background: var(--bay-glass-solid);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+@media (forced-colors: active) {
+    html.bay-nav-shell.bay-segment-ready #site-header .masthead-search #search-input { background:Canvas; color:CanvasText; }
+}
+
+/* Optional design sample only: apply .bay-lens-frost-sample to html to preview.
+   Reuses the existing selected facet; the outer glass and labels never change. */
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    @media (prefers-reduced-transparency: no-preference) and (forced-colors: none) {
+        html.bay-nav-shell.bay-segment-ready.bay-lens-frost-sample .bay-glass-segments::before {
+            -webkit-backdrop-filter: blur(3px);
+            backdrop-filter: blur(3px);
+        }
+    }
+}
+
+/* Profile is an icon-only circular control with the existing native summary label.
+   It sits at the start of the reader actions; the menu opens inward on small screens. */
+html.bay-nav-shell #site-header #page-profile-panel > summary.touch-profile {
+    inline-size:44px !important;
+    block-size:44px !important;
+    min-inline-size:44px !important;
+    min-block-size:44px !important;
+    border-radius:50% !important;
+}
+html.bay-nav-shell #site-header #page-profile-panel .dock-profile-options {
+    inset-inline-start:0;
+    inset-inline-end:auto;
+    max-inline-size:calc(100vw - 2rem - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));
+}
+
+
+.bay-apps-six-icon { display:block; flex:none; }
+
+/* Keep menu labels legible on the hover highlight and the footer links unboxed. */
+#stories-drawer [hidden] { display:none !important; }
+#stories-drawer .bay-menu-switch {
+    position:relative;
+    isolation:isolate;
+    display:inline-grid;
+    grid-template-columns:repeat(2,minmax(4.5rem,1fr));
+    gap:0;
+    border-radius:999px;
+    padding:3px;
+    margin:.3rem .95rem;
+    width:max-content;
+    background:var(--drawer-track);
+    box-shadow:inset 0 1px 0 var(--glass-control-sheen), inset 0 0 0 1px var(--glass-control-edge);
+}
+#stories-drawer .bay-menu-switch::before { content:""; position:absolute; z-index:-1; inset:3px auto 3px 3px; width:calc(50% - 3px); border-radius:999px; background:var(--glass-control-selection); transform:translateX(0); transition:transform .22s ease; }
+#stories-drawer .bay-menu-switch[data-active-view="apps"]::before { transform:translateX(100%); }
+#stories-drawer .bay-menu-switch button { min-height:44px; background:none; color:var(--glass-control-ink); border:0; border-radius:999px; text-decoration:none; padding-inline:.7rem; font-weight:700; cursor:pointer; }
+#stories-drawer .bay-menu-switch button[aria-pressed="true"] { color:var(--glass-control-selected-ink); }
+#stories-drawer .bay-menu-switch button:focus-visible { outline:2px solid var(--glass-control-focus); outline-offset:-4px; }
+#stories-drawer .bay-inline-apps { padding:.65rem .95rem max(1rem,env(safe-area-inset-bottom,0px)); }
+#stories-drawer .bay-menu-text-link { display:flex; align-items:center; min-block-size:44px; padding-inline:.75rem; width:fit-content; font-size:.875rem; color:inherit; background:none; border:0; box-shadow:none; text-decoration:none; }
+#stories-drawer .bay-menu-text-link:focus-visible { outline:2px solid currentColor; outline-offset:-3px; }
+@media (hover:hover) {
+    html[data-resolved-theme] #stories-drawer .drawer-link:hover :is(span,svg) { color:inherit; }
+    #stories-drawer .bay-menu-text-link:hover { color:inherit; font-weight:700; }
+}
+@media (prefers-reduced-motion:reduce) { #stories-drawer .bay-menu-switch::before { transition:none; } }
+@media (forced-colors:active) { #stories-drawer .bay-menu-switch button[aria-pressed="true"] { color:ButtonText; outline:1px solid ButtonText; } }
+
+/* A single glass menu owns the full Apps experience on the website. */
+#stories-drawer {
+    --drawer-track:var(--wallpaper-glass-tint);
+    --menu-edge: max(.7rem, env(safe-area-inset-left, 0px));
+    --menu-available: calc(100dvh - 1.4rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    inset-block-start: max(.7rem, env(safe-area-inset-top, 0px));
+    inset-block-end:auto;
+    inset-inline-start:var(--menu-edge);
+    inline-size:min(20rem, calc(100vw - var(--menu-edge) - max(.7rem, env(safe-area-inset-right, 0px))));
+    block-size:min(36rem, var(--menu-available));
+    max-block-size:var(--menu-available);
+    max-inline-size:none;
+    color:var(--glass-control-ink);
+    color-scheme:light;
+    background:var(--glass-control-solid-surface);
+    -webkit-backdrop-filter:blur(12px) saturate(110%);
+    backdrop-filter:blur(12px) saturate(110%);
+    transition:transform .28s cubic-bezier(.16,1,.3,1), inline-size .3s cubic-bezier(.2,.75,.25,1), block-size .3s cubic-bezier(.2,.75,.25,1);
+}
+html.bay-nav-shell[data-resolved-theme] #stories-drawer {
+    color:var(--glass-control-ink);
+    background:var(--glass-control-solid-surface);
+    border-color:var(--glass-control-edge);
+    color-scheme:light;
+}
+html.bay-nav-shell[data-resolved-theme="dark"] #stories-drawer { color-scheme:dark; }
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+    html.bay-nav-shell[data-resolved-theme] #stories-drawer {
+        background:linear-gradient(155deg,var(--wallpaper-glass-highlight),transparent 45%),var(--wallpaper-glass-tint);
+    }
+}
+#stories-drawer.bay-menu-apps-view {
+    inline-size:min(31rem, calc(100vw - var(--menu-edge) - max(.7rem, env(safe-area-inset-right, 0px))));
+    block-size:min(48rem, var(--menu-available));
+}
+html[data-resolved-theme] #stories-drawer :is(.drawer-link,.text-stone-950,.text-stone-900,.text-stone-800,.text-stone-700,.text-stone-600,.drawer-section-icon) { color:var(--glass-control-ink); }
+html[data-resolved-theme] #stories-drawer :is(.drawer-glass-header,.drawer-glass-footer) { background:var(--glass-control-solid-surface); border-color:var(--glass-control-edge); backdrop-filter:none; }
+html[data-resolved-theme] #stories-drawer :is(.text-bay-700,.text-golden-500) { color:var(--glass-control-focus); }
+html[data-resolved-theme] #stories-drawer .drawer-link[aria-current="page"]:not(:hover),
+html[data-resolved-theme] #stories-drawer [aria-label="Close menu"] { background:var(--glass-control-selection); color:var(--glass-control-selected-ink); }
+html[data-resolved-theme] #stories-drawer .drawer-link:focus-visible { outline:2px solid var(--glass-control-focus); background:var(--glass-control-selection); }
+#stories-drawer .bay-menu-switch button { display:flex; align-items:center; gap:.3rem; }
+#stories-drawer .bay-inline-apps {
+    --apps-ink:var(--glass-control-ink);
+    --apps-muted:var(--glass-control-muted);
+    --apps-card:var(--glass-control-surface);
+    --apps-line:var(--glass-control-edge);
+    --apps-accent:var(--glass-control-selected-ink);
+}
+html[data-resolved-theme] #stories-drawer .bay-inline-apps .bay-app-drawer-card { background:transparent; color:var(--apps-ink); border-color:var(--apps-line); }
+html[data-resolved-theme] #stories-drawer .bay-inline-apps .bay-app-drawer-description { color:var(--apps-muted); }
+#stories-drawer .bay-inline-back { margin-block-end:.5rem; }
+#stories-drawer .bay-inline-app-detail { padding:.35rem .1rem; }
+html.bay-nav-shell.bay-segment-ready .bay-glass-segments { grid-template-columns:repeat(2,minmax(44px,1fr)); }
+html.bay-nav-shell.bay-segment-ready .bay-glass-segments::before { inline-size:calc((100% - 4px) / 2); transform:translateX(100%); }
+html.bay-nav-shell.bay-segment-ready .bay-glass-segments:has([data-bay-menu][aria-expanded="true"])::before { transform:translateX(0); }
+html.bay-nav-shell.bay-segment-ready :is(.bay-header-pill-row,.masthead-command-bar) :is(.touch-action,.bay-home-segment) > svg { scale:.75; }
+html.bay-nav-shell.bay-segment-ready :is(.bay-header-pill-row,.masthead-command-bar) .bay-mode-icon { scale:.75; }
+html.bay-nav-shell.bay-segment-ready :is(.bay-header-pill-row,.masthead-command-bar) :is(.touch-action,.bay-home-segment) { min-block-size:44px; }
+@media(prefers-reduced-motion:reduce) { #stories-drawer { transition:none; } }
+@media(prefers-reduced-transparency:reduce) {
+  html.bay-nav-shell[data-resolved-theme] #stories-drawer { background:var(--glass-control-solid-surface); -webkit-backdrop-filter:none; backdrop-filter:none; }
+  html[data-resolved-theme] #stories-drawer :is(.drawer-glass-header,.drawer-glass-footer) {background:var(--glass-control-solid-surface)}
+  #stories-drawer .bay-menu-switch {background:var(--glass-control-solid-surface);box-shadow:inset 0 0 0 1px var(--glass-control-edge)}
+}
+@media(forced-colors:active) {
+    html.bay-nav-shell[data-resolved-theme] #stories-drawer,
+    html[data-resolved-theme] #stories-drawer :is(.drawer-glass-header,.drawer-glass-footer) {background:Canvas;color:CanvasText}
+}
+
+/* One explicit ink pair covers links, headings, and the menu's view selector. */
+@media (hover:hover) {
+    html #stories-drawer:is(#stories-drawer) :is(
+        .drawer-link, .bay-inline-apps .bay-app-drawer-card,
+        .bay-inline-back, .bay-inline-apps .bay-app-drawer-action, .subscribe-links a
+    ):hover {
+        color:var(--glass-control-selected-ink) !important;
+        background:var(--glass-control-selection) !important;
+    }
+    html #stories-drawer:is(#stories-drawer) :is(
+        .drawer-link, .bay-inline-apps .bay-app-drawer-card,
+        .bay-inline-back, .bay-inline-apps .bay-app-drawer-action, .subscribe-links a
+    ):hover :is(strong, small, span, svg):not(.bay-app-drawer-icon, .bay-app-drawer-icon *) {
+        color:inherit !important;
+    }
+}
+@media (forced-colors:active) and (hover:hover) {
+    html #stories-drawer:is(#stories-drawer) :is(
+        .drawer-link, .bay-menu-switch button, .bay-inline-apps .bay-app-drawer-card,
+        .bay-inline-back, .bay-inline-apps .bay-app-drawer-action, .subscribe-links a
+    ):hover { color:HighlightText !important; background:Highlight !important; }
+    html #stories-drawer:is(#stories-drawer) :is(
+        .drawer-link, .bay-menu-switch button, .bay-inline-apps .bay-app-drawer-card,
+        .bay-inline-back, .bay-inline-apps .bay-app-drawer-action, .subscribe-links a
+    ):hover :is(strong,small,span,svg):not(.bay-app-drawer-icon,.bay-app-drawer-icon *) { color:HighlightText !important; }
+}
+
+/* Reader popovers share the active appearance with their triggers. */
+html.bay-nav-shell[data-resolved-theme] :is(.dock-profile-options, #page-audio-panel .touch-audio-options) {
+    color:var(--glass-control-ink);
+    background:var(--glass-control-surface);
+    border-color:var(--glass-control-edge);
+}
+html.bay-nav-shell[data-resolved-theme] .dock-profile-options p,
+html.bay-nav-shell #page-audio-panel :is(#audio-artist,.audio-track small,.audio-time,.audio-source-note,.audio-live-status,.audio-track-credits a:last-child) {
+    color:var(--glass-control-muted);
+}
+html.bay-nav-shell #page-audio-panel :is(#audio-title,#page-audio-status) { color:var(--glass-control-ink); }
+html.bay-nav-shell #page-audio-panel .audio-track[aria-pressed="true"],
+html.bay-nav-shell #page-audio-panel #audio-toggle {
+    background:var(--glass-control-selection);
+    color:var(--glass-control-selected-ink);
+}
+html.bay-nav-shell #page-audio-panel :is(.audio-transport,.audio-live-status,.audio-source-group) { border-color:var(--glass-control-edge); }
+html.bay-nav-shell #page-audio-panel .audio-source-group.is-current {
+    border-color:var(--glass-control-edge);
+    background:var(--glass-hover-ink);
+}
+html.bay-nav-shell #page-audio-panel #audio-seek { accent-color:var(--glass-control-focus); }
+html.bay-nav-shell #page-audio-panel :focus-visible,
+html.bay-nav-shell .dock-profile-options :focus-visible { outline-color:var(--glass-control-focus); }
+@media(prefers-reduced-transparency:reduce) {
+    html.bay-nav-shell[data-resolved-theme] :is(.dock-profile-options, #page-audio-panel .touch-audio-options) {
+        background:var(--glass-control-solid-surface);
+        -webkit-backdrop-filter:none;
+        backdrop-filter:none;
+    }
+}
+
+/* The Dynamic orb is the Appearance emblem, not a mode-dependent status glyph. */
+html body #theme-controls-slot .bay-mode-icon svg {display:none}
+html body #theme-controls-slot .bay-mode-icon .bay-dynamic-glow {display:block;width:22px;height:22px}
+@media (prefers-reduced-motion:no-preference) {
+ html:not(.bay-motion-paused) #theme-controls-slot .bay-dynamic-glow::after {animation:bay-dynamic-light 7.5s ease-in-out infinite}
+}
+
+/* Responsive glass for the shared segmented controls: light drag, elastic slide, quiet rest. */
+:is(.bay-menu-switch,.bay-glass-segments) {
+    --glass-spring:cubic-bezier(.22,.8,.23,1);
+    touch-action:pan-y pinch-zoom;
+}
+html body :is(#stories-drawer .bay-menu-switch,html.bay-nav-shell.bay-segment-ready .bay-glass-segments)::before {
+    translate:var(--glass-nudge,0px) 0;
+    transition:transform .32s var(--glass-spring), translate .18s var(--glass-spring), scale .16s var(--glass-spring), opacity .18s ease;
+}
+html body :is(#stories-drawer .bay-menu-switch,html.bay-nav-shell.bay-segment-ready .bay-glass-segments)[data-glass-pressed="true"]::before {
+    scale:1.01 .88;
+    transition-duration:.32s,.07s,.09s,.18s;
+}
+:is(.bay-menu-switch,.bay-glass-segments)[data-glass-morph="a"]:not([data-glass-pressed])::before {animation:bay-glass-morph-a .32s var(--glass-spring)}
+:is(.bay-menu-switch,.bay-glass-segments)[data-glass-morph="b"]:not([data-glass-pressed])::before {animation:bay-glass-morph-b .32s var(--glass-spring)}
+@keyframes bay-glass-morph-a {0% {scale:.96 .9} 42% {scale:1.14 .91} 75% {scale:.985 1.025} 100% {scale:1}}
+@keyframes bay-glass-morph-b {0% {scale:.96 .9} 42% {scale:1.14 .91} 75% {scale:.985 1.025} 100% {scale:1}}
+html body :is(.city-dashboard-switch > a,.city-segment-toggle,.bay-glass-segments > :is(a,button)) {
+    transition:scale .16s var(--glass-spring,cubic-bezier(.22,.8,.23,1));
+}
+html body :is(.city-dashboard-switch > a,.city-segment-toggle,.bay-glass-segments > :is(a,button)):hover {scale:1;transform:none}
+html body :is(.city-dashboard-switch > a,.city-segment-toggle,.bay-glass-segments > :is(a,button)):active {scale:.95;transform:none}
+@media (hover:hover) and (not (forced-colors:active)) {
+    html #stories-drawer:is(#stories-drawer) .bay-menu-switch button:hover :is(strong,small,span,svg) {color:inherit!important}
+}
+@media (prefers-reduced-motion:reduce) {
+    html body :is(#stories-drawer .bay-menu-switch,html.bay-nav-shell.bay-segment-ready .bay-glass-segments)::before {
+        animation:none!important;transition:none!important;translate:none;scale:none;
+    }
+    html body :is(.city-dashboard-switch > a,.city-segment-toggle,#stories-drawer .bay-menu-switch button,.bay-glass-segments > :is(a,button)):active {scale:1}
+}
+
+/* One quiet control rail, one scroll area and one footer. */
+#stories-drawer.bay-drawer-shell {
+    display:grid;
+    grid-template-rows:auto minmax(0,1fr) auto;
+    overflow:hidden;
+}
+#stories-drawer.bay-drawer-shell > .bay-drawer-control-row {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 44px 44px;
+    gap:.25rem;
+    padding:.42rem .55rem;
+    border-block-end:1px solid var(--glass-control-edge);
+    isolation:auto;
+}
+#stories-drawer.bay-drawer-shell > .bay-drawer-control-row > .bay-menu-switch {
+    width:100%;
+    min-inline-size:0;
+    margin:0;
+}
+#stories-drawer.bay-drawer-shell > .bay-drawer-control-row > #drawer-profile-panel {
+    grid-column:2;
+    position:static;
+    margin:0;
+}
+html body #stories-drawer.bay-drawer-shell #drawer-profile-panel .dock-profile-options {
+    inset-inline-end:.55rem!important;
+    width:min(16rem,calc(100% - 1.1rem))!important;
+}
+#stories-drawer.bay-drawer-shell .bay-drawer-scroll {
+    min-block-size:0;
+    overflow:auto;
+    overscroll-behavior:contain;
+    scrollbar-width:thin;
+    scrollbar-gutter:stable;
+}
+#stories-drawer.bay-drawer-shell #drawer-category-list {padding:.32rem .65rem .55rem}
+#stories-drawer.bay-drawer-shell .drawer-stagger {
+    opacity:1;
+    transform:none;
+    transition-delay:0s;
+}
+#stories-drawer.bay-drawer-shell .bay-drawer-footer {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:.25rem;
+    padding:.16rem .55rem;
+    border-block-start:1px solid var(--glass-control-edge);
+}
+#stories-drawer.bay-drawer-shell .bay-drawer-info {display:flex;flex-wrap:wrap;align-items:center;gap:0 .05rem}
+#stories-drawer.bay-drawer-shell .bay-menu-text-link {padding-inline:.36rem}
+#stories-drawer.bay-drawer-shell .bay-drawer-settings {margin-inline-start:auto}
+#stories-drawer.bay-drawer-shell :is(.bay-drawer-close,.bay-drawer-settings) {
+    display:grid;
+    place-items:center;
+    inline-size:44px;
+    min-inline-size:44px;
+    block-size:44px;
+    padding:0;
+    border:0;
+    border-radius:100%;
+    color:var(--glass-control-ink);
+    background:transparent;
+    cursor:pointer;
+}
+#stories-drawer.bay-drawer-shell .bay-drawer-close {grid-column:3}
+#stories-drawer.bay-drawer-shell .bay-drawer-settings[aria-current="page"] {
+    color:var(--glass-control-selected-ink);background:var(--glass-control-selection);
+}
+#stories-drawer.bay-drawer-shell :is(.bay-drawer-close,.bay-drawer-settings,summary):focus-visible {
+    outline:2px solid var(--glass-control-focus);outline-offset:-3px;
+}
+@media(hover:hover) and (not (forced-colors:active)) {
+    #stories-drawer.bay-drawer-shell :is(.bay-drawer-close,.bay-drawer-settings):not([aria-current]):hover {
+        background:var(--glass-hover-ink);
+    }
+}
+
+/* Float Settings over the Apps scroller without hiding its last row. */
+#stories-drawer.bay-drawer-shell > .bay-drawer-scroll {
+    grid-row:2;
+    grid-column:1;
+}
+#stories-drawer.bay-drawer-shell.bay-menu-apps-view {
+    --drawer-footer-room:3.5rem;
+}
+#stories-drawer.bay-drawer-shell.bay-menu-apps-view > .bay-drawer-scroll {
+    grid-row:2 / 4;
+    scroll-padding-block-end:var(--drawer-footer-room);
+}
+#stories-drawer.bay-drawer-shell.bay-menu-apps-view .bay-inline-apps {
+    padding-block-end:var(--drawer-footer-room);
+}
+#stories-drawer.bay-drawer-shell > .bay-drawer-footer {
+    grid-row:3;
+    grid-column:1;
+    z-index:1;
+    pointer-events:none;
+}
+#stories-drawer.bay-drawer-shell > .bay-drawer-footer a { pointer-events:auto; }
+html[data-resolved-theme] #stories-drawer.bay-drawer-shell > .bay-drawer-footer {
+    background:linear-gradient(to top,color-mix(in srgb,var(--glass-control-solid-surface) 64%,transparent),transparent);
+    border-color:transparent;
+}
+#stories-drawer.bay-menu-apps-view .bay-drawer-settings:not([aria-current="page"]) {
+    background:var(--glass-control-solid-surface);
+    background:color-mix(in srgb,var(--glass-control-solid-surface) 86%,transparent);
+    box-shadow:inset 0 0 0 1px var(--glass-control-edge);
+}
+@media (hover:hover) and (not (forced-colors:active)) {
+    #stories-drawer.bay-menu-apps-view .bay-drawer-settings:not([aria-current]):hover {
+        background:var(--glass-control-selection);
+    }
+}
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more) {
+    html[data-resolved-theme] #stories-drawer.bay-drawer-shell > .bay-drawer-footer {
+        background:var(--glass-control-solid-surface);
+        border-color:var(--glass-control-edge);
+    }
+}
+@media (forced-colors:active) {
+    html[data-resolved-theme] #stories-drawer.bay-drawer-shell > .bay-drawer-footer,
+    #stories-drawer.bay-menu-apps-view .bay-drawer-settings:not([aria-current="page"]) {
+        background:Canvas;
+        color:CanvasText;
+        border-color:CanvasText;
+    }
+}
+
+/* Icons lead the app cards; captions remain large enough to read at phone width. */
+#stories-drawer .bay-inline-apps .bay-app-drawer-card {
+    align-items:center;
+    gap:.32rem;
+    text-align:center;
+}
+#stories-drawer .bay-inline-apps .bay-app-drawer-card strong {font-size:.875rem;line-height:1.2}
+#stories-drawer .bay-inline-apps .bay-app-drawer-icon {
+    inline-size:3.375rem;
+    block-size:3.375rem;
+    border-radius:.86rem;
+}
+#stories-drawer .bay-inline-apps .bay-app-drawer-icon svg {
+    inline-size:1.8125rem;
+    block-size:1.8125rem;
+}
+
+/* Add a small counterclockwise response without changing the orb's native control. */
+@media (prefers-reduced-motion:no-preference) {
+    html:not(.reduce-menu-motion) :is(#phone-appearance .phone-orb,#theme-controls-slot .bay-dynamic-glow) {
+        transition:rotate 220ms cubic-bezier(.22,.8,.23,1);
+    }
+    html:not(.reduce-menu-motion) #phone-appearance:is([open],:active) > summary .phone-orb,
+    html:not(.reduce-menu-motion) #phone-appearance [data-phone-theme="dynamic"]:active .phone-orb,
+    html:not(.reduce-menu-motion) #theme-controls-slot:has(#theme-select:is(:active,:focus-visible)) .bay-dynamic-glow {
+        rotate:-12deg;
+    }
+    html.bay-phone-nav:not(.reduce-menu-motion) #phone-brand-slot .masthead-home img {
+        transition:rotate 220ms cubic-bezier(.22,.8,.23,1);
+    }
+    html.bay-phone-nav:not(.reduce-menu-motion) #phone-brand-slot .masthead-home:active img {
+        rotate:-4deg;
+    }
+}
+
+@media (not (forced-colors:active)) {
+    #stories-drawer :is(.drawer-link,.bay-menu-switch button,.bay-drawer-close,.bay-drawer-settings):active {
+        box-shadow:inset 0 0 0 100px var(--wallpaper-glass-pressed);
+    }
+}
+
+/* The drawer is a dark material in every appearance; other surfaces keep their theme. */
+html.bay-nav-shell body.bay-newsroom-page #stories-drawer.bay-drawer-shell {
+    border-radius:1.8rem;
+}
+#stories-drawer.bay-drawer-shell > .bay-drawer-control-row > .bay-menu-switch {
+    inline-size:min(100%,12rem);
+    justify-self:start;
+    grid-template-columns:repeat(2,minmax(44px,1fr));
+}
+#stories-drawer .bay-menu-switch button {justify-content:center;padding-inline:.34rem}
+@media (not (forced-colors:active)) {
+    html.bay-nav-shell body.bay-newsroom-page #stories-drawer.bay-drawer-shell {
+        --glass-control-ink:#fff5ef;
+        --glass-control-muted:#dcccd6;
+        --glass-control-solid-surface:#25212c;
+        --glass-control-surface:#322b39;
+        --glass-control-edge:#a18b9f72;
+        --glass-control-sheen:#fff2e638;
+        --glass-control-focus:#ffcdad;
+        --glass-control-selection:#ecc1a8;
+        --glass-control-selected-ink:#271b24;
+        --drawer-track:#17131db5;
+        --glass-hover-ink:#ffffff13;
+        background:#25212c;
+        color:var(--glass-control-ink);
+        color-scheme:dark;
+        border-color:var(--glass-control-edge);
+        box-shadow:inset 0 1px 0 #ffe6f148,0 16px 42px #0c07175e;
+    }
+    html.bay-nav-shell body.bay-newsroom-page #stories-drawer.bay-drawer-shell > .bay-drawer-control-row {
+        background:transparent;
+    }
+    #stories-drawer .bay-drawer-search-results {
+        background:#2b2533;border-color:var(--glass-control-edge);color:var(--glass-control-ink);
+    }
+    #stories-drawer .bay-drawer-search-results :is(.bay-search-status,a span) {color:var(--glass-control-muted)}
+    #stories-drawer .bay-drawer-search-results :is(a,button):hover {background:#433747}
+    #stories-drawer .bay-drawer-search-results :is(a,button):focus-visible {outline-color:var(--glass-control-focus)}
+    #stories-drawer #drawer-profile-panel > summary {color:var(--glass-control-ink)}
+    #stories-drawer #drawer-profile-panel .dock-profile-options {
+        background:var(--glass-control-solid-surface);
+        color:var(--glass-control-ink);
+    }
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+    @media (prefers-reduced-transparency:no-preference) and (not (forced-colors:active)) {
+        html.bay-nav-shell body.bay-newsroom-page #stories-drawer.bay-drawer-shell {
+            background:linear-gradient(155deg,#a77c9431,transparent 44%),#17131ddf;
+            -webkit-backdrop-filter:blur(27px) saturate(125%);
+            backdrop-filter:blur(27px) saturate(125%);
+        }
+    }
+}
+@media (prefers-reduced-transparency:reduce) {
+    html.bay-nav-shell body.bay-newsroom-page #stories-drawer.bay-drawer-shell {
+        -webkit-backdrop-filter:none;backdrop-filter:none;
+    }
+}
+
+/* Hover is quieter than selection, including when the drawer uses a dark surface. */
+@media (hover:hover) and (not (forced-colors:active)) {
+  html #stories-drawer:is(#stories-drawer) :is(.drawer-link:not([aria-current="page"]), .bay-inline-apps .bay-app-drawer-card, .bay-inline-back, .bay-inline-apps .bay-app-drawer-action, .subscribe-links a):hover {
+    color:var(--glass-control-ink) !important;
+    background:#ffffff14 !important;
+  }
+}
+
+/* Desktop uses one shared lens; preserve the old static indicator if JS is absent. */
+html.bay-nav-shell.bay-segment-ready .bay-glass-segments[data-desktop-glass][data-glass-ready][data-glass-lens]::before { visibility:hidden; }
+html.bay-nav-shell.bay-segment-ready .bay-glass-segments[data-desktop-glass][data-glass-ready]:not([data-glass-lens])::before {
+    transform:translateX(calc(var(--glass-index,0)*100%)); opacity:1;
+}
+html.bay-nav-shell.bay-segment-ready .bay-glass-segments[data-desktop-glass][data-glass-has-selection="false"]::before {opacity:0}
+/* Horizontal feedback does not take ownership of vertical scroll or browser zoom. */
+html.bay-nav-shell.bay-segment-ready .bay-glass-segments[data-desktop-glass] {touch-action:pan-y pinch-zoom}
+
+/* The glass moves, not the words, icon, hit targets or focus outlines. */
+html.bay-nav-shell.bay-segment-ready body .bay-glass-segments[data-desktop-glass] > :is(#all-stories-btn,.bay-home-segment)[data-glass-key] {
+    color:var(--glass-control-ink); scale:1; transform:none; transition:none; text-decoration:none;
+}
+html.bay-nav-shell.bay-segment-ready body .bay-glass-segments[data-desktop-glass] > :is(#all-stories-btn,.bay-home-segment)[data-desktop-glass-active] {
+    color:var(--glass-control-selected-ink);
+}
+html.bay-nav-shell.bay-segment-ready body .bay-glass-segments[data-desktop-glass] > [data-glass-key]:focus-visible {
+    outline:2px solid var(--glass-control-focus);outline-offset:-4px;
+}
+@media(hover:hover) and (pointer:fine) and (not (forced-colors:active)) {
+    html.bay-nav-shell.bay-segment-ready body .bay-glass-segments[data-desktop-glass] > :is(#all-stories-btn,.bay-home-segment)[data-glass-key]:not([data-desktop-glass-active]):hover {
+        color:var(--glass-control-ink);
+        background:var(--glass-hover-ink);
+    }
+}
+
+/* User preferences change the material and fallback, not the default spring. */
+@media (prefers-reduced-motion:reduce) {
+    html.bay-nav-shell.bay-segment-ready .bay-glass-segments[data-desktop-glass]::after {display:none}
+    html.bay-nav-shell.bay-segment-ready .bay-glass-segments[data-desktop-glass]:not([data-glass-lens])::before {
+        transition:opacity 140ms ease-out!important;
+    }
+    html.bay-nav-shell.bay-segment-ready body .bay-glass-segments[data-desktop-glass] > :is(#all-stories-btn,.bay-home-segment)[data-desktop-glass-active] {
+        text-decoration:underline;text-underline-offset:.16em;
+    }
+}
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more) {
+    html.bay-nav-shell.bay-segment-ready body.bay-newsroom-page .masthead-command-bar .bay-glass-segments[data-desktop-glass] {
+        background:var(--glass-control-solid-surface);
+        box-shadow:inset 0 0 0 1px var(--glass-control-edge);
+        -webkit-backdrop-filter:none;backdrop-filter:none;
+    }
+    html.bay-nav-shell.bay-segment-ready .bay-glass-segments[data-desktop-glass]::after {display:none}
+    html.bay-nav-shell.bay-segment-ready .bay-glass-segments[data-desktop-glass] > .glass-lens::before {background:var(--glass-control-solid)}
+}
+@media (forced-colors:active) {
+    html.bay-nav-shell.bay-segment-ready body.bay-newsroom-page .masthead-command-bar .bay-glass-segments[data-desktop-glass] {
+        background:Canvas;outline:1px solid ButtonText;outline-offset:-1px;box-shadow:none;
+    }
+    html.bay-nav-shell.bay-segment-ready body .bay-glass-segments[data-desktop-glass] > :is(#all-stories-btn,.bay-home-segment)[data-glass-key] {
+        color:ButtonText;
+    }
+    html.bay-nav-shell.bay-segment-ready body .bay-glass-segments[data-desktop-glass] > :is(#all-stories-btn,.bay-home-segment)[data-desktop-glass-active] {
+        text-decoration:underline;text-underline-offset:.16em;
+    }
+    html.bay-nav-shell.bay-segment-ready body .bay-glass-segments[data-desktop-glass] > [data-glass-key]:focus-visible {outline-color:Highlight}
+}
+
+
+/* On a desk neither Menu nor Home is current. Do not invent a previous
+   destination or borrow a selected label. Press deforms only a local reflection;
+   opening/closing the drawer reveals or dissolves the actual selected material. */
+html.bay-nav-shell .bay-glass-segments[data-desktop-glass]:not(:has([data-bay-home][aria-current="page"])) > [data-glass-key],
+html.bay-phone-nav #phone-masthead-tools #phone-menu {
+    position:relative;
+}
+html.bay-nav-shell .bay-glass-segments[data-desktop-glass]:not(:has([data-bay-home][aria-current="page"])) > [data-glass-key]::after,
+html.bay-phone-nav #phone-masthead-tools #phone-menu::after {
+    content:"";
+    position:absolute;inset:3px;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(ellipse at 39% 18%,rgb(255 255 255 / .42),transparent 68%);
+    box-shadow:inset 0 1px var(--glass-control-edge,currentColor),inset 0 -1px rgb(122 153 185 / .36);
+    opacity:0;transform:scale(.99,.98);
+    transition:transform 170ms cubic-bezier(.21,.82,.25,1.1),opacity 130ms ease-out;
+}
+html.bay-nav-shell .bay-glass-segments[data-desktop-glass]:not(:has([data-bay-home][aria-current="page"])) > [data-glass-key]:active::after,
+html.bay-phone-nav #phone-masthead-tools #phone-menu:active::after {
+    opacity:.9;transform:scale(.95,.88);transition-duration:35ms;
+}
+html.bay-nav-shell .bay-glass-segments[data-desktop-glass]:not(:has([data-bay-home][aria-current="page"])) > .glass-lens:not(.glass-lens--ghost) {
+    transition:opacity 145ms ease-out,scale 180ms cubic-bezier(.21,.82,.25,1.08);
+    transform-origin:50% 50%;
+}
+html.bay-nav-shell .bay-glass-segments[data-desktop-glass][data-glass-has-selection="false"]:not(:has([data-bay-home][aria-current="page"])) > .glass-lens:not(.glass-lens--ghost) {
+    scale:.96 .92;
+}
+@media (prefers-reduced-motion:reduce) {
+    html.bay-nav-shell .bay-glass-segments[data-desktop-glass]:not(:has([data-bay-home][aria-current="page"])) > [data-glass-key]::after,
+    html.bay-phone-nav #phone-masthead-tools #phone-menu::after,
+    html.bay-nav-shell .bay-glass-segments[data-desktop-glass]:not(:has([data-bay-home][aria-current="page"])) > .glass-lens:not(.glass-lens--ghost) {
+        scale:none!important;transition:opacity 100ms linear;
+    }
+}
+@media (prefers-reduced-motion:reduce) {
+    html.bay-nav-shell .bay-glass-segments[data-desktop-glass]:not(:has([data-bay-home][aria-current="page"])) > [data-glass-key]::after,
+    html.bay-phone-nav #phone-masthead-tools #phone-menu::after {transform:none!important}
+}
+@media (forced-colors:active) {
+    html.bay-nav-shell .bay-glass-segments[data-desktop-glass] > [data-glass-key]::after,
+    html.bay-phone-nav #phone-masthead-tools #phone-menu::after {content:none}
+}

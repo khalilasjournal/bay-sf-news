@@ -1,0 +1,303 @@
+
+/* One newsroom UI type stack; preserve the Bay.SF wordmark and its artwork. */
+:root {--bay-ui-font:"SF Pro Text","SF Pro",-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+html body,html body :is(button,input,select,summary,.civic-switch,.civic-card,.record-desk,.bay-app-drawer-card,.dock-profile-options) {font-family:var(--bay-ui-font)!important}
+html body :is(main,#stories-drawer,#bay-app-drawer) :is(h1,h2,h3,h4,h5,h6,strong,.record-desk__tab) {font-family:var(--bay-ui-font)!important}
+html body :is(.civic-card,.calendar-desk,.record-desk) p {font-family:var(--bay-ui-font)!important}
+html body :is(.record-desk,.civic-switch,.civic-actions) {min-width:0}
+html body .record-desk {color:inherit;background:transparent;border:0;overflow:visible}
+html body #follow-the-record .record-desk__folder,html body .record-desk .record-desk__folder {
+ --folder-edge:.5rem; --folder-front-top:clamp(2.2rem,7vw,3.8rem); --folder-foot:.8rem;
+ display:grid;grid-template-rows:1fr;width:min(100%,30rem);margin-inline:auto;aspect-ratio:1.56;
+ padding:calc(var(--folder-front-top) + 1.25rem) 1.25rem 1.4rem;background:transparent;
+}
+html body .record-desk .record-desk__stamp {font-family:var(--bay-ui-font)!important;font-size:clamp(.83rem,3vw,1.2rem);font-weight:800;letter-spacing:.08em;color:#5e3226;align-self:center;justify-self:center;margin:0}
+html body .record-desk .record-desk__tabs {width:min(100%,46rem);margin:1rem auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;position:relative;z-index:auto}
+html body .record-desk .record-desk__tab {grid-column:auto;aspect-ratio:1;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:.3rem;padding:clamp(.5rem,2vw,1rem);border:1px solid #fff4;border-radius:1rem;background:rgba(245,242,255,.1);color:inherit;text-decoration:none;backdrop-filter:blur(16px) saturate(145%);-webkit-backdrop-filter:blur(16px) saturate(145%);box-shadow:inset 0 1px #ffffff26,0 6px 18px #15101d1c}
+html body .record-desk .record-desk__tab strong {color:inherit;font-size:clamp(.88rem,2.7vw,1.1rem);line-height:1.22;text-decoration:none}
+html body .record-desk .record-desk__tab span {color:inherit;opacity:.82;font-size:clamp(.77rem,2vw,.93rem);line-height:1.35}
+html body .record-desk .record-desk__tab:is(:hover,:focus-visible) {background:#ffffff30;color:inherit;border-color:currentColor}
+html[data-resolved-theme=light] body .record-desk .record-desk__tab {background:#fff9;border-color:#fff;color:#2a2224}
+html[data-resolved-theme=light] body .record-desk .record-desk__tab:is(:hover,:focus-visible) {background:#fffc}
+@media(max-width:640px){html body .record-desk .record-desk__tabs {grid-template-columns:repeat(2,minmax(0,1fr));max-width:27rem}}
+#stories-drawer .bay-drawer-control-row {display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.35rem .95rem;position:relative;z-index:21}
+#stories-drawer .bay-drawer-control-row>.bay-menu-switch {margin:0}
+#stories-drawer .bay-drawer-control-row>.bay-menu-switch[hidden] {display:none!important}
+#drawer-profile-panel {position:relative;margin-inline-start:auto;color:inherit;flex:none}
+#drawer-profile-panel>summary.touch-profile {display:grid;place-items:center;width:44px;height:44px;min-width:44px;padding:0;background:#ffffff12;border:1px solid #ffffff36;border-radius:50%;list-style:none;color:inherit;cursor:pointer}
+#drawer-profile-panel>summary::-webkit-details-marker {display:none}
+#drawer-profile-panel>summary svg {width:20px;height:20px}
+html body #drawer-profile-panel .dock-profile-options,
+html.bay-nav-shell body #site-header #page-profile-panel .dock-profile-options,
+html body #page-profile-panel .dock-profile-options {
+ position:absolute!important;top:calc(100% + .45rem)!important;bottom:auto!important;right:0!important;left:auto!important;
+ inset-inline-start:auto!important;inset-inline-end:0!important;transform:none!important;translate:none!important;
+ width:min(16rem,calc(100vw - 2.5rem))!important;max-width:calc(100vw - 2.5rem)!important;
+ max-height:min(65vh,28rem);overflow-y:auto;z-index:75;box-sizing:border-box;
+}
+html body #drawer-profile-panel .reader-profile-links,html body #page-profile-panel .reader-profile-links {min-width:0}
+html body #drawer-profile-panel .reader-profile-links .touch-action,html body #page-profile-panel .reader-profile-links .touch-action {min-width:0;white-space:normal;text-align:center}
+html[data-resolved-theme=light] body #drawer-profile-panel .dock-profile-options {background:#fff8f2;color:#292024;border-color:#7f63504d}
+html[data-resolved-theme=light] body #drawer-profile-panel .reader-profile-links .touch-action {color:#292024;background:#633b2920}
+#bay-live-alerts.bay-alert-autoplay #ticker-text {max-width:none;text-overflow:clip}
+#bay-live-alerts #ticker-text.bay-alert-css-travel {animation:bay-alert-travel var(--bay-alert-travel-time) 1500ms linear both}
+@keyframes bay-alert-travel {from{transform:translateX(0)}to{transform:translateX(var(--bay-alert-travel-x))}}
+.calendar-desk__image {object-fit:cover}
+
+/* Editorial section marker. No surface fill, hover state, or interactive affordance. */
+html body #dispatch-heading-row.news-section-heading {
+ display:grid; justify-items:start; gap:.27rem;
+ inline-size:fit-content; max-inline-size:min(100%,29rem);
+ margin-block:clamp(1.05rem,3vw,1.6rem) .8rem;
+ padding:.05rem 0 .1rem .75rem;
+ border:0; border-inline-start:2px solid #b35c3d; border-radius:0;
+ background:none; box-shadow:none; backdrop-filter:none;
+}
+html[data-resolved-theme=dark] body #dispatch-heading-row.news-section-heading {border-inline-start-color:#e49b7b}
+#dispatch-heading-row.news-section-heading h2 {
+ margin:0; color:inherit; font-weight:750; font-size:clamp(1.17rem,3.3vw,1.65rem);
+ line-height:1.2; letter-spacing:-.025em; text-wrap:balance;
+}
+#dispatch-heading-row.news-section-heading #article-count {
+ color:inherit; opacity:.75; font-size:.71rem; font-weight:650; text-transform:uppercase;
+ letter-spacing:.075em; line-height:1.25;
+}
+
+/* The physical file is a single object above, never the background of the four links. */
+html body #follow-the-record .record-desk__folder:has(.case-folder-image),
+html body .record-desk .record-desk__folder:has(.case-folder-image) {
+  position:relative; display:block; width:min(94%,30rem); aspect-ratio:auto; padding:0;
+}
+html body .record-desk__folder:has(.case-folder-image)::before,
+html body .record-desk__folder:has(.case-folder-image)::after {content:none}
+.case-folder-image {display:block;width:100%;height:auto;max-height:22rem;object-fit:contain;filter:drop-shadow(0 10px 10px #0004)}
+html body .record-desk .record-desk__folder:has(.case-folder-image) .record-desk__stamp {
+  position:absolute; inset:57% auto auto 50%; transform:translate(-50%,-50%); white-space:nowrap; max-width:88%;
+  background:transparent; border:0; color:#583b30; font-size:clamp(.78rem,3.35vw,1.23rem);
+  font-weight:800; letter-spacing:.085em; text-align:center; padding:0; text-transform:uppercase;
+}
+html body .record-desk .record-desk__tab.case-tile {
+ position:relative; overflow:hidden; isolation:isolate; display:grid; grid-template-rows:minmax(0,1fr) auto;
+ align-items:center; justify-content:stretch; gap:.2rem; padding:clamp(.45rem,2vw,.85rem); text-align:center;
+}
+.case-tile-main {display:grid;justify-items:center;align-content:center;gap:.25rem;min-height:0;height:100%}
+html body .record-desk .case-tile .case-tile-art {width:77%;height:clamp(2.15rem,14vw,6rem);object-fit:contain;filter:drop-shadow(0 5px 7px #15121c50)}
+html body .record-desk .case-tile--calendar .case-tile-art {width:72%;border-radius:.28rem}
+html body .record-desk .case-tile .case-tile-title {font-size:clamp(.8rem,2.6vw,1.05rem);line-height:1.16;text-wrap:balance}
+html body .record-desk .case-tile .case-tile-note {font-size:clamp(.65rem,1.8vw,.82rem);line-height:1.22}
+html body .record-desk .record-desk__tab.case-tile--money {
+  background:linear-gradient(180deg,rgba(9,19,34,.43),rgba(11,22,36,.82)),url("assets/inline-95c14f5f91539f6db823.webp") center / cover;
+  color:#fff;border-color:#cfdef762;
+}
+html body .record-desk .case-tile--money .case-tile-title {font-size:clamp(.98rem,3.35vw,1.5rem);line-height:.97;letter-spacing:-.035em;text-shadow:0 2px 5px #111}
+html body #money-heading.case-money-heading {line-height:1; text-align:center}
+html body .case-calendar-desk .calendar-desk__image {width:min(100%,20rem);height:auto;max-height:12rem;aspect-ratio:520/350;object-fit:contain;justify-self:center;border:0;border-radius:.75rem}
+html body .case-calendar-desk {align-items:center}
+html[data-resolved-theme=light] body .record-desk .record-desk__tab.case-tile--money,
+html body .record-desk .record-desk__tab.case-tile--money:is(:hover,:focus-visible) {
+  background:linear-gradient(180deg,rgba(9,19,34,.43),rgba(11,22,36,.82)),url("assets/inline-95c14f5f91539f6db823.webp") center / cover;
+  color:#fff;
+}
+html body main > .case-money-heading {
+ text-align:center;line-height:.98;color:white;padding:1rem;border-radius:1rem;
+ background:linear-gradient(180deg,rgba(9,19,34,.43),rgba(11,22,36,.82)),url("assets/inline-95c14f5f91539f6db823.webp") center / cover;
+}
+
+/* Desk textures, like the Money collage, sit behind the title rather than beside it. */
+html body .case-desk-hero--record, html body .case-tile--record {
+ --case-art:url("civic-art/case-documents-hero.webp"); --case-position:52% 34%; --case-color:#4a453d;
+}
+html body .case-desk-hero--ledger, html body .case-tile--ledger {
+ --case-art:url("civic-art/case-folder.webp"); --case-position:50% 21%; --case-color:#4a3523;
+}
+html body .case-desk-hero--calendar, html body .case-tile--calendar {
+ --case-art:url("civic-art/case-calendar-hero.webp"); --case-position:56% 39%; --case-color:#453a31;
+}
+html body .case-desk-hero {
+ color:#fffaf2; display:grid; grid-template-columns:minmax(0,1fr); align-content:end;
+ min-block-size:clamp(15rem,34vw,25rem); gap:.72rem;
+ background:linear-gradient(100deg,#171311e8 0%,#171311b8 56%,#17131142), var(--case-art) var(--case-position) / cover no-repeat, var(--case-color);
+ padding:clamp(1.15rem,4.4vw,3rem);
+}
+html body .case-desk-hero--ledger {
+ background:linear-gradient(100deg,#171311e8 0%,#171311b8 56%,#17131142), var(--case-art) var(--case-position) / max(110%,32rem) auto no-repeat, var(--case-color);
+}
+html body .case-desk-hero :is(h1,.intro,.civic-kicker,.eyebrow,.calendar-desk__text) {color:inherit;background:none}
+html body .case-desk-hero .calendar-desk__text {padding:0}
+html body .case-desk-hero :is(p,.intro) {max-inline-size:48ch}
+.case-calendar-date {
+ display:inline-flex; flex-wrap:wrap; gap:.25rem .6rem; align-items:center; justify-self:start; padding:.45rem .75rem;
+ min-height:44px; border:1px solid #fff7; border-radius:.6rem; background:#221a17db; color:#fffaf2!important;
+ font-weight:700; text-decoration:none;
+}
+.case-calendar-date time {color:#ffd3a5;white-space:nowrap}
+.case-calendar-date:is(:hover,:focus-visible) {text-decoration:underline}
+html body .record-desk .record-desk__tab.case-tile:is(.case-tile--record,.case-tile--ledger,.case-tile--calendar),
+html[data-resolved-theme=light] body .record-desk .record-desk__tab.case-tile:is(.case-tile--record,.case-tile--ledger,.case-tile--calendar) {
+ color:#fffaf2; border-color:#fff6;
+ background:linear-gradient(165deg,#19141262,#191412dd 76%),var(--case-art) var(--case-position) / cover no-repeat,var(--case-color);
+}
+html body .record-desk .case-tile:not(.case-tile--money) .case-tile-title {
+ font-size:clamp(.98rem,3.35vw,1.5rem);line-height:.97;letter-spacing:-.035em;text-shadow:0 2px 5px #111;
+}
+
+/* The full, uncropped physical case file is the Ledger page's header. */
+.civic-desks-accessible-title {
+ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+ clip-path:inset(50%); white-space:nowrap; border:0;
+}
+.case-ledger-header {width:min(100%,42rem);margin:clamp(1rem,4vw,2rem) auto 1.5rem;text-align:center}
+.case-ledger-folder {position:relative;isolation:isolate;aspect-ratio:800 / 533}
+.case-ledger-folder img {display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 9px 13px #0004)}
+html body .case-ledger-folder h1 {
+ position:absolute;inset:57% auto auto 50%;transform:translate(-50%,-50%);max-width:90%;
+ width:max-content;margin:0;color:#583b30;text-transform:uppercase;text-align:center;
+ font-size:clamp(.85rem,4.2vw,1.65rem);font-weight:800;letter-spacing:.085em;line-height:1.2;
+}
+.case-ledger-header > p {margin:.85rem auto 0;max-width:48ch;padding-inline:.5rem;color:inherit;opacity:.88}
+
+/* Compact cross-desk navigation, visually separate from the full homepage tiles. */
+.civic-mini-wrap {container-type:inline-size;min-width:0;margin:0 0 1rem}
+.civic-mini-grid {
+ display:grid; grid-template-columns:repeat(2,minmax(0,5.5rem)); gap:.45rem;
+ justify-content:center; width:100%; margin-inline:auto;
+}
+@container (min-width:22rem) {
+ .civic-mini-grid {grid-template-columns:repeat(4,minmax(0,5.5rem));max-width:23.35rem}
+}
+html body .civic-mini-grid a.civic-mini-tile {
+ display:grid;place-items:center;box-sizing:border-box;aspect-ratio:1;min-inline-size:44px;min-block-size:44px;
+ border:1px solid #fff5;border-radius:.8rem;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 50%,#100e11e0 7%,#15121ab0 53%,#15121a25 100%),var(--mini-art) var(--mini-pos,center) / cover no-repeat,#312821;
+ color:#fffaf4;text-decoration:none;padding:.25rem;text-align:center;font-weight:750;
+ font-family:var(--bay-ui-font);font-size:.745rem;line-height:1.04;text-shadow:0 1px 4px #000;
+}
+.civic-mini-tile--record {--mini-art:url("civic-art/case-documents.webp");--mini-pos:52% 28%}
+.civic-mini-tile--money {--mini-art:url("assets/inline-95c14f5f91539f6db823.webp");--mini-pos:55% 40%}
+.civic-mini-tile--calendar {--mini-art:url("civic-art/case-calendar-hero.webp");--mini-pos:54% 26%}
+.civic-mini-tile--ledger {--mini-art:url("civic-art/case-folder-mini.webp");--mini-pos:58% 14%}
+html body .civic-mini-grid a.civic-mini-tile[aria-current=page] {
+ border-color:#f1b89b;box-shadow:inset 0 0 0 1px #f1b89b88;
+}
+html body .civic-mini-grid a.civic-mini-tile:is(:hover,:focus-visible) {outline:2px solid #ecaa87;outline-offset:2px}
+@media (forced-colors:active) {
+ html body .civic-mini-grid a.civic-mini-tile {border-color:ButtonText}
+ html body .civic-mini-grid a.civic-mini-tile[aria-current=page] {outline:2px solid Highlight;outline-offset:-4px}
+}
+
+/* One print treatment, set into the objects instead of a second glass window. */
+:root {--desk-print-weight:800;--desk-print-tracking:.085em;--desk-print-ink:#38231d}
+html body :is(.case-ledger-folder h1,.case-paper-object .case-print-title,#money-heading.case-money-heading) {
+ font-family:var(--bay-ui-font)!important;font-size:clamp(.85rem,4.2vw,1.65rem);
+ font-weight:var(--desk-print-weight);letter-spacing:var(--desk-print-tracking);
+ text-transform:uppercase;line-height:1.2;text-align:center;
+}
+.case-paper-object {position:relative;isolation:isolate;margin-inline:auto}
+.case-paper-object img {display:block;width:100%;height:auto;filter:drop-shadow(0 8px 11px #0006)}
+.case-paper-object--record {width:min(100%,35rem)}
+.case-paper-object--record img {filter:brightness(.84) contrast(1.1) drop-shadow(0 8px 11px #0006)}
+html body .case-paper-object .case-print-title {
+ position:absolute;left:50%;top:21%;transform:translate(-50%,-50%);margin:0;
+ width:max-content;max-width:83%;color:var(--desk-print-ink);text-shadow:none;
+}
+html body .case-paper-object--record .case-print-title {top:45%;background:#cfc4b5cc;padding:.37em .56em}
+html body .case-paper-object--calendar .case-print-title {font-size:clamp(.72rem,3.8vw,1.65rem)}
+.case-desk-hero--calendar > .case-calendar-date {margin:.65rem auto 0}
+html body .record-desk .record-desk__tab.case-tile,
+html[data-resolved-theme=light] body .record-desk .record-desk__tab.case-tile {
+ --desk-scrim:radial-gradient(ellipse at 50% 43%,#141015e8 4%,#161319b5 38%,#16131916 77%);
+ border-color:#baa69e70;color:#fffaf4;
+ background:var(--desk-scrim),var(--case-art) var(--case-position,center) / cover no-repeat,var(--case-color,#231f21);
+}
+html body .record-desk .record-desk__tab.case-tile--record,
+html[data-resolved-theme=light] body .record-desk .record-desk__tab.case-tile--record {
+ border-color:transparent;box-shadow:none;
+ background:var(--desk-scrim) center / 84% 77% no-repeat,var(--case-art) center / contain no-repeat;
+}
+html body .record-desk .record-desk__tab.case-tile--money,
+html[data-resolved-theme=light] body .record-desk .record-desk__tab.case-tile--money {
+ --case-art:url("assets/inline-95c14f5f91539f6db823.webp");--case-position:55% 40%;
+}
+html body .record-desk .case-tile--record {--case-art:url("civic-art/case-documents-hero.webp");--case-position:52% 29%}
+html body .record-desk .case-tile--calendar {--case-art:url("civic-art/calendar-december-2026.webp")}
+html body .record-desk .case-tile--ledger {--case-art:url("civic-art/case-folder-mini.webp");--case-position:58% 20%}
+html body .record-desk .case-tile .case-tile-title,
+html body .record-desk .case-tile:not(.case-tile--money) .case-tile-title {
+ font-size:clamp(.91rem,3vw,1.28rem);font-weight:var(--desk-print-weight);letter-spacing:var(--desk-print-tracking);
+ text-transform:uppercase;line-height:1.02;text-shadow:0 1px 4px #120c10;
+}
+/* Captions are typography, not pills. A feathered, edge-to-edge shade holds contrast
+   against each photograph without drawing a box around its words. */
+.record-desk .record-desk__tab.case-tile::before {
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(180deg,transparent 46%,rgb(10 15 25 / .12) 67%,rgb(10 15 25 / .65));
+}
+html body .record-desk .case-tile .case-tile-note {
+ color:inherit;opacity:1;background:none;border:0;border-radius:0;box-shadow:none;padding:0;
+ font-weight:620;line-height:1.25;text-wrap:balance;text-shadow:0 1px 2px rgb(10 15 25 / .72);
+}
+html body .record-desk .case-tile:is(:hover,:focus-visible) {outline:2px solid #d09376;outline-offset:2px}
+.civic-mini-tile--calendar {--mini-art:url("civic-art/calendar-december-2026.webp");--mini-pos:54% 58%}
+html body .civic-mini-grid a.civic-mini-tile {
+ background:radial-gradient(ellipse at 50% 50%,#100e11de 7%,#15121a99 49%,#15121a1f 87%),var(--mini-art) var(--mini-pos,center) / cover no-repeat,#312821;
+ font-weight:var(--desk-print-weight);letter-spacing:.035em;
+}
+html body .case-paper-object--record .case-print-title {
+ max-width:44%;font-size:clamp(.68rem,3.1vw,1.35rem);text-wrap:balance;
+ background:radial-gradient(ellipse,#cfc4b5 28%,#cfc4b500 76%);padding:.4em .4em .48em;
+}
+html[data-resolved-theme=light] body .record-desk .record-desk__tab.case-tile--money:is(:hover,:focus-visible) {
+ background:var(--desk-scrim),var(--case-art) var(--case-position,center) / cover no-repeat,#231f21;
+}
+
+/* Two clean, full-bleed crops from the original art. Tint replaces the black
+   cutout, keeping type distinct without hiding texture in Light/Dark/Dynamic. */
+html[data-resolved-theme] body .record-desk .record-desk__tab.case-tile.case-tile--record,
+html body .record-desk .record-desk__tab.case-tile.case-tile--record,
+html body .civic-mini-grid a.civic-mini-tile--record {
+    background:linear-gradient(155deg,#252a3194 2%,#181e27a8 56%,#171b24bf 100%),
+        url("civic-art/case-documents-hero.webp") 49% 37% / 154% auto no-repeat,#777267;
+    color:#fffaf4;
+    border-color:#fff5;
+}
+html[data-resolved-theme] body .record-desk .record-desk__tab.case-tile.case-tile--ledger,
+html body .record-desk .record-desk__tab.case-tile.case-tile--ledger,
+html body .civic-mini-grid a.civic-mini-tile--ledger {
+    background:linear-gradient(157deg,#211b20a6 0%,#1d171db3 72%,#19141ace 100%),
+        url("civic-art/case-folder.webp") 40% 22% / cover no-repeat,#40332c;
+    color:#fffaf4;
+    border-color:#fff5;
+}
+/* Use the dated calendar itself as the entire square, not a sheet inside a blue
+   panel. This crop of the original clears its transparent margins and keeps
+   the binding, printed dates and the marked Dec 8 meeting in the picture. */
+html[data-resolved-theme] body .record-desk .record-desk__tab.case-tile.case-tile--calendar,
+html body .record-desk .record-desk__tab.case-tile.case-tile--calendar {
+ color:#fffaf4;border-color:#fff5;
+ background:linear-gradient(156deg,#24232c70 0%,#28242d9c 48%,#29232c91 92%),
+   var(--case-art) 50% 61% / auto 112% no-repeat,#ab9a80;
+}
+html body .civic-mini-grid a:is(.civic-mini-tile--record,.civic-mini-tile--ledger)[aria-current="page"] {
+    border-color:#f1b89b;
+}
+@media (prefers-contrast:more) {
+    html[data-resolved-theme] body .record-desk .record-desk__tab.case-tile:is(.case-tile--record,.case-tile--ledger,.case-tile--money,.case-tile--calendar),
+    html body .civic-mini-grid a:is(.civic-mini-tile--record,.civic-mini-tile--ledger) {
+        background:#211d21;
+        color:#fff;
+        border-color:#fff;
+    }
+}
+@media (forced-colors:active) {
+    html[data-resolved-theme] body .record-desk .record-desk__tab.case-tile:is(.case-tile--record,.case-tile--ledger,.case-tile--money,.case-tile--calendar),
+    html body .civic-mini-grid a:is(.civic-mini-tile--record,.civic-mini-tile--ledger) {
+        background:Canvas;
+        color:CanvasText;
+        border-color:ButtonText;
+    }
+}
+
+@media (prefers-contrast:more), (forced-colors:active) {
+ .record-desk .record-desk__tab.case-tile::before {content:none}
+ html body .record-desk .case-tile .case-tile-note {text-shadow:none}
+}

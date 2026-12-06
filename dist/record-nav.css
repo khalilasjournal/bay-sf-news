@@ -1,0 +1,80 @@
+/* Standalone civic index: the same two destinations, with no reader controls or news bundle. */
+html[data-resolved-theme="light"] {
+    color-scheme: light;
+    --paper: #f8f5ee; --card: #fffdf8; --ink: #252522; --muted: #53534c;
+    --line: #d8d5cc; --accent: #8b342b; --soft: #f4e7e1;
+}
+html[data-resolved-theme="dark"] {
+    color-scheme: dark;
+    --paper: #181817; --card: #20201e; --ink: #f1eee6; --muted: #c3bfb5;
+    --line: #464540; --accent: #ffb7a3; --soft: #42302a;
+}
+body.bay-civic-chrome { isolation: isolate; }
+.mast.bay-civic-mast {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    width: 100%;
+    background: var(--paper);
+    padding-inline: max(1rem, calc((100% - 70rem) / 2));
+}
+.bay-civic-mast .record-civic-nav, .bay-civic-mast details { position: relative; }
+.bay-civic-mast .record-civic-summary,
+.bay-civic-mast select {
+    display: inline-flex;
+    align-items: center;
+    font: 650 .9rem system-ui, sans-serif;
+    min-height: 44px;
+    padding: .45rem .65rem;
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+    background: var(--card);
+    color: var(--ink);
+}
+.bay-civic-mast .record-civic-summary { cursor: pointer; }
+.bay-civic-mast .record-civic-children {
+    position: absolute;
+    z-index: 11;
+    inset: calc(100% + .35rem) 0 auto auto;
+    min-width: 11rem;
+    padding: .35rem .6rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+    box-shadow: 0 .55rem 1rem #0003;
+}
+.bay-civic-mast .record-civic-children a { display: flex; }
+.bay-civic-mast .record-civic-children a[aria-current="page"] { font-weight: 800; }
+html[data-device="mobile"] .mast.bay-civic-mast { position: relative; gap: .4rem; }
+html[data-device="mobile"] .bay-civic-mast select { font-size: 16px; }
+@keyframes record-civic-breath { 0%,100% { opacity:.28; } 50% { opacity:.73; } }
+html[data-theme-mode="dynamic"] .bay-civic-chrome::before,
+html[data-theme-mode="dynamic"] .bay-civic-mast::before {
+    content: "";
+    pointer-events: none;
+    background: radial-gradient(ellipse at 46% 90%, #ef94667a, #aa579259 35%, transparent 74%);
+    animation: record-civic-breath 18s ease-in-out infinite;
+}
+html[data-theme-mode="dynamic"] .bay-civic-chrome::before { position: fixed; inset: 0; z-index: -1; }
+html[data-theme-mode="dynamic"] .bay-civic-mast::before { position: absolute; inset: 0; z-index: -1; }
+html.bay-motion-paused[data-theme-mode="dynamic"] .bay-civic-chrome::before,
+html.bay-motion-paused[data-theme-mode="dynamic"] .bay-civic-mast::before { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+    html[data-theme-mode="dynamic"] .bay-civic-chrome::before,
+    html[data-theme-mode="dynamic"] .bay-civic-mast::before { animation: none; opacity: .43; }
+}
+
+/* Standalone civic pages consume the newsroom glass colors while retaining their compact header. */
+.bay-civic-mast :is(.record-civic-summary,select),
+.bay-civic-mast .record-civic-children {
+    color: var(--bay-glass-text, var(--ink));
+    border: 0;
+    background: linear-gradient(165deg, var(--bay-glass-reflection, transparent), transparent 70%), var(--bay-glass-base, var(--card));
+    box-shadow: 0 2px 7px var(--bay-glass-shadow, #0002);
+    border-radius: 999px;
+}
+.bay-civic-mast .record-civic-children { border-radius: 1rem; }
+.bay-civic-mast :is(a,summary,select):focus-visible { outline: 2px solid var(--bay-glass-focus, currentColor); outline-offset: 2px; }
+@media (prefers-reduced-transparency: reduce) {
+    .bay-civic-mast :is(.record-civic-summary,select,.record-civic-children) { background: var(--bay-glass-solid,var(--card)); }
+}

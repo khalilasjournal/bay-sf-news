@@ -1,0 +1,171 @@
+/* Shared floating Radio widget + dedicated station directory. */
+:root {
+ --dial-ink:#fff2e9;--dial-quiet:#deccd0;--dial-accent:#ffb990;--dial-action-ink:#321c21;
+ --dial-glass:#27202bea;--dial-solid:#28202b;--dial-card:#3a2d371f;--dial-edge:#f7c3ab4a;--dial-sheen:#ffc6a117;
+}
+:root[data-resolved-theme="light"] {
+ --dial-ink:#2b2022;--dial-quiet:#654e50;--dial-accent:#843823;--dial-action-ink:#fff6ee;
+ --dial-glass:#fff3e9ef;--dial-solid:#fff5ec;--dial-card:#b77f6030;--dial-edge:#875b503d;--dial-sheen:#ffb7822e;
+}
+:root[data-theme-mode="dynamic"] {
+ --dial-ink:#fff1fa;--dial-quiet:#eccde5;--dial-accent:#ffc3e7;--dial-action-ink:#381c31;
+ --dial-glass:#3a2837ec;--dial-solid:#3a2837;--dial-card:#9c66842c;--dial-edge:#ffe4f455;--dial-sheen:#f7a7e926;
+}
+html body #page-audio-panel[open] > .touch-audio-options {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto;
+ column-gap:.4rem; row-gap:.12rem; align-items:center;
+ width:min(19rem,calc(100vw - 2.6rem));
+ max-block-size:min(55dvh,24rem);
+ border:1px solid var(--dial-edge); border-radius:1.3rem;
+ padding:.75rem .8rem; color:var(--dial-ink); background:var(--dial-glass);
+ -webkit-backdrop-filter:blur(21px) saturate(132%);backdrop-filter:blur(21px) saturate(132%);
+ box-shadow:inset 0 1px var(--dial-sheen),0 14px 38px #140e2052;
+ transform-origin:center bottom;
+ animation:bay-dial-pop 260ms cubic-bezier(.2,.83,.28,1.14) both;
+ overflow:auto;overscroll-behavior:contain;
+}
+@keyframes bay-dial-pop {
+ from {opacity:0;translate:0 .44rem;scale:.96}
+ to {opacity:1;translate:0 0;scale:1}
+}
+.bay-dial-widget-name {
+ grid-column:1/-1; display:flex;align-items:center;gap:.35rem;
+ margin:0;color:var(--dial-accent);font-size:.875rem;font-weight:740;letter-spacing:.015em;
+}
+.bay-dial-widget-name span {font-size:.82em}
+html body #page-audio-panel .audio-now {grid-column:1;padding:.28rem 0;border:0;min-width:0}
+html body #page-audio-panel #audio-title {color:var(--dial-ink);font-size:1rem}
+html body #page-audio-panel #audio-artist {color:var(--dial-quiet);font-size:.8125rem}
+html body #page-audio-panel .audio-controls {grid-column:2;grid-row:2;margin:0;gap:.09rem}
+html body #page-audio-panel .audio-controls button {width:44px; min-height:44px;margin:0;color:var(--dial-ink)}
+html body #page-audio-panel .audio-controls :is(#audio-back,#audio-forward):disabled {display:none}
+html body #page-audio-panel #audio-toggle {
+ width:44px;min-height:44px;flex:0 0 44px;
+ background:var(--dial-accent);color:var(--dial-action-ink);
+}
+html body #page-audio-panel .audio-transport {grid-column:1/-1;padding:.05rem 0;min-width:0}
+html body #page-audio-panel #audio-seek {accent-color:var(--dial-accent)}
+html body #page-audio-panel :is(.audio-time,#page-audio-status) {color:var(--dial-quiet)}
+html body #page-audio-panel #page-audio-status {grid-column:1/-1;margin:0}
+html body #page-audio-panel #page-audio-status:empty {display:none}
+.bay-dial-directory-link {
+ grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;
+ min-height:44px;margin-top:.15rem;padding:.1rem .12rem;
+ border-top:1px solid var(--dial-edge);color:var(--dial-accent);font-weight:680;font-size:.875rem;
+}
+.bay-dial-directory-link:hover {text-decoration:underline}
+html.bay-phone-nav body #phone-radio-panel-slot {
+ bottom:calc(100% + .42rem);
+ display:flex;justify-content:center;pointer-events:none;
+}
+html.bay-phone-nav body #phone-radio-panel-slot #page-audio-panel {width:min(19rem,calc(100% - 1.5rem))}
+html.bay-phone-nav body #phone-radio-panel-slot #page-audio-panel[open] .touch-audio-options {
+ display:grid;width:100%;max-block-size:min(52dvh,24rem);padding:.7rem .75rem;
+ color:var(--dial-ink);background:var(--dial-glass);border-radius:1.3rem;
+ pointer-events:auto;
+}
+html.bay-phone-nav body #phone-radio-summary {
+ justify-self:center;width:min(18rem,calc(100% - 1.5rem));border-radius:999px;
+ grid-template-columns:minmax(0,1fr) 44px;
+}
+html.bay-phone-nav body #phone-radio-summary .phone-radio-title strong {
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.875rem;
+}
+html.bay-phone-nav body #phone-radio-summary .phone-radio-title {padding-inline:.55rem}
+
+.bay-dial-page {
+ width:min(100% - 1.6rem,69rem); margin:1.5rem auto 0;display:grid;gap:1.2rem;color:var(--dial-ink);
+}
+.bay-dial-page [hidden] {display:none!important}
+.bay-dial-page :is(.bay-dial-hero,.bay-dial-studio,.bay-dial-stations) {
+ background:var(--dial-glass);border:1px solid var(--dial-edge);border-radius:1.4rem;padding:clamp(1rem,4vw,2.4rem);
+}
+.bay-dial-page .bay-dial-hero {
+ display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+ align-items:center;gap:1.1rem min(8vw,5rem);
+ background:linear-gradient(120deg,var(--dial-sheen),transparent 50%),var(--dial-glass);
+}
+.bay-dial-page .bay-dial-eyebrow {margin:0 0 .28rem;color:var(--dial-accent);font-size:.8125rem;font-weight:780;letter-spacing:.13em}
+.bay-dial-page h1 {font-size:clamp(2.5rem,7.8vw,5.05rem);font-weight:800;line-height:1;letter-spacing:-.058em;margin:.17rem 0 .65rem}
+.bay-dial-page h2 {font-size:clamp(1.4rem,3vw,2rem);font-weight:780;line-height:1.13;margin:0 0 .35rem;letter-spacing:-.028em}
+.bay-dial-page :is(.bay-dial-intro,.bay-dial-studio p:not(.bay-dial-eyebrow),.bay-dial-stations header p:not(.bay-dial-eyebrow)) {font-size:1rem;line-height:1.5;color:var(--dial-quiet);margin:0}
+.bay-dial-inline-link {display:inline-flex;align-items:center;min-height:44px;font-size:.875rem;font-weight:680;color:var(--dial-accent);text-decoration:underline;text-underline-offset:.2em}
+.bay-dial-scale {
+ position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+ gap:.22rem;padding:2.1rem 0 .15rem;font-size:.8rem;font-variant-numeric:tabular-nums;
+ font-weight:650;text-align:center;color:var(--dial-quiet);border-bottom:1px solid var(--dial-edge);isolation:isolate;
+}
+.bay-dial-scale::before {
+ content:"";position:absolute;inset:.16rem 0 auto;height:1.55rem;opacity:.78;
+ background:repeating-linear-gradient(90deg,var(--dial-edge) 0 1px,transparent 1px 6px) center bottom/100% 45% no-repeat,
+   repeating-linear-gradient(90deg,var(--dial-accent) 0 1px,transparent 1px 20%) center bottom/100% 100% no-repeat;
+}
+.bay-dial-scale i {position:absolute;inset:0 auto .15rem 37%;width:2px;background:var(--dial-accent);border-radius:2px;box-shadow:0 0 .7rem var(--dial-accent)}
+.bay-dial-studio {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.55rem 1rem}
+.bay-dial-play {
+ display:inline-flex;align-items:center;gap:.6rem;justify-content:center;
+ min-height:44px;padding:.3rem .9rem;border-radius:999px;
+ color:var(--dial-action-ink);background:var(--dial-accent);font-weight:750;font-size:.875rem;
+}
+.bay-dial-play:disabled {opacity:.48}
+.bay-dial-page .bay-dial-page-status {grid-column:1/-1;font-size:.875rem}
+.bay-dial-page-status:empty {display:none}
+.bay-dial-stations {scroll-margin-top:1rem}
+.bay-dial-stations header {margin-bottom:.75rem}
+.bay-dial-filters {display:flex;flex-wrap:wrap;gap:.3rem;margin:.65rem 0 .36rem}
+.bay-dial-filters button {
+ display:inline-flex;align-items:center;min-height:44px;
+ padding:.15rem .64rem;border-radius:999px;border:1px solid var(--dial-edge);
+ color:var(--dial-ink);font-size:.875rem;background:var(--dial-card);font-weight:640;
+}
+.bay-dial-filters button[aria-pressed="true"] {background:var(--dial-accent);color:var(--dial-action-ink);border-color:transparent}
+.bay-dial-results {font-size:.875rem;color:var(--dial-quiet);margin:.45rem 0 .55rem}
+.bay-dial-list {list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));gap:.65rem;padding:0;margin:0}
+.bay-dial-page .bay-dial-station {margin:0;height:100%}
+.bay-dial-station a {
+ display:flex;flex-direction:column;gap:.16rem;height:100%;min-height:9.1rem;
+ color:var(--dial-quiet);background:var(--dial-card);border:1px solid var(--dial-edge);
+ text-decoration:none;border-radius:.9rem;padding:.72rem .85rem;font-size:.875rem;line-height:1.3;
+}
+.bay-dial-station a:hover {background:var(--dial-sheen)}
+.bay-dial-station strong {color:var(--dial-ink);font-size:1.12rem}
+.bay-dial-frequency {font-size:.8125rem}
+.bay-dial-tune {margin-top:auto;padding-top:.3rem;color:var(--dial-accent);font-weight:690}
+.bay-dial-page .bay-dial-network-header {margin-top:1.55rem}
+.bay-dial-page :focus-visible {outline:2px solid var(--dial-accent);outline-offset:2px}
+@media(max-width:40rem) {
+ .bay-dial-page .bay-dial-hero {grid-template-columns:1fr}
+ .bay-dial-scale {max-width:18rem}
+}
+@media(max-width:26rem) {
+ .bay-dial-studio {grid-template-columns:1fr}
+ .bay-dial-play {justify-self:start}
+}
+@media(prefers-reduced-motion:reduce) {
+ html body #page-audio-panel[open] > .touch-audio-options {animation:bay-dial-fade 120ms linear both}
+ @keyframes bay-dial-fade {from{opacity:0}to{opacity:1}}
+}
+@media(prefers-reduced-transparency:reduce) {
+ html body #page-audio-panel[open] > .touch-audio-options,
+ html.bay-phone-nav body #phone-radio-panel-slot #page-audio-panel[open] .touch-audio-options {
+  background:var(--dial-solid);-webkit-backdrop-filter:none;backdrop-filter:none;
+ }
+}
+@media(forced-colors:active) {
+ .bay-dial-filters button[aria-pressed="true"] {outline:2px solid Highlight;outline-offset:-3px}
+}
+
+/* Picks hand off to the publisher; the widget never starts external audio. */
+.bay-dial-songs {display:grid;grid-column:1/-1;gap:.08rem;margin:0;padding:0;list-style:none;min-width:0}
+.bay-dial-songs li {min-width:0;padding:.1rem .26rem .22rem;border-bottom:1px solid var(--dial-edge)}
+.bay-dial-songs a {color:var(--dial-ink);text-underline-offset:.2em}
+.bay-dial-songs a:hover,.bay-dial-songs a:focus-visible {text-decoration:underline}
+.bay-dial-song {display:flex;align-items:center;justify-content:space-between;gap:.45rem;min-height:44px;font-size:.9rem;font-weight:700}
+.bay-dial-song small {flex:none;color:var(--dial-accent);font-size:.69rem;font-weight:650}
+.bay-dial-song-artist {display:inline-flex;align-items:center;min-height:24px;font-size:.8rem;color:var(--dial-quiet)!important}
+.bay-dial-page .bay-dial-studio {grid-template-columns:minmax(0,1fr)}
+.bay-dial-page .bay-dial-songs {grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.5rem}
+.bay-dial-page .bay-dial-songs li {background:var(--dial-card);border:1px solid var(--dial-edge);border-radius:.7rem;padding:.2rem .65rem}
+.bay-dial-page .bay-dial-song {min-height:44px}
+.bay-dial-music-link {margin-inline-start:1rem}

@@ -1,0 +1,84 @@
+/* Shared semantic tokens: a feature can supply its own shell/ink/selection tint. */
+:root {
+    --glass-control-surface:#fffaf4d9;
+    --glass-control-solid-surface:#fffaf4;
+    --glass-control-selection:#f9e4d8;
+    --glass-control-sheen:#fff5;
+    --glass-control-ink:#352823;
+    --glass-control-muted:#66514b;
+    --glass-control-selected-ink:#48281f;
+    --glass-control-focus:#215e73;
+    --glass-control-radius:999px;
+    --glass-control-travel:320ms;
+    --glass-control-feedback:115ms;
+    --glass-control-spring:cubic-bezier(.22,.8,.23,1);
+}
+html[data-resolved-theme="dark"] {
+    --glass-control-surface:#2c2428e8;
+    --glass-control-solid-surface:#2c2428;
+    --glass-control-selection:#4b3030;
+    --glass-control-sheen:#ffccb63d;
+    --glass-control-ink:#f6e6e2;
+    --glass-control-muted:#ddc8c0;
+    --glass-control-selected-ink:#fff3e8;
+    --glass-control-focus:#ffcfb3;
+}
+
+/* A dark boundary and local edge light describe material, independently of travel. */
+:root {
+    --glass-control-edge:#5a322b58;
+    --glass-control-reflection:#fff9;
+    --glass-control-solid:#f9e4d8;
+    --glass-hover-ink:#583b3515;
+}
+html[data-resolved-theme="dark"] {
+    --glass-control-edge:#120c18a8;
+    --glass-control-reflection:#ffd8c65e;
+    --glass-control-solid:#553936;
+    --glass-hover-ink:#130a1040;
+}
+html[data-theme-mode="dynamic"] {
+    --glass-control-surface:#372633ef;
+    --glass-control-solid-surface:#372633;
+    --glass-control-selection:#553747ed;
+    --glass-control-sheen:#f5cce743;
+    --glass-control-edge:#160c1bb3;
+    --glass-control-reflection:#ffd6e986;
+    --glass-control-solid:#553747;
+    --glass-control-ink:#f8e5f3;
+    --glass-control-muted:#e3c9d9;
+    --glass-control-selected-ink:#fff3fc;
+    --glass-control-focus:#ffcaef;
+    --glass-hover-ink:#170b1d3d;
+}
+@media(prefers-reduced-transparency:reduce) {
+    :root, html[data-resolved-theme], html[data-theme-mode="dynamic"] {
+        --glass-control-surface:var(--glass-control-solid-surface);
+        --glass-control-selection:var(--glass-control-solid);
+        --glass-control-sheen:transparent;
+        --glass-control-reflection:transparent;
+    }
+}
+
+/* Stronger translucent tint for controls that can sit over the live wallpaper. */
+:root {
+    --wallpaper-glass-tint:#fffbf6f2;
+    --wallpaper-glass-pressed:#b4775026;
+    --wallpaper-glass-highlight:#ffffff66;
+}
+html[data-resolved-theme="dark"] {
+    --wallpaper-glass-tint:#25212eee;
+    --wallpaper-glass-pressed:#c4acfa25;
+    --wallpaper-glass-highlight:#e8dfff19;
+}
+html[data-theme-mode="dynamic"] {
+    --wallpaper-glass-tint:#31243aef;
+    --wallpaper-glass-pressed:#e8a3da23;
+    --wallpaper-glass-highlight:#f5bde522;
+}
+@media(prefers-reduced-transparency:reduce) {
+    html:root {
+        --wallpaper-glass-tint:var(--glass-control-solid-surface);
+        --wallpaper-glass-highlight:transparent;
+    }
+}

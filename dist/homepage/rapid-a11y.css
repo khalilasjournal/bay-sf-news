@@ -1,0 +1,446 @@
+/* Bay.SF: isolated accessibility and small-screen polish; load after route CSS. */
+
+/* 1. Anchor Profile to a full-width rail rather than its 44px trigger. */
+html.bay-phone-nav body #site-header #phone-masthead-tools #page-profile-panel,
+html body #stories-drawer.bay-drawer-shell > .bay-drawer-control-row > #drawer-profile-panel {
+    position: static;
+}
+html body #stories-drawer.bay-drawer-shell > .bay-drawer-control-row {
+    position: relative;
+    z-index: 3;
+}
+html.bay-phone-nav body #site-header #phone-masthead-tools #page-profile-panel > .dock-profile-options,
+html body #stories-drawer.bay-drawer-shell #drawer-profile-panel > .dock-profile-options {
+    box-sizing: border-box;
+    inset-block-start: calc(100% + .25rem) !important;
+    inset-block-end: auto !important;
+    inset-inline-start: auto !important;
+    inset-inline-end: 0 !important;
+    width: min(17rem, 100%) !important;
+    max-width: 100% !important;
+    max-height: min(28rem, 55vh);
+    overflow: auto;
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+    scrollbar-width: thin;
+    scroll-padding-block: .55rem;
+}
+html body #stories-drawer.bay-drawer-shell #drawer-profile-panel > .dock-profile-options {
+    inset-inline-end: .55rem !important;
+    width: min(17rem, calc(100% - 1.1rem)) !important;
+    max-width: calc(100% - 1.1rem) !important;
+    max-height: min(24rem, 48vh);
+}
+html :is(#page-profile-panel, #drawer-profile-panel) .reader-profile-links .touch-action {
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* 2. One small weather line; preserve the real timestamp, icon and native hit area. */
+html body #site-header .masthead-corner-row #mc-pill-icon {
+    font-size: 1.125rem;
+}
+html body #site-header .masthead-corner-row #mc-pill-text {
+    font-size: .8125rem;
+    overflow-wrap: anywhere;
+}
+html body #site-header .masthead-corner-row .mc-pill-caption {
+    font-size: .75rem;
+    line-height: 1.15;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+    html body #site-header .masthead-corner-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, min(65%, 12.5rem));
+    }
+    html body #site-header .masthead-corner-row .masthead-climate-control {
+        max-inline-size: 100%;
+    }
+    html body #site-header .masthead-corner-row #microclimate-pill {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        text-align: start;
+        padding-inline: .4rem;
+        padding-block: .28rem;
+        gap: .24rem;
+        min-block-size: 44px;
+    }
+}
+
+/* 3. Dark frosted menu in all themes, including readable secondary states. */
+@media (not (forced-colors: active)) {
+    html.bay-nav-shell body.bay-newsroom-page #stories-drawer.bay-drawer-shell {
+        --rapid-drawer-tint: #191620ee;
+        --rapid-drawer-sheen: #ac8caa20;
+        --rapid-drawer-panel: #292331;
+        --rapid-drawer-field: #201a28;
+        --rapid-drawer-hover: #ffffff14;
+        --glass-control-surface: var(--rapid-drawer-panel);
+        --glass-control-solid-surface: #252030;
+        --glass-control-ink: #fff6f2;
+        --glass-control-muted: #e4d5e0;
+        --glass-control-selection: #ffd8bf;
+        --glass-control-solid: var(--glass-control-selection);
+        --glass-control-selected-ink: #291c24;
+        --glass-control-focus: #ffd3b7;
+        --glass-control-edge: #bb9ba775;
+        --glass-hover-ink: var(--rapid-drawer-hover);
+        --wallpaper-glass-pressed: #b88b9c2e;
+        background: var(--glass-control-solid-surface);
+        color: var(--glass-control-ink);
+        color-scheme: dark;
+    }
+    html[data-resolved-theme] body #stories-drawer.bay-drawer-shell :is(
+        .drawer-link, .bay-menu-text-link, .bay-drawer-close, .bay-drawer-settings,
+        .drawer-section-icon, .bay-inline-apps .bay-app-drawer-card
+    ) {
+        color: var(--glass-control-ink);
+    }
+    html[data-resolved-theme] body #stories-drawer.bay-drawer-shell .bay-inline-apps {
+        --apps-accent: var(--glass-control-focus);
+    }
+    html[data-resolved-theme] body #stories-drawer.bay-drawer-shell .drawer-link:not([aria-current="page"]):focus-visible {
+        background: var(--rapid-drawer-panel);
+        color: var(--glass-control-ink);
+    }
+    html[data-resolved-theme] body #stories-drawer.bay-drawer-shell .drawer-link[aria-current="page"],
+    html[data-resolved-theme] body #stories-drawer.bay-drawer-shell .bay-drawer-settings[aria-current="page"] {
+        background: var(--glass-control-selection);
+        color: var(--glass-control-selected-ink);
+    }
+    html[data-resolved-theme] body #stories-drawer.bay-drawer-shell .bay-menu-switch button[aria-pressed="true"] {
+        color: var(--glass-control-selected-ink);
+    }
+    html[data-resolved-theme] body #stories-drawer.bay-drawer-shell :is(
+        #drawer-profile-panel .dock-profile-options, .bay-drawer-search-results
+    ) {
+        background: var(--rapid-drawer-panel);
+        color: var(--glass-control-ink);
+        border-color: var(--glass-control-edge);
+    }
+    html[data-resolved-theme] body #stories-drawer.bay-drawer-shell :is(
+        #drawer-profile-panel .reader-profile-links .touch-action, .bay-drawer-search-field
+    ) {
+        background: var(--rapid-drawer-field);
+        color: var(--glass-control-ink);
+        border-color: var(--glass-control-edge);
+    }
+    html[data-resolved-theme] body #stories-drawer.bay-drawer-shell :is(
+        .bay-drawer-search input::placeholder, .bay-drawer-search-results .bay-search-status,
+        .bay-drawer-search-results a span, #drawer-profile-panel .dock-profile-options p
+    ) {
+        color: var(--glass-control-muted);
+        opacity: 1;
+    }
+    html[data-resolved-theme] body #stories-drawer.bay-drawer-shell > .bay-drawer-footer {
+        background: linear-gradient(to top, #252030b8, transparent);
+    }
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    @media (prefers-reduced-transparency: no-preference) and (not (forced-colors: active)) {
+        html.bay-nav-shell body.bay-newsroom-page #stories-drawer.bay-drawer-shell {
+            background: linear-gradient(158deg, var(--rapid-drawer-sheen), transparent 54%), var(--rapid-drawer-tint);
+            -webkit-backdrop-filter: blur(24px) saturate(115%);
+            backdrop-filter: blur(24px) saturate(115%);
+        }
+    }
+}
+
+/* 4. Keep focus visible inside clipped glass and provide solid/system fallbacks. */
+html.bay-nav-shell body :is(#page-profile-panel, #drawer-profile-panel)
+:is(summary, .dock-profile-options :is(a, button)):focus-visible,
+html.bay-nav-shell body #stories-drawer.bay-drawer-shell :is(
+    .drawer-link, .bay-menu-switch button, .bay-drawer-close,
+    .bay-drawer-settings, .bay-menu-text-link, .bay-app-drawer-card
+):focus-visible,
+html.bay-nav-shell body #site-header #microclimate-pill:focus-visible,
+html.bay-phone-nav body :is(#phone-menu, #phone-appearance summary, #phone-tab-bar [data-phone-tab]):focus-visible {
+    outline: 2px solid var(--glass-control-focus);
+    outline-offset: -3px;
+}
+html.bay-nav-shell body #stories-drawer.bay-drawer-shell :is(
+    .drawer-link[aria-current="page"], .bay-drawer-settings[aria-current="page"],
+    .bay-menu-switch button[aria-pressed="true"]
+):focus-visible {
+    outline-color: var(--glass-control-selected-ink);
+}
+html.bay-nav-shell body #stories-drawer.bay-drawer-shell .bay-drawer-search-field:focus-within {
+    outline: 2px solid var(--glass-control-focus);
+    outline-offset: -3px;
+}
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+    html.bay-nav-shell body.bay-newsroom-page #stories-drawer.bay-drawer-shell,
+    html.bay-nav-shell body #site-header :is(#microclimate-popover, #page-profile-panel > .dock-profile-options),
+    html.bay-phone-nav body :is(.phone-appearance-options,#phone-tab-bar, #phone-radio-summary),
+    html.bay-nav-shell body #site-header .masthead-corner-row #microclimate-pill::before {
+        background: var(--glass-control-solid-surface);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+    html.bay-nav-shell body #site-header .masthead-corner-row .mc-pill-caption {
+        color: var(--glass-control-ink);
+    }
+    html.bay-nav-shell body #site-header .masthead-corner-row #microclimate-pill[aria-expanded="true"]::before {
+        background: var(--glass-control-selection);
+    }
+}
+@media (forced-colors: active) {
+    html.bay-nav-shell body.bay-newsroom-page #stories-drawer.bay-drawer-shell,
+    html.bay-nav-shell body :is(#drawer-profile-panel, #page-profile-panel) > .dock-profile-options,
+    html.bay-nav-shell body #site-header #microclimate-popover,
+    html.bay-phone-nav body :is(.phone-appearance-options, #phone-tab-bar, #phone-radio-summary) {
+        color: CanvasText;
+        background: Canvas;
+        border: 1px solid CanvasText;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+    html.bay-nav-shell body #stories-drawer.bay-drawer-shell .bay-drawer-search-field {
+        color: CanvasText;
+        background: Canvas;
+        border-color: CanvasText;
+    }
+    html.bay-nav-shell body #stories-drawer.bay-drawer-shell :is(
+        .drawer-link[aria-current="page"], .bay-drawer-settings[aria-current="page"],
+        .bay-menu-switch button[aria-pressed="true"]
+    ) {
+        color: HighlightText;
+        background: Highlight;
+    }
+    html.bay-nav-shell body :is(#stories-drawer, #site-header, #phone-nav-stack) :focus-visible {
+        outline-color: Highlight !important;
+    }
+    html.bay-nav-shell body #stories-drawer.bay-drawer-shell :is(
+        .drawer-link[aria-current="page"], .bay-drawer-settings[aria-current="page"],
+        .bay-menu-switch button[aria-pressed="true"]
+    ):focus-visible {
+        outline-color: HighlightText !important;
+    }
+    html.bay-nav-shell body #stories-drawer.bay-drawer-shell .bay-drawer-search-field:focus-within {
+        outline-color: Highlight !important;
+    }
+    html.bay-nav-shell body #site-header .masthead-corner-row .mc-pill-caption {
+        color: inherit;
+    }
+}
+
+/* 5. Keep overlays inside phone safe areas and above the measured dock. */
+html.bay-phone-nav {
+    --rapid-safe-top: max(.55rem, env(safe-area-inset-top, 0px));
+    --rapid-safe-left: max(.45rem, env(safe-area-inset-left, 0px));
+    --rapid-safe-right: max(.45rem, env(safe-area-inset-right, 0px));
+    --rapid-dock-reserve: calc(var(--phone-edge, .55rem) + var(--phone-stack-height, 64px) + .45rem);
+}
+html.bay-phone-nav body.bay-newsroom-page #stories-drawer.bay-drawer-shell {
+    inset-block-start: var(--rapid-safe-top);
+    inset-block-end: var(--rapid-dock-reserve);
+    inset-inline-start: var(--rapid-safe-left);
+    inset-inline-end: auto;
+    inline-size: min(25rem, calc(100% - var(--rapid-safe-left) - var(--rapid-safe-right)));
+    min-block-size: 0;
+    max-block-size: none;
+}
+@supports (height: 100svh) {
+    html.bay-phone-nav body #site-header #phone-masthead-tools #page-profile-panel > .dock-profile-options {
+        max-block-size: max(44px, min(28rem, calc(100svh - var(--rapid-safe-top) - var(--rapid-dock-reserve) - 5.5rem)));
+    }
+    html.bay-phone-nav body #stories-drawer.bay-drawer-shell #drawer-profile-panel > .dock-profile-options {
+        max-block-size: max(44px, min(24rem, calc(100svh - var(--rapid-safe-top) - var(--rapid-dock-reserve) - 7.5rem)));
+    }
+}
+@media (max-height: 430px) {
+    /* Only very short layouts need an outer scroll affordance. Keep the
+       original app scroller so returning from a detail preserves position. */
+    html.bay-phone-nav body.bay-newsroom-page #stories-drawer.bay-drawer-shell {
+        grid-template-rows: auto minmax(44px, 1fr) auto;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scroll-padding-block: .45rem;
+    }
+    html.bay-phone-nav body.bay-newsroom-page #stories-drawer.bay-drawer-shell > .bay-drawer-control-row {
+        padding: .22rem .45rem;
+        gap: .19rem;
+    }
+    html.bay-phone-nav body.bay-newsroom-page #stories-drawer.bay-drawer-shell > .bay-drawer-footer {
+        padding-block: .1rem;
+    }
+}
+@media (max-height: 430px) and (min-width: 560px) {
+    /* Natural visual and keyboard order: Menu/Apps, Profile, Close, Search. */
+    html.bay-phone-nav body.bay-newsroom-page #stories-drawer.bay-drawer-shell {
+        inline-size: min(28rem, calc(100% - var(--rapid-safe-left) - var(--rapid-safe-right)));
+    }
+    html.bay-phone-nav body.bay-newsroom-page #stories-drawer.bay-drawer-shell > .bay-drawer-control-row {
+        grid-template-columns: minmax(6.5rem, .8fr) 44px 44px minmax(8rem, 1.2fr);
+        align-items: center;
+    }
+    html.bay-phone-nav body #stories-drawer .bay-drawer-control-row > .bay-drawer-close {
+        grid-column: 3;
+    }
+    html.bay-phone-nav body #stories-drawer .bay-drawer-control-row > .bay-drawer-search {
+        margin: 0;
+        grid-column: 4;
+        grid-row: 1;
+    }
+}
+
+/* Drawer rail: use the drawer's own width, including narrow desktop panes.
+   Equal side lanes keep the switch at the geometric center; the right lane
+   carries two separate 44px controls. Search owns its own row. */
+html.bay-nav-shell body #stories-drawer.bay-drawer-shell {
+    container: bayDrawer / inline-size;
+}
+html.bay-nav-shell body.bay-newsroom-page #stories-drawer.bay-drawer-shell > .bay-drawer-control-row {
+    grid-template-columns: minmax(0,1fr) minmax(94px,min(8.5rem,calc(100% - 184px))) minmax(0,1fr);
+    align-items:center;
+}
+html.bay-nav-shell body.bay-newsroom-page #stories-drawer.bay-drawer-shell > .bay-drawer-control-row > .bay-menu-switch {
+    grid-area:1 / 2;
+    justify-self:center;
+    width:100%;
+    inline-size:100%;
+    box-sizing:border-box;
+}
+html.bay-nav-shell body.bay-newsroom-page #stories-drawer.bay-drawer-shell > .bay-drawer-control-row > :is(#drawer-profile-panel,.bay-drawer-close) {
+    grid-area:1 / 3;
+    justify-self:end;
+}
+html.bay-nav-shell body.bay-newsroom-page #stories-drawer.bay-drawer-shell > .bay-drawer-control-row > #drawer-profile-panel {
+    margin-inline-end:44px;
+}
+html.bay-nav-shell body.bay-newsroom-page #stories-drawer.bay-drawer-shell > .bay-drawer-control-row > .bay-drawer-search {
+    grid-column:1 / -1;
+    grid-row:2;
+    min-inline-size:0;
+    margin-inline:0;
+}
+@container bayDrawer (max-width: 339px) {
+    #stories-drawer .bay-menu-switch .bay-apps-six-icon { display:none; }
+}
+/* At exceptional zoom or at the edge of a split window, don't overlap or
+   remove any control in an attempt to preserve the centered composition. */
+@container bayDrawer (max-width: 300px) {
+    html.bay-nav-shell body.bay-newsroom-page #stories-drawer.bay-drawer-shell > .bay-drawer-control-row {
+        grid-template-columns:minmax(0,1fr) 88px;
+    }
+    html.bay-nav-shell body.bay-newsroom-page #stories-drawer.bay-drawer-shell > .bay-drawer-control-row > .bay-menu-switch {
+        grid-area:1 / 1;
+        justify-self:start;
+        inline-size:min(100%,8.5rem);
+    }
+    html.bay-nav-shell body.bay-newsroom-page #stories-drawer.bay-drawer-shell > .bay-drawer-control-row > :is(#drawer-profile-panel,.bay-drawer-close) {
+        grid-area:1 / 2;
+    }
+}
+/* A real footer, not a gear floating above the last row of app labels. */
+html.bay-nav-shell body #stories-drawer.bay-drawer-shell.bay-menu-apps-view > .bay-drawer-scroll {
+    grid-row:2;
+    scroll-padding-block-end:.5rem;
+}
+html.bay-nav-shell body #stories-drawer.bay-drawer-shell.bay-menu-apps-view .bay-inline-apps {
+    padding:.5rem .7rem .65rem;
+}
+html.bay-nav-shell body #stories-drawer.bay-drawer-shell > .bay-drawer-footer {
+    pointer-events:auto;
+    padding-inline:.65rem;
+}
+html.bay-nav-shell body #stories-drawer.bay-drawer-shell .bay-inline-apps .bay-app-drawer-grid {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,6.1rem),1fr));
+    gap:.4rem;
+}
+html.bay-nav-shell body #stories-drawer .bay-inline-apps .bay-app-drawer-card {
+    min-block-size:5.4rem;
+    padding:.45rem .3rem;
+    gap:.27rem;
+    justify-content:flex-start;
+    overflow-wrap:normal;
+}
+html.bay-nav-shell body #stories-drawer .bay-inline-apps .bay-app-drawer-card strong {
+    max-inline-size:100%;
+    overflow-wrap:anywhere;
+    text-wrap:balance;
+}
+/* Keep full descriptions for assistive technology; the launcher itself
+   uses an icon and full, wrapping name, rather than a paragraph per cell. */
+html.bay-nav-shell body #stories-drawer .bay-inline-apps .bay-app-drawer-description {
+    position:absolute;
+    inline-size:1px;
+    block-size:1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+    white-space:nowrap;
+}
+@media (not (forced-colors:active)) {
+    html.bay-nav-shell body #stories-drawer.bay-drawer-shell .bay-drawer-close {
+        color:var(--glass-control-ink);
+        background:var(--rapid-drawer-panel);
+        box-shadow:inset 0 0 0 1px var(--glass-control-edge);
+    }
+    html.bay-nav-shell body #stories-drawer.bay-drawer-shell .drawer-link[aria-current="page"] > .drawer-section-icon,
+    html.bay-nav-shell body #stories-drawer.bay-drawer-shell .bay-drawer-close > svg {
+        color:inherit;
+    }
+}
+/* Glass is progressive: no backdrop support gets an opaque base. A browser
+   without the reduced-transparency query can still show frost. */
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) {
+    @media (not (forced-colors:active)) {
+        html.bay-nav-shell body.bay-newsroom-page #stories-drawer.bay-drawer-shell {
+            --drawer-tint:rgba(21,23,33,.74);
+            --rapid-drawer-field:rgba(32,28,43,.58);
+            background:linear-gradient(145deg,rgba(189,210,247,.10),transparent 48%),var(--drawer-tint);
+            -webkit-backdrop-filter:blur(19px) saturate(120%);
+            backdrop-filter:blur(19px) saturate(120%);
+            box-shadow:inset 0 0 0 1px rgba(245,247,255,.23),0 12px 36px rgba(10,13,25,.23);
+        }
+        html.bay-nav-shell[data-resolved-theme="light"] body.bay-newsroom-page #stories-drawer.bay-drawer-shell {--drawer-tint:rgba(26,29,42,.78)}
+        html.bay-nav-shell[data-theme-mode="dynamic"] body.bay-newsroom-page #stories-drawer.bay-drawer-shell {--drawer-tint:rgba(25,24,38,.76)}
+    }
+}
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more) {
+    html.bay-nav-shell body.bay-newsroom-page #stories-drawer.bay-drawer-shell {
+        background:var(--glass-control-solid-surface);
+        --rapid-drawer-field:#201a28;
+        -webkit-backdrop-filter:none;
+        backdrop-filter:none;
+    }
+}
+html.bay-nav-shell body #site-header .masthead-corner-row {
+    align-items:end;
+}
+html.bay-nav-shell body #site-header .masthead-corner-row .masthead-climate-control {
+    justify-self:end;
+    align-self:end;
+}
+@media (not (forced-colors:active)) {
+    html.bay-nav-shell body #site-header .masthead-corner-row #microclimate-pill {
+        --glass-control-focus:#a4dcff;
+        color:#f6fbff;
+    }
+    html.bay-nav-shell body #site-header .masthead-corner-row #microclimate-pill::before {
+        background:
+            radial-gradient(ellipse at 37% -12%,rgba(175,230,255,.47),transparent 59%),
+            linear-gradient(163deg,#235986,#102c51 63%,#13365f);
+        box-shadow:inset 0 1px #caecffb5,inset 0 -1px #446f99,0 2px 7px #102e4a4a;
+    }
+    html.bay-nav-shell body #site-header .masthead-corner-row #microclimate-pill[aria-expanded="true"]::before {
+        background:linear-gradient(160deg,#346c96,#12345b 63%,#184873);
+    }
+    html.bay-nav-shell body #site-header .masthead-corner-row .mc-pill-caption {color:#d7e6f4}
+}
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more) {
+    html.bay-nav-shell body #site-header .masthead-corner-row #microclimate-pill::before,
+    html.bay-nav-shell body #site-header .masthead-corner-row #microclimate-pill[aria-expanded="true"]::before {
+        background:#15385e;
+        box-shadow:inset 0 0 0 1px #a4dcff;
+    }
+}
+@media (forced-colors:active) {
+    html.bay-nav-shell body #site-header .masthead-corner-row #microclimate-pill::before,
+    html.bay-nav-shell body #site-header .masthead-corner-row #microclimate-pill[aria-expanded="true"]::before {
+        background:Canvas;
+        box-shadow:inset 0 0 0 1px ButtonText;
+    }
+}

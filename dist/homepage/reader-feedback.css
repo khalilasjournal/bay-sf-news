@@ -1,0 +1,15 @@
+.bay-feedback {
+    width: min(100% - 2rem, 40rem);
+    margin: clamp(1.5rem, 5vw, 4rem) auto;
+    border: 1px solid #7e71694d;
+    border-radius: 1.35rem;
+    padding: clamp(1rem, 4vw, 2.5rem);
+    background: #fffbf5;
+    color: #232124;
+    box-sizing: border-box;
+}
+[data-resolved-theme="dark"] .bay-feedback { background: #211c25; color: #fff6ee; }
+.bay-feedback-kicker { font-weight: 700; font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; }
+.bay-feedback h1 { font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 750; line-height: 1.1; margin: .4rem 0 .7rem; }
+.bay-feedback-help { font-size: .9rem; }
+.bay-feedback a { text-decoration: underline; }

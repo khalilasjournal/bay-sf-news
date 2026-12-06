@@ -1,0 +1,67 @@
+/* The weather picker belongs to the blue masthead control, not the dock. */
+html.bay-nav-shell body #site-header .masthead-corner-row .masthead-climate-control {
+    position:relative;
+}
+html.bay-nav-shell body #site-header .masthead-corner-row #microclimate-popover {
+    box-sizing:border-box;
+    inset-inline:auto 0;
+    inset-block-start:calc(100% - 1px);
+    inline-size:min(22rem,calc(100vw - 2rem));
+    max-inline-size:none;
+    max-block-size:min(55dvh,25rem);
+    margin-block-start:0;
+    padding:.65rem;
+    translate:none;
+    transform:none;
+    transform-origin:right top;
+    overscroll-behavior:contain;
+    scrollbar-width:thin;
+}
+html.bay-nav-shell body #site-header .masthead-corner-row #microclimate-popover::before {
+    content:"";position:absolute;inset-inline:0;inset-block-start:-.35rem;block-size:.35rem;
+}
+#microclimate-popover .mc-menu-heading {
+    margin:0 0 .38rem;
+    padding:.15rem .34rem .52rem;
+    font-size:.94rem;font-weight:680;line-height:1.2;
+    border-block-end:1px solid currentColor;
+    border-color:var(--climate-edge,rgba(200,224,255,.23));
+}
+#microclimate-popover .mc-menu-source {
+    font-size:.75rem;line-height:1.35;margin:.5rem .34rem 0;
+    color:var(--climate-muted,#cddbed);
+}
+html.bay-nav-shell body #site-header #microclimate-popover .climate-option {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) max-content;
+    column-gap:.65rem;
+    padding:.45rem .56rem;
+    min-block-size:44px;
+    align-items:center;
+}
+#microclimate-popover .mc-option-name {font-size:.82rem;line-height:1.2;font-weight:660}
+#microclimate-popover .mc-option-detail {
+    display:flex;flex-wrap:wrap;gap:.13rem .55rem;
+    font-size:.75rem;line-height:1.25;margin-block-start:.18rem;
+}
+#microclimate-popover .mc-option-time {white-space:nowrap;font-variant-numeric:tabular-nums}
+#microclimate-popover .mc-option-temperature {font-size:.9rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (not (forced-colors: active)) {
+    html.bay-nav-shell body #site-header .masthead-corner-row #microclimate-popover {
+        background:var(--climate-pop,#19293f);
+        color:var(--climate-ink,#f0f6fd);
+        border-color:var(--climate-edge,#91adcc55);
+    }
+    html.bay-nav-shell body #site-header .masthead-corner-row #microclimate-popover :is(.mc-option-name,.mc-option-temperature) {
+        color:var(--climate-ink,#f0f6fd);
+    }
+    html.bay-nav-shell body #site-header .masthead-corner-row #microclimate-popover .mc-option-detail {
+        color:var(--climate-muted,#cddbed);
+    }
+    html.bay-nav-shell body #site-header .masthead-corner-row #microclimate-popover .climate-option[aria-pressed="true"] {
+        background:var(--climate-active,#2d4563);
+    }
+}
+@media (forced-colors:active) {
+    #microclimate-popover .mc-menu-source,#microclimate-popover .mc-option-detail {color:CanvasText}
+}

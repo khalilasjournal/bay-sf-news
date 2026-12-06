@@ -1,0 +1,116 @@
+[data-glass-switch] {
+    --glass-nudge:0px;
+    isolation:isolate;
+    overflow:clip;
+    touch-action:pan-y pinch-zoom;
+}
+[data-glass-switch][data-glass-ready]::before {
+    border-radius:var(--glass-control-radius);
+    background:linear-gradient(155deg,var(--glass-control-sheen),transparent 68%),var(--glass-control-selection);
+    transform:translateX(calc(var(--glass-index,0) * 100%));
+    translate:var(--glass-nudge) 0;
+    transition:transform var(--glass-control-travel) var(--glass-control-spring),
+        translate var(--glass-control-feedback) var(--glass-control-spring),
+        scale var(--glass-control-feedback) var(--glass-control-spring);
+}
+[data-glass-switch][data-glass-has-selection="false"]::before {opacity:0}
+[data-glass-switch][data-glass-held]::before {scale:1.01 .88}
+[data-glass-switch][data-glass-travel="a"]:not([data-glass-held])::before {animation:glass-switch-a var(--glass-control-travel) var(--glass-control-spring)}
+[data-glass-switch][data-glass-travel="b"]:not([data-glass-held])::before {animation:glass-switch-b var(--glass-control-travel) var(--glass-control-spring)}
+@keyframes glass-switch-a {0%{scale:.97 .90} 45%{scale:1.13 .93} 76%{scale:.995 1.015} 100%{scale:1}}
+@keyframes glass-switch-b {0%{scale:.97 .90} 45%{scale:1.13 .93} 76%{scale:.995 1.015} 100%{scale:1}}
+@media(prefers-reduced-motion:reduce) {
+    [data-glass-switch][data-glass-ready]::before {animation:none!important;transition:none;translate:none;scale:none}
+}
+@media(forced-colors:active) {
+    [data-glass-switch][data-glass-ready]::before {opacity:0}
+    [data-glass-switch] [aria-current="true"] {text-decoration:underline}
+}
+
+/* In the drawer the moving facet alone lights the selected label. */
+#stories-drawer .bay-menu-switch[data-glass-ready]::before {
+  transform:translateX(calc(var(--glass-index,0) * 100%));
+}
+@media (hover:hover) and (not (forced-colors:active)) {
+  html #stories-drawer:is(#stories-drawer) .bay-menu-switch[data-glass-ready] button[aria-pressed="false"]:hover {
+    background:var(--glass-hover-ink)!important;color:var(--glass-control-ink)!important;
+  }
+  html #stories-drawer:is(#stories-drawer) .bay-menu-switch[data-glass-ready] button[aria-pressed="true"]:hover {
+    background:transparent!important;color:var(--glass-control-selected-ink)!important;
+  }
+}
+
+/* One live lens; the second layer is used only for the reduced-motion crossfade. */
+[data-glass-switch][data-glass-lens]::before {visibility:hidden}
+[data-glass-switch] > .glass-lens {
+    position:absolute;inset:var(--lens-y,2px) auto var(--lens-y,2px) var(--lens-x,2px);
+    width:calc((100% - 2 * var(--lens-x,2px)) / var(--lens-count,2));
+    border-radius:var(--glass-control-radius);z-index:-1;pointer-events:none;
+    transform:translateX(calc(var(--glass-index,0)*100%));
+    translate:var(--glass-nudge,0px) 0;
+    transition:translate var(--glass-control-feedback) var(--glass-control-spring);
+}
+[data-glass-switch] > .glass-lens::before {
+    content:"";position:absolute;inset:0;border-radius:inherit;
+    background:
+        radial-gradient(ellipse at calc(50% + var(--glass-light-x,0px)) 1%,var(--glass-control-reflection),transparent 64%),
+        linear-gradient(165deg,var(--glass-control-sheen),transparent 63%),
+        var(--glass-control-selection);
+    box-shadow:inset 0 0 0 1px var(--glass-control-edge), inset 0 -1px 1px var(--glass-control-edge);
+    transition:scale var(--glass-control-feedback) var(--glass-control-spring);
+}
+[data-glass-switch][data-glass-held] > .glass-lens::before {scale:1.015 .89}
+[data-glass-switch] > .glass-lens--ghost {opacity:0;transform:translateX(calc(var(--glass-ghost-index,0)*100%))}
+[data-glass-switch][data-glass-has-selection="false"] > .glass-lens {opacity:0}
+.city-dashboard-switch[data-glass-switch] {--lens-y:5px}
+#stories-drawer .bay-menu-switch[data-glass-switch] {
+    --lens-x:3px;--lens-y:3px;
+}
+html body .wx-tabs[data-glass-switch] {--lens-count:3}
+@media (hover:hover) and (not (forced-colors:active)) {
+    .city-dashboard-switch[data-glass-switch] > a:not([aria-current]):hover,
+    html body .wx-tabs[data-glass-switch] > button[aria-pressed="false"]:hover {
+       background:var(--glass-hover-ink);
+    }
+}
+@media(prefers-reduced-transparency:reduce) {
+    [data-glass-switch] > .glass-lens::before {background:var(--glass-control-solid)}
+}
+@media(prefers-reduced-motion:reduce) {
+    [data-glass-switch] > .glass-lens,[data-glass-switch] > .glass-lens::before {transition:none;translate:none;scale:none}
+}
+@media(forced-colors:active) {
+    [data-glass-switch] > .glass-lens {visibility:hidden}
+    [data-glass-switch] > [aria-pressed="true"] {outline:1px solid ButtonText;outline-offset:-3px}
+}
+
+[data-glass-elastic] {touch-action:auto}
+[data-glass-elastic] > .glass-lens:not(.glass-lens--ghost) {
+    overflow:clip;
+    transform:translateX(var(--elastic-x,0%)) scale(var(--elastic-sx,1),var(--elastic-sy,1));
+    translate:none;
+    transition:none;
+}
+[data-glass-elastic] > .glass-lens::before {
+    background:linear-gradient(165deg,var(--glass-control-sheen),transparent 63%),var(--glass-control-selection);
+}
+[data-glass-elastic] > .glass-lens::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    background:radial-gradient(ellipse at 50% 1%,var(--glass-control-reflection),transparent 64%);
+    transform:translateX(var(--elastic-light-x,0%));
+}
+/* Font metrics are stable when the selected color and material move. */
+#city-dashboard [data-glass-motion="continuous"] > a[aria-current="true"] {font-weight:700}
+@media(hover:hover) and (not (forced-colors:active)) {
+    #city-dashboard [data-glass-elastic] > a:not([aria-current]):hover {background:var(--glass-hover-ink)}
+}
+@media(prefers-reduced-motion:reduce) {
+    #city-dashboard [data-glass-elastic] > a[aria-current="true"] {text-decoration:underline;text-underline-offset:.15em}
+}
+@media(prefers-reduced-transparency:reduce) {
+    [data-glass-elastic] > .glass-lens::before {background:var(--glass-control-solid)}
+    [data-glass-elastic] > .glass-lens::after {content:none}
+}

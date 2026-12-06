@@ -1,0 +1,14 @@
+{
+  "asset": "assets/civic-center-city-hall-camera-rig.webp",
+  "credit": "Illustration \u00b7 Bay.SF",
+  "location_reference": "Central Civic Center Plaza, San Francisco",
+  "view_direction": "west toward the east entrance of City Hall",
+  "capture_location": null,
+  "capture_time": null,
+  "reference_sources": [
+    "https://media.api.sf.gov/documents/Civic_Center_Dyson_Akua_VAC_5.20.2026.pdf#page=2",
+    "https://support.apple.com/guide/iphone/camera-basics-iph263472f78/27/ios/27"
+  ],
+  "note": "The revised illustration uses the user-supplied frontage photographs for the central lawn, paved walkways and sightline. Photos are not included in the site. Both artwork files depict the location, not a verified camera capture.",
+  "restored_original": "assets/inline-962257e1c18f147a6273.webp"
+}

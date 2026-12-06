@@ -1,0 +1,145 @@
+#phone-masthead-tools[hidden],#phone-nav-stack[hidden],#phone-radio-summary[hidden],#phone-tab-bar [hidden]{display:none!important}
+.bay-phone-nav{
+ --phone-ink:#faf3f1;--phone-dim:#cfbfc1;--phone-accent:#ffd1b4;--phone-pick:#f5a98032;
+ --phone-glass:rgba(30,24,31,.89);--phone-pop:rgba(22,17,24,.96);
+ --phone-edge:max(.55rem,env(safe-area-inset-bottom,0px));--phone-stack-height:64px;--phone-dock-height:57px;
+ scrollbar-gutter:stable;
+ scroll-padding-bottom:calc(var(--phone-stack-height) + var(--phone-edge) + 1rem);
+}
+.bay-phone-nav[data-resolved-theme="light"]{
+ --phone-ink:#281b1b;--phone-dim:#644d50;--phone-accent:#76321f;--phone-pick:#ffba934f;
+ --phone-glass:rgba(255,245,234,.88);--phone-pop:rgba(255,249,242,.98);
+}
+.bay-phone-nav[data-theme-mode="dynamic"]{
+ --phone-ink:#fff0fa;--phone-dim:#e1c7da;--phone-accent:#ffd1ee;--phone-pick:#c680ad40;
+ --phone-glass:#372633ed;--phone-pop:#382637fa;
+}
+html.bay-phone-nav body.bay-newsroom-page{padding-bottom:calc(var(--phone-stack-height) + var(--phone-edge) + 1rem)!important}
+html.bay-phone-nav body #site-header .masthead-centered.masthead-has-corners{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;row-gap:.32rem;padding-block:.2rem .45rem;text-align:start;
+}
+.bay-phone-nav #phone-masthead-tools{grid-row:1;grid-column:1;display:grid;grid-template-columns:88px minmax(0,1fr) 88px;align-items:center;min-height:48px;width:100%;position:relative;z-index:4}
+.bay-phone-nav #site-header .masthead-corner-row{grid-row:3;grid-column:1;margin:0;max-width:none;width:100%;padding-inline:0;justify-content:space-between}
+.bay-phone-nav #site-header .masthead-identity,.bay-phone-nav #site-header .masthead-brand-climate{display:none!important}
+.bay-phone-nav #phone-brand-slot{display:grid;place-items:center;min-width:0}
+.bay-phone-nav #phone-brand-slot .masthead-home{min-height:44px;justify-content:center;text-decoration:none;white-space:nowrap}
+.bay-phone-nav #phone-brand-slot .masthead-home img,.bay-phone-nav #phone-brand-slot .masthead-home .uppercase{display:none}
+.bay-phone-nav #phone-brand-slot .masthead-home .text-3xl{font-size:clamp(1.4rem,6.8vw,1.86rem)}
+.bay-phone-nav #phone-utilities{display:flex;justify-self:end;align-items:center;gap:0}
+.bay-phone-nav #phone-masthead-tools :is(#phone-menu,summary){display:grid;place-items:center;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;background:transparent;border:0;box-shadow:none;color:inherit;border-radius:100%;list-style:none}
+.bay-phone-nav #phone-menu{justify-self:start}
+.bay-phone-nav #phone-masthead-tools :is(#phone-menu,summary) svg{width:20px;height:20px}
+.bay-phone-nav #phone-masthead-tools summary::-webkit-details-marker{display:none}
+.bay-phone-nav .phone-appear-icon{display:none}
+.bay-phone-nav[data-theme-mode="light"] .phone-appear-icon[data-phone-theme-icon="light"],.bay-phone-nav[data-theme-mode="dark"] .phone-appear-icon[data-phone-theme-icon="dark"],.bay-phone-nav[data-theme-mode="dynamic"] .phone-appear-icon[data-phone-theme-icon="dynamic"]{display:grid;place-items:center}
+.bay-phone-nav .phone-orb{display:block;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff4cc 5%,#ffad8c 35%,#bd7cc9a0 64%,transparent 74%);animation:phone-orb 5s ease-in-out infinite alternate}
+@keyframes phone-orb{from{transform:scale(.86);opacity:.78}to{transform:scale(1.09);opacity:1}}
+.bay-phone-nav #site-header .masthead-actions{grid-row:2;grid-column:1;display:block;width:100%;margin:0;padding:0;max-width:100%;min-width:0}
+.bay-phone-nav #site-header :is(.bay-header-pill-row,.masthead-action-group,[data-home-desktop-nav]){display:none!important}
+html.bay-phone-nav body #site-header .bay-search-app-row,html.bay-phone-nav body #site-header .masthead-search{width:100%;max-width:100%;min-width:0;margin:0}
+.bay-phone-nav #site-header #search-input{min-height:44px;font-size:16px}
+.bay-phone-nav .phone-appearance-options{position:absolute;inset-inline-end:0;inset-block-start:100%;width:min(19rem,100%);padding:.7rem;border-radius:1rem;color:var(--phone-ink);background:var(--phone-pop);box-shadow:0 12px 34px #0004;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.bay-phone-nav .phone-appearance-options h2{margin:0 0 .45rem;font-size:1rem;font-weight:700}
+.bay-phone-nav .phone-appearance-options [role=group]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.28rem}
+.bay-phone-nav .phone-appearance-options button{min-height:64px;border:0;border-radius:.7rem;color:inherit;display:grid;place-items:center;gap:.1rem;font-size:.9rem;background:#80808016}
+.bay-phone-nav .phone-appearance-options button[aria-pressed=true]{color:var(--phone-accent);background:var(--phone-pick);font-weight:700;box-shadow:inset 0 0 0 1px var(--phone-accent)}
+.bay-phone-nav .phone-mode-sample svg{width:21px;height:21px}
+.bay-phone-nav #phone-profile-slot .dock-profile-options{inset-inline-end:0;max-width:calc(100vw - 1.25rem)}
+html.bay-phone-nav body.bay-newsroom-page :is(.masthead-command-bar,#mobile-bottom-dock){display:none!important}
+html.bay-phone-nav body.bay-newsroom-page #stories-drawer{
+ inset-block-start:env(safe-area-inset-top,0px);
+ inset-block-end:calc(var(--phone-edge) + var(--phone-stack-height) + .45rem);
+ inset-inline-start:env(safe-area-inset-left,0px);
+ block-size:auto;max-block-size:none;
+ inline-size:min(25rem,calc(100% - env(safe-area-inset-left,0px) - max(.85rem,env(safe-area-inset-right,0px))));
+ border-radius:0 1.15rem 1.15rem 0;
+ transform:translateX(calc(-100% - 1rem - env(safe-area-inset-left,0px)));
+}
+html.bay-phone-nav body.bay-newsroom-page #stories-drawer.is-open {transform:translateX(0)}
+/* Leave the entire dock (including an active mini-player) visible and separate.
+   The background remains inert while the drawer is modal. */
+.bay-phone-nav #left-drawer-scrim {
+ background:#2019242b;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.bay-phone-nav #phone-nav-stack{position:fixed;inset-inline:max(.6rem,env(safe-area-inset-left,0px)) max(.6rem,env(safe-area-inset-right,0px));bottom:var(--phone-edge);z-index:42;display:grid;gap:.3rem;max-inline-size:29rem;margin-inline:auto;color:var(--phone-ink)}
+.bay-phone-nav body:has(#article-modal:not(.hidden),#gallery-lightbox:not(.hidden)) #phone-nav-stack{visibility:hidden;pointer-events:none}
+.bay-phone-nav #phone-tab-bar,.bay-phone-nav #phone-radio-summary{
+ border:0;background:var(--phone-glass);box-shadow:inset 0 1px #fff2,0 6px 24px #0003;
+ -webkit-backdrop-filter:blur(15px) saturate(125%);backdrop-filter:blur(15px) saturate(125%);
+}
+.bay-phone-nav #phone-tab-bar{
+ --phone-dock-selection:var(--glass-control-selection,var(--phone-pick));
+ position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;
+ color:var(--glass-control-ink,var(--phone-ink));
+ background:linear-gradient(160deg,var(--wallpaper-glass-highlight,transparent),transparent 68%),var(--wallpaper-glass-tint,var(--phone-glass));
+}
+.bay-phone-nav #phone-tab-bar[data-glass-ready]{--phone-dock-selection:transparent}
+.bay-phone-nav #phone-tab-bar[data-glass-ready]:not([data-glass-lens])::before {
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ inset:var(--lens-y) auto var(--lens-y) var(--lens-x);
+ width:calc((100% - 2 * var(--lens-x)) / var(--lens-count,3));
+}
+.bay-phone-nav #phone-tab-bar [data-phone-tab]{display:grid;place-content:center;justify-items:center;gap:.05rem;border:0;border-radius:.83rem;min-height:49px;min-width:0;background:transparent;color:inherit;font-size:.875rem;line-height:1.18;white-space:nowrap;text-decoration:none;font-weight:600}
+.bay-phone-nav #phone-tab-bar svg,.bay-phone-nav #phone-radio-summary svg{width:19px;height:19px}
+@media(hover:hover) and (not (forced-colors:active)) {
+ .bay-phone-nav #phone-tab-bar > [data-phone-tab]:not([data-dock-active]):hover {background:var(--glass-hover-ink,transparent)}
+}
+.bay-phone-nav #phone-tab-bar > [data-dock-active]{
+ color:var(--glass-control-selected-ink,var(--phone-accent));background:var(--phone-dock-selection);
+ text-decoration:var(--phone-dock-selection-decoration,none);text-underline-offset:.15em;
+}
+.bay-phone-nav #phone-radio-summary{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;border-radius:1.05rem;padding:.19rem .25rem}
+.bay-phone-nav #phone-radio-summary button{border:0;background:none;color:inherit;min-width:0;min-height:44px;display:grid;place-items:center}
+.bay-phone-nav #phone-radio-summary .phone-radio-title{display:flex;text-align:start;gap:.42rem;align-items:center;padding-inline:.4rem;touch-action:pan-x}
+.bay-phone-nav .phone-radio-title>span{display:grid;min-width:0}
+.bay-phone-nav .phone-radio-title small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--phone-dim);font-size:.82rem}
+.bay-phone-nav #phone-radio-panel-slot{position:absolute;bottom:calc(100% + .33rem);inset-inline:0}
+.bay-phone-nav #phone-radio-panel-slot #page-audio-panel>summary{display:none!important}
+html.bay-phone-nav body #phone-radio-panel-slot #page-audio-panel[open] .touch-audio-options{
+ display:block;position:relative;inset:auto;margin:0;transform:none;width:100%;max-width:none;max-height:52dvh;overflow:auto;overscroll-behavior:contain;
+ background:var(--phone-pop);color:var(--phone-ink);border-radius:1rem;
+}
+.bay-phone-nav .phone-audio-close{display:flex;justify-content:center;align-items:center;min-height:44px;width:100%;border:0;border-radius:.55rem;background:var(--phone-pick);color:var(--phone-accent);margin-block-end:.5rem;font-weight:650}
+.bay-phone-nav :is(#phone-masthead-tools,#phone-nav-stack) :is(a,button,summary):focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.bay-phone-nav #phone-tab-bar > [data-phone-tab]:focus-visible{outline-color:var(--glass-control-focus,currentColor)}
+@media(prefers-reduced-motion:reduce){.bay-phone-nav .phone-orb{animation:none}}
+@media(prefers-reduced-transparency:reduce){.bay-phone-nav :is(#phone-tab-bar,#phone-radio-summary,.phone-appearance-options){background:var(--phone-pop);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){.bay-phone-nav #phone-tab-bar{background:var(--glass-control-solid-surface,var(--phone-pop))}}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){.bay-phone-nav #phone-tab-bar{--phone-dock-selection-decoration:underline}}
+@media(forced-colors:active){
+ .bay-phone-nav #phone-tab-bar{background:Canvas;outline:1px solid ButtonBorder;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .bay-phone-nav #phone-tab-bar > [data-phone-tab]:focus-visible{outline-color:Highlight}
+}
+/* Search must stay inside the masthead at its narrowest viewport. */
+html.bay-phone-nav body #site-header :is(.masthead-actions,.bay-search-app-row,.masthead-search,#search-input){
+ inline-size:100%!important;max-inline-size:min(100%, var(--phone-head-span, 100%))!important;min-inline-size:0!important;box-sizing:border-box;
+}
+
+/* Keep the optional forecast details readable and dismissible on every page. */
+html.bay-phone-nav #site-header #microclimate-popover:not(.hidden) {
+ max-block-size:min(47dvh,25rem);overflow:auto;overscroll-behavior:contain;
+ color:var(--phone-ink);background:var(--phone-pop);z-index:12;
+}
+
+html.bay-phone-nav body #phone-appearance > summary .phone-appear-icon:not([data-phone-theme-icon="dynamic"]) {display:none}
+html.bay-phone-nav body #phone-appearance > summary [data-phone-theme-icon="dynamic"] {display:grid;place-items:center}
+html.bay-motion-paused .phone-orb {animation-play-state:paused}
+
+/* Round the floating phone dock without clipping focus outlines or shrinking targets. */
+.bay-phone-nav #phone-tab-bar {border-radius:999px;--lens-x:.38rem;--lens-y:.24rem;padding:var(--lens-y) var(--lens-x)}
+.bay-phone-nav #phone-tab-bar [data-phone-tab] {border-radius:999px}
+
+/* Restore the existing Bay.SF emblem in the compact brand slot. */
+html.bay-phone-nav #phone-brand-slot .masthead-home {gap:.36rem}
+html.bay-phone-nav #phone-brand-slot .masthead-home img {
+ display:block;inline-size:clamp(19px,5.4vw,26px);block-size:clamp(19px,5.4vw,26px);
+ flex:none;object-fit:cover;transform:none;transition:none;
+}
+
+@media (not (forced-colors:active)) {
+ .bay-phone-nav #phone-tab-bar > [data-phone-tab]:active{box-shadow:inset 0 0 0 100px var(--wallpaper-glass-pressed)}
+}
+
+/* Only the Explore destination shares focus with its dock. The rest of the
+   newsroom is inert. Ordinary Menu and story dialogs retain their modal stack. */
+html.bay-phone-nav body > #phone-nav-stack[data-explore-dock-open="true"] { z-index:55; }

@@ -1,0 +1,57 @@
+/* One small, centered pill just beneath the wordmark. The results remain full-width. */
+html.bay-nav-shell body #site-header .masthead-actions > #masthead-search-row {
+    --masthead-search-width:14.75rem;
+    justify-self:center;
+    inline-size:min(100%,var(--masthead-search-width))!important;
+    max-inline-size:100%!important;
+    margin-inline:auto!important;
+    grid-template-columns:minmax(0,1fr)!important;
+}
+html.bay-nav-shell.bay-header-search-apps body #site-header .masthead-actions > #masthead-search-row {
+    inline-size:min(100%,calc(var(--masthead-search-width) + 8rem))!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,var(--masthead-search-width)) minmax(0,1fr)!important;
+}
+html.bay-nav-shell.bay-header-search-apps body #site-header .bay-search-app-row > .masthead-search {grid-column:2}
+html.bay-nav-shell.bay-header-search-apps body #site-header .bay-search-app-row > [data-bay-apps] {grid-column:1}
+html.bay-nav-shell body #site-header #masthead-search-row .masthead-search #search-input {
+    --bay-search-film:rgba(255,249,243,.40);
+    --bay-search-rim:rgba(255,255,255,.48);
+    border:1px solid var(--bay-search-rim);
+    border-radius:999px;
+    color:var(--bay-glass-text);
+    min-block-size:44px;
+    padding-inline:2.35rem .8rem;
+    background:var(--bay-glass-solid);
+    box-shadow:inset 0 1px rgba(255,255,255,.20);
+}
+html.bay-nav-shell[data-resolved-theme="dark"] body #site-header #masthead-search-row .masthead-search #search-input {
+    --bay-search-film:rgba(28,25,37,.48);
+    --bay-search-rim:rgba(255,238,255,.27);
+}
+html.bay-nav-shell[data-theme-mode="dynamic"][data-resolved-theme="dark"] body #site-header #masthead-search-row .masthead-search #search-input {
+    --bay-search-film:rgba(44,30,55,.40);
+}
+html.bay-nav-shell body #site-header #masthead-search-row .masthead-search > svg {
+    color:var(--bay-glass-text);
+}
+html.bay-nav-shell body #site-header #masthead-search-row .masthead-search #search-input:focus-visible {
+    outline:2px solid var(--bay-glass-focus);outline-offset:2px;
+}
+@media (not (forced-colors:active)) {
+    @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+        html.bay-nav-shell body #site-header #masthead-search-row .masthead-search #search-input {
+            background:var(--bay-search-film);
+            -webkit-backdrop-filter:blur(12px) saturate(125%);
+            backdrop-filter:blur(12px) saturate(125%);
+        }
+    }
+}
+@media (forced-colors:active) {
+    html.bay-nav-shell body #site-header #masthead-search-row .masthead-search #search-input {background:Canvas;color:CanvasText;border-color:ButtonText}
+    html.bay-nav-shell body #site-header #masthead-search-row .masthead-search > svg {color:CanvasText}
+}
+@media (prefers-reduced-transparency:reduce) {
+    html.bay-nav-shell body #site-header #masthead-search-row .masthead-search #search-input {
+        background:var(--bay-glass-solid);-webkit-backdrop-filter:none;backdrop-filter:none;
+    }
+}

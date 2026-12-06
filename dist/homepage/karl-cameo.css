@@ -1,0 +1,22 @@
+.karl-cameo {
+    display:grid;
+    grid-template-columns: minmax(0,1fr) clamp(74px, 19vw, 144px);
+    align-items:center;
+    gap:clamp(.75rem, 3vw, 1.5rem);
+    margin:1rem 0 1.5rem;
+    padding:.75rem clamp(.75rem, 3vw, 1.5rem);
+    border-radius:1.25rem;
+}
+.karl-cameo h2 {margin:0 0 .3rem;font-size:clamp(1rem, 3vw, 1.25rem);line-height:1.15}
+.karl-cameo p {margin:0;font-size:.875rem;line-height:1.4}
+.karl-cameo img {display:block;width:100%;height:auto;pointer-events:none;border-radius:22%;justify-self:end}
+@media (prefers-reduced-motion:no-preference) {
+    .karl-cameo[data-karl-entered] img { animation:karl-cameo-enter 340ms cubic-bezier(.18,.7,.3,1) both; }
+    @keyframes karl-cameo-enter {
+        from {opacity:.68;transform:translateX(-8px) scale(.97)}
+        to {opacity:1;transform:translateX(0) scale(1)}
+    }
+}
+@media (max-width:360px) {
+    .karl-cameo {grid-template-columns:minmax(0,1fr) 74px}
+}
