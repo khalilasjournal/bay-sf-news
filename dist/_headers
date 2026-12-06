@@ -1,0 +1,269 @@
+# Only these static release documents and assets support offline reading.
+# All other routes keep the hosting default and the service worker ignores them.
+/homepage/
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/about
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/ai-rents-housing-unaffordability-alexander-lurie-real-estate
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/al-pastor-papi-december-31-closure-commercial-rent-hike
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/app-drawer.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/app-drawer.js
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/app-edition.js
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/app-icon-192.png
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/app-icon-512.png
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/assets/civic-center-city-hall-camera-rig.webp
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/assets/inline-83f6c0cc2a1e58a257f2.webp
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/assets/inline-95c14f5f91539f6db823.webp
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/assets/inline-962257e1c18f147a6273.webp
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/assets/karl-05-cloud-20261206.webp
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/assets/mission-dolores-park.jpg
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/bay-article-contrast.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/bay-lens
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/bay-story-search.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/bay-story-search.js
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/city-dashboard.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/city-dashboard.js
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/civic-art/calendar-december-2026.webp
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/civic-art/case-calendar-hero.webp
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/civic-art/case-documents-hero.webp
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/civic-art/case-documents.webp
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/civic-art/case-folder-mini.webp
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/civic-art/case-folder.webp
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/civic-journey.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/civic-polish.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/civic-records.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/civic-visuals.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/data/edition.json
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/download-app
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/faq
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/follow-the-calendar.js
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/follow-the-ledger
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/follow-the-ledger.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/follow-the-ledger.js
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/follow-the-money
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/follow-the-record
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/glass-controls.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/glass-press.js
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/glass-switch.js
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/growsf-growusa-super-pac-scott-wiener-connie-chan-ca11
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/growsf-tech-donors-stalled-housing-sf-rent-eviction-debate
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/help-now.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/karl-cameo.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/karl-cameo.js
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/lgbtq
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/lurie-d8-endorsement-reversal-manny-yekutiel-recall-rules
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/manifest.webmanifest
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/masthead-search-polish.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/mayor-daniel-lurie-public-records-violations-sunshine-task-force
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/newsroom-nav.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/offline
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/opinion-commercial-rent-stabilization-small-business-sf
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/phone-nav.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/phone-nav.js
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/radio-dial.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/radio-directory.js
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/radio-playback.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/radio-playback.js
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/rapid-a11y.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/reader-feedback.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/reader-local.js
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/reader-settings.js
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/recall-daniel-lurie-notice-of-intent-sf-elections-rules
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/sanctuary-city-soma-ice-encounter-flock-cameras-trump-call
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/sf-democrats-apologize-manny-yekutiel-nancy-tung-connie-chan
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/sf-flood-prep-101-free-sandbags-king-tides-311-grants
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/sf-shelter-closures-1500-bed-pledge-family-homelessness-2026
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/sfpd-overtime-audit-51000-ineligible-10b-hours
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/site.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/site.js
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/social-icons/bluesky.svg
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/social-icons/instagram.svg
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/social-icons/threads.svg
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/social-icons/tiktok.svg
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/social-icons/x.svg
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/social-icons/youtube.svg
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/team.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/theme.js
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/ticker.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/tokens.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/weather-glass.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/weather-menu-polish.css
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/weather.js
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/web-app.js
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
+/homepage/winter-shelter.js
+  Cache-Control: public, max-age=0
+  X-BaySF-Offline: reading-61g-held
