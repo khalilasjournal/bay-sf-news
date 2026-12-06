@@ -105,13 +105,13 @@
     <script>window.BaySFTheme?.syncBody();</script>
 
     <script>
+        const editorialImageFallback = 'assets/inline-83f6c0cc2a1e58a257f2.webp';
         document.addEventListener("error", event => {
             const img = event.target;
             if (!(img instanceof HTMLImageElement) || !img.hasAttribute("data-editorial-image")) return;
-            const fallback = 'assets/inline-83f6c0cc2a1e58a257f2.webp';
-            if (img.src === fallback) return;
+            if (img.getAttribute("src") === editorialImageFallback) return;
             img.alt = "";
-            img.src = fallback;
+            img.src = editorialImageFallback;
             img.style.objectFit = "scale-down";
             img.style.backgroundColor = "#f7e9d9";
         }, true);
@@ -119,7 +119,8 @@
         document.addEventListener("load", event => {
             const img = event.target;
             if (!(img instanceof HTMLImageElement) || !img.hasAttribute("data-editorial-image")) return;
-            if (img.src.startsWith("data:image/") && !img.alt) return;
+            if (img.getAttribute("src") === editorialImageFallback ||
+                (img.src.startsWith("data:image/") && !img.alt)) return;
             img.style.removeProperty("object-fit");
             img.style.removeProperty("background-color");
         }, true);
