@@ -1,6 +1,6 @@
 /* Public reading cache. Exact release inputs are generated outside the distribution. */
 const scope = new URL(self.registration.scope);
-const cacheName = 'baysf-public-reading:' + scope.pathname + ':canonical-61h-glass';
+const cacheName = 'baysf-public-reading:' + scope.pathname + ':canonical-61i-glass';
 const priorPublicCacheNames = new Set(['launch-v56-2','public-61a','public-61b','public-61c']
     .map(revision => 'baysf-webapp:' + scope.pathname + ':' + revision));
 priorPublicCacheNames.add('baysf-public-reading:' + scope.pathname + ':clear-61d');
@@ -8,6 +8,7 @@ priorPublicCacheNames.add('baysf-public-reading:' + scope.pathname + ':evidence-
 priorPublicCacheNames.add('baysf-public-reading:' + scope.pathname + ':evidence-61e');
 priorPublicCacheNames.add('baysf-public-reading:' + scope.pathname + ':evidence-61f-held');
 priorPublicCacheNames.add('baysf-public-reading:' + scope.pathname + ':canonical-61g-held');
+priorPublicCacheNames.add('baysf-public-reading:' + scope.pathname + ':canonical-61h-glass');
 const home = new URL('index.html', scope).href;
 const offline = new URL('offline.html', scope).href;
 const readingRoutes = new Set(["","about.html","ai-rents-housing-unaffordability-alexander-lurie-real-estate.html","al-pastor-papi-december-31-closure-commercial-rent-hike.html","bay-lens.html","download-app.html","faq.html","follow-the-ledger.html","follow-the-money.html","follow-the-record.html","growsf-growusa-super-pac-scott-wiener-connie-chan-ca11.html","growsf-tech-donors-stalled-housing-sf-rent-eviction-debate.html","index.html","lgbtq.html","lurie-d8-endorsement-reversal-manny-yekutiel-recall-rules.html","mayor-daniel-lurie-public-records-violations-sunshine-task-force.html","offline.html","opinion-commercial-rent-stabilization-small-business-sf.html","recall-daniel-lurie-notice-of-intent-sf-elections-rules.html","sanctuary-city-soma-ice-encounter-flock-cameras-trump-call.html","sf-democrats-apologize-manny-yekutiel-nancy-tung-connie-chan.html","sf-flood-prep-101-free-sandbags-king-tides-311-grants.html","sf-shelter-closures-1500-bed-pledge-family-homelessness-2026.html","sfpd-overtime-audit-51000-ineligible-10b-hours.html"]);

@@ -319,7 +319,19 @@
         const trace = canAnimate && query?.get('glassTrace') === '1' ? motionTrace(root, variant) : undefined;
         const elastic = canAnimate ? continuousLens(win, lens, variant, trace) : undefined;
         if (elastic) root.dataset.glassElastic = 'true';
-        if (dragSelect) root.dataset.glassDragEnabled = 'true';
+        const anchorDragDefaults = new Map();
+        if (dragSelect) {
+            root.dataset.glassDragEnabled = 'true';
+            for (const anchor of root.querySelectorAll(':scope > a[data-glass-key]')) {
+                anchorDragDefaults.set(anchor,anchor.getAttribute('draggable'));
+                anchor.setAttribute('draggable','false');
+            }
+            // These anchors already preserve modified clicks/keyboard navigation;
+            // a desktop link drag would otherwise steal the pointer from the pill.
+            root.addEventListener('dragstart',event => {
+                if (itemAt(event)) event.preventDefault();
+            },{signal});
+        }
         function stopMotion() {
             animation?.cancel();
             fadeOut?.cancel();
@@ -538,6 +550,10 @@
         return {setSelection,destroy() {
             life.abort(); clearPress(); stopMotion();
             elastic?.destroy(); delete root.dataset.glassElastic; delete root.dataset.glassDragEnabled;
+            for (const [anchor,original] of anchorDragDefaults) {
+                if (original === null) anchor.removeAttribute('draggable');
+                else anchor.setAttribute('draggable',original);
+            }
             trace?.destroy();
             lens?.remove(); ghost?.remove(); delete root.dataset.glassLens;
             delete root.dataset.glassReady; delete root.dataset.glassTravel; delete root.dataset.glassHasSelection;
