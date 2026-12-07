@@ -278,6 +278,7 @@
                 menuSwitch.dataset.glassMotion = 'continuous';
                 menuGlass = window.BaySFGlassSwitch.mountGlassSwitch(menuSwitch, {
                     getSelection: () => menuSwitch.dataset.activeView,
+                    dragSelect: true,
                     onSelect: key => {
                         if (key !== 'home' && key !== 'apps') return false;
                         selectMenuView(key === 'apps', false);

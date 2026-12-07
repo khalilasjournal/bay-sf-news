@@ -84,7 +84,8 @@ html body .wx-tabs[data-glass-switch] {--lens-count:3}
     [data-glass-switch] > [aria-pressed="true"] {outline:1px solid ButtonText;outline-offset:-3px}
 }
 
-[data-glass-elastic] {touch-action:auto}
+[data-glass-elastic]:not([data-glass-drag-enabled]) {touch-action:auto}
+[data-glass-switch][data-glass-drag-enabled] {touch-action:pan-y pinch-zoom}
 [data-glass-elastic] > .glass-lens:not(.glass-lens--ghost) {
     overflow:clip;
     transform:translateX(var(--elastic-x,0%)) scale(var(--elastic-sx,1),var(--elastic-sy,1));

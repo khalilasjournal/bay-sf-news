@@ -372,6 +372,7 @@
     if (tabsRoot && window.BaySFGlassSwitch) {
         window.BaySFGlassSwitch.mountGlassSwitch(tabsRoot, {
             getSelection: () => mode,
+            dragSelect: true,
             onSelect: switchMode
         });
     } else tabs.forEach(button => button.addEventListener('click', () => switchMode(button.dataset.wxMode)));

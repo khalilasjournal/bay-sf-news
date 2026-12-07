@@ -195,6 +195,7 @@
     show(favoritesHash ? 1 : 0);
     glass = window.BaySFGlassSwitch?.mountGlassSwitch(viewSwitch, {
         getSelection: () => String(current),
+        dragSelect: true,
         onSelect: key => show(Number(key), {paint:false})
     });
 })();

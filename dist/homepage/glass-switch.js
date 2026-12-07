@@ -29,7 +29,7 @@
         let nudge = 0, compression = 0, reflection = 0;
         let inputX = 0, inputLight = 0, held = 0;
         let frame = 0, lastTime = null;
-        let brakeTime = 0;
+        let brakeTime = 0, drag = null;
         let material = 0;
         let width = lens.offsetWidth;
         const geometry = new win.ResizeObserver(([entry]) => { width = entry.contentRect.width; });
@@ -37,7 +37,7 @@
 
         const desiredStretch = () => .15 * Math.tanh(velocity / 5.5);
         function projection() {
-            const stretch = ownStretch ? material : desiredStretch();
+            const stretch = drag ? drag.stretch : ownStretch ? material : desiredStretch();
             const magnitude = ownStretch ? Math.hypot(stretch, .002) - .002 : Math.abs(stretch);
             return {
                 stretch,
@@ -131,6 +131,14 @@
         function tick(time) {
             frame = 0;
             let atRest;
+            if (drag) {
+                position = drag.index;
+                velocity = 0;
+                nudge = 0; reflection = drag.light; compression = .6; material = drag.stretch;
+                lastTime = time;
+                paint(time);
+                return;
+            }
             if (splitClock) atRest = advanceTo(time);
             else {
                 const dt = lastTime === null ? 1 / 90 : Math.min((time - lastTime) / 1000, .05);
@@ -151,6 +159,7 @@
         }
         function settle() {
             stop();
+            drag = null;
             position = target;
             brakeTime = 0;
             velocity = material = nudge = compression = reflection = 0;
@@ -185,6 +194,24 @@
                 inputX = nextX;
                 inputLight = nextLight;
                 held = nextHeld;
+                schedule();
+            },
+            position: () => drag?.index ?? (position + nudge),
+            follow(index, speed, light) {
+                drag = {index,light,stretch:limit(speed * .014,.045)};
+                brakeTime = 0;
+                schedule();
+            },
+            release(speed, stamp) {
+                if (!drag) return;
+                position = drag.index;
+                velocity = limit(speed, 1.4);
+                reflection = drag.light;
+                material = drag.stretch;
+                nudge = 0;
+                inputX = inputLight = held = 0;
+                drag = null;
+                lastTime = eventTime(stamp);
                 schedule();
             },
             width: () => width,
@@ -260,7 +287,7 @@
      * @param {{getSelection: () => string|null, onSelect: (key: string, meta: {source: 'pointer'|'keyboard'|'program'}) => boolean, motionVariant?: 'original'|'split', captureNativeClicks?: boolean}} options
      * @returns {{setSelection: (key: string|null, options?: {animate?: boolean}) => void, destroy: () => void}}
      */
-    function mountGlassSwitch(root, { getSelection, onSelect, motionVariant = 'original', captureNativeClicks = false }) {
+    function mountGlassSwitch(root, { getSelection, onSelect, motionVariant = 'original', captureNativeClicks = false, dragSelect = false, onDragSelect }) {
         const doc = root.ownerDocument;
         const win = doc.defaultView;
         const motion = win.matchMedia('(prefers-reduced-motion: reduce)');
@@ -292,6 +319,7 @@
         const trace = canAnimate && query?.get('glassTrace') === '1' ? motionTrace(root, variant) : undefined;
         const elastic = canAnimate ? continuousLens(win, lens, variant, trace) : undefined;
         if (elastic) root.dataset.glassElastic = 'true';
+        if (dragSelect) root.dataset.glassDragEnabled = 'true';
         function stopMotion() {
             animation?.cancel();
             fadeOut?.cancel();
@@ -310,6 +338,7 @@
         }
         function clearPress(stamp) {
             if (elastic) {
+                elastic.release(0, stamp);
                 press = undefined;
                 elastic.press(0, undefined, stamp);
                 return;
@@ -357,7 +386,7 @@
         }
         root.addEventListener('click', event => {
             const item = itemAt(event);
-            if (!item || event.defaultPrevented || event.button !== 0 ||
+            if (event.defaultPrevented || event.button !== 0 ||
                 event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
             if (event.detail && cancelClick) {
                 event.preventDefault();
@@ -365,6 +394,7 @@
                 cancelClick = false;
                 return;
             }
+            if (!item) return;
             if (onSelect(item.dataset.glassKey, {source:event.detail ? 'pointer' : 'keyboard'})) {
                 event.preventDefault();
                 if (trace?.recording()) trace.record('selection-committed', {key:item.dataset.glassKey, rawEventMs:event.timeStamp});
@@ -375,7 +405,7 @@
             const item = itemAt(event);
             if (event.isPrimary === false) {
                 // Preserve native pinch; no latent first-finger tap after a second contact.
-                if (captureNativeClicks && press && event.pointerId !== press.id) {
+                if ((captureNativeClicks || dragSelect) && press && event.pointerId !== press.id) {
                     cancelClick = true;
                     clearPress(event.timeStamp);
                 }
@@ -384,7 +414,16 @@
             if (event.button !== 0 || !item) return;
             cancelClick=false;
             clearPress(event.timeStamp);
-            press = {id:event.pointerId, x:event.clientX, y:event.clientY, dx:0, light:0};
+            const controls = dragSelect ? [...root.querySelectorAll(':scope > [data-glass-key]')]
+                .filter(node => !node.disabled && !node.hidden && node.getAttribute('aria-disabled') !== 'true')
+                .map(node => {
+                    const box = node.getBoundingClientRect();
+                    return {key:node.dataset.glassKey,x:box.left + box.width / 2,width:box.width};
+                }) : [];
+            const stride = controls.length > 1 ?
+                (controls.at(-1).x-controls[0].x)/(controls.length-1) : 0;
+            press = {id:event.pointerId, x:event.clientX, y:event.clientY, dx:0, light:0,
+                stride, controls, time:event.timeStamp, lastIndex:null, speed:0, dragging:false};
             if (trace?.recording()) trace.record('pointerdown', {rawEventMs:event.timeStamp});
             if (motion.matches) return;
             if (elastic) {
@@ -402,12 +441,28 @@
                 css.setProperty('--glass-light-x',x+'px');
             }
         }, {signal,passive:true});
-        root.addEventListener('pointermove', event => {
+        function trackPointer(event) {
             if (event.pointerId !== press?.id) return;
             const dx = event.clientX - press.x;
             const dy = event.clientY - press.y;
-            if (Math.abs(dy) > 6 && Math.abs(dy) > Math.abs(dx)) { cancelClick=true; clearPress(event.timeStamp); return; }
+            if (!press.dragging && Math.abs(dy) > 6 && Math.abs(dy) > Math.abs(dx)) {
+                cancelClick = true; clearPress(event.timeStamp); return;
+            }
             if (Math.abs(dx) > 6) cancelClick = true;
+            if (dragSelect && press.stride && (press.dragging || Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy))) {
+                if (!press.dragging && event.type !== 'pointermove') return;
+                const last = press.controls.length - 1;
+                const fingerIndex = Math.min(last, Math.max(0, (event.clientX - press.controls[0].x) / press.stride));
+                const dt = event.timeStamp - press.time;
+                if (press.lastIndex !== null && dt > 0 && (event.type !== "pointerup" || fingerIndex !== press.lastIndex)) {
+                    const instantaneous = (fingerIndex - press.lastIndex) * 1000 / dt;
+                    press.speed = dt > 85 ? 0 : Math.max(-6, Math.min(6,instantaneous));
+                }
+                press.lastIndex = fingerIndex; press.time = event.timeStamp;
+                press.dragging = true;
+                if (!motion.matches) elastic?.follow(fingerIndex, press.speed, Math.max(-.2, Math.min(.2,dx*.007)));
+                return;
+            }
             if (motion.matches) return;
             if (elastic) {
                 elastic.press(Math.abs(dx) > 4 ? dx : 0, press.light, event.timeStamp);
@@ -421,19 +476,50 @@
                     if (press.dx) css.setProperty('--glass-light-x',(press.dx * 3)+'px');
                 }
             });
-        }, {signal,passive:true});
-        const clearPointer = event => {
-            if (press?.id !== event.pointerId) return;
-            if (event.type !== 'pointerup') cancelClick = true;
-            if (trace?.recording()) trace.record(event.type, {rawEventMs:event.timeStamp});
-            clearPress(event.timeStamp);
-        };
-        for (const type of ['pointerup','pointercancel','pointerout','lostpointercapture']) {
-            root.addEventListener(type, event => {
-                if (type !== 'pointerout' || !root.contains(event.relatedTarget)) clearPointer(event);
-            }, {signal,passive:true});
         }
-        // Pointer capture is not required, so native vertical scrolling still wins.
+        function finishPointer(event) {
+            if (press?.id !== event.pointerId) return;
+            const ended = event.type === 'pointerup';
+            const dragging = press.dragging;
+            if (ended && dragging) {
+                const lastMotionAt = press.time;
+                if (Number.isFinite(event.clientX)) trackPointer(event);
+                const key = press.controls[Math.round(press.lastIndex)]?.key;
+                const speed = event.timeStamp - lastMotionAt > 85 ? 0 : press.speed;
+                cancelClick = true;
+                elastic?.release(speed,event.timeStamp);
+                clearPress(event.timeStamp);
+                if (key !== undefined && key !== getSelection()) {
+                    if (onDragSelect) onDragSelect(key);
+                    else onSelect(key,{source:'pointer'});
+                    setSelection(getSelection(),{stamp:event.timeStamp});
+                }
+            } else {
+                if (!ended) cancelClick = true;
+                clearPress(event.timeStamp);
+            }
+            if (trace?.recording()) trace.record(event.type, {rawEventMs:event.timeStamp});
+        }
+        // After entering a horizontal drag, the pointer may leave the pill without
+        // locking it. WebKit can keep implicit touch capture on the original label.
+        if (dragSelect) {
+            win.addEventListener('pointerdown', event => {
+                if (press && event.isPrimary === false && event.pointerId !== press.id) {
+                    cancelClick = true; clearPress(event.timeStamp);
+                }
+            }, {signal,passive:true,capture:true});
+            win.addEventListener('pointermove', trackPointer, {signal,passive:true,capture:true});
+            for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+                win.addEventListener(type, finishPointer, {signal,passive:true,capture:true});
+            }
+        } else {
+            root.addEventListener('pointermove', trackPointer, {signal,passive:true});
+            for (const type of ['pointerup','pointercancel','pointerout','lostpointercapture']) {
+                root.addEventListener(type, event => {
+                    if (type !== 'pointerout' || !root.contains(event.relatedTarget)) finishPointer(event);
+                }, {signal,passive:true});
+            }
+        }
         win.addEventListener('blur', () => {
             if (press) cancelClick = true;
             clearPress();
@@ -451,7 +537,7 @@
         root.dataset.glassReady = 'true';
         return {setSelection,destroy() {
             life.abort(); clearPress(); stopMotion();
-            elastic?.destroy(); delete root.dataset.glassElastic;
+            elastic?.destroy(); delete root.dataset.glassElastic; delete root.dataset.glassDragEnabled;
             trace?.destroy();
             lens?.remove(); ghost?.remove(); delete root.dataset.glassLens;
             delete root.dataset.glassReady; delete root.dataset.glassTravel; delete root.dataset.glassHasSelection;

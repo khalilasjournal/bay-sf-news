@@ -37,6 +37,8 @@
    tabs.dataset.glassMotion = 'continuous';
    dockGlass = window.BaySFGlassSwitch.mountGlassSwitch(tabs, {
      getSelection: () => tabs.dataset.selected || null,
+     dragSelect: true,
+     onDragSelect: key => tab(key)?.click(),
      onSelect: selectDock
    });
  }
