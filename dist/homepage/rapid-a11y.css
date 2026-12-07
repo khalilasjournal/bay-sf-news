@@ -5,6 +5,11 @@ html.bay-phone-nav body #site-header #phone-masthead-tools #page-profile-panel,
 html body #stories-drawer.bay-drawer-shell > .bay-drawer-control-row > #drawer-profile-panel {
     position: static;
 }
+/* Keep positioned story/app rows in their own paint layer underneath
+   the header popovers. The selected Home row has z-10 inside the scroller. */
+html body #stories-drawer.bay-drawer-shell > .bay-drawer-scroll {
+    isolation: isolate;
+}
 html body #stories-drawer.bay-drawer-shell > .bay-drawer-control-row {
     position: relative;
     z-index: 3;
